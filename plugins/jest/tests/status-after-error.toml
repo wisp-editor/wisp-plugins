@@ -1,0 +1,40 @@
+description = "The status count after a file errors and one of its tests then passes alone (on-demand): the file run errors and counts failed; the one-test run is newer, replaces the file's error and counts the file passed, as the tree clears it. Before, only a run of the whole file changed the count."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+# The one test alone, after the file is restored: it passes, the rest are skipped.
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*", "--testNamePattern", "^multiplies$"]
+output = [{ stderr = "PASS src/mul.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\n" }]
+writes = [{ path_after = "--outputFile", text = '''{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"passed","duration":1,"failureMessages":[],"location":{"line":1,"column":1}}]}]}''' }]
+
+# The whole file, broken: Jest can't run it.
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*"]
+exit_code = 1
+output = [{ stderr = "FAIL src/mul.test.js\n  ● Test suite failed to run\n\n    SyntaxError: Unexpected token (5:0)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\n" }]
+writes = [{ path_after = "--outputFile", text = '''{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"failed","message":"  ● Test suite failed to run\n\n    SyntaxError: $PROJECT/src/mul.test.js: Unexpected token (5:0)\n\n      3 | });\n      4 | test(\n    > 5 |\n        | ^\n","assertionResults":[]}]}''' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+change = [{ path = "src/mul.test.js", text = "test('multiplies', () => {\n  expect(2 * 3).toBe(6);\n});\ntest(\n" }]
+
+[[steps]]
+run = { include = ["src/mul.test.js"] }
+
+[[steps]]
+change = [{ path = "src/mul.test.js", text = "test('multiplies', () => {\n  expect(2 * 3).toBe(6);\n});\n" }]
+
+[[steps]]
+run = { include = ["src/mul.test.js#multiplies"] }

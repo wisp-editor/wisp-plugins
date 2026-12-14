@@ -1,0 +1,24 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "deno-test"
+name = "Deno Test"
+version = "0.1.0"
+description = "Find and run Deno Test tests in the Testing tool."
+component = "deno-test.wasm"
+
+[capabilities]
+workspace = ["read"]
+process = ["deno"]
+debug = true
+
+[activation]
+workspace_contains = ["**/*.test.{js,ts,jsx,tsx,mjs,cjs,mts,cts}", "**/*.spec.{js,ts,jsx,tsx,mjs,cjs,mts,cts}", "**/test/**/*.{js,ts,mjs,cjs}", "**/*_test.{js,ts}"]
+
+[testing]
+label = "Deno Test"
+profiles = ["run", "debug", "coverage"]
+tags = ["case"]
+
+[[commands]]
+id = "refresh"
+title = "Refresh Deno Test Tests"

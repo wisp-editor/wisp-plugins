@@ -1,0 +1,552 @@
+{
+  "log": [
+    "info: docker activated by view `containers`",
+    "info: watching containers",
+    "info: following docker events",
+    "info: following docker stats",
+    "info: following the logs of wisp-kit-loop",
+    "info: following the logs of wisp-kit-cpu",
+    "info: ending docker stats: the tool is out of sight",
+    "info: ending docker logs for wisp-kit-cpu: the timestamps setting changed",
+    "info: following the logs of wisp-kit-cpu",
+    "info: ending docker logs for wisp-kit-loop: the timestamps setting changed",
+    "info: following the logs of wisp-kit-loop",
+    "info: docker logs for wisp-kit-loop ended with exit code 0",
+    "info: following the logs of wisp-kit-loop",
+    "info: docker logs for wisp-kit-cpu ended with exit code 0",
+    "info: ending docker logs for wisp-kit-loop: the tab closed",
+    "info: ending docker events: no log tab is open and the tool is out of sight"
+  ],
+  "logs": [
+    {
+      "ended": true,
+      "lines": [
+        "tick 107 18:41:51",
+        "red green bold line 107",
+        "tick 108 18:41:52",
+        "red green bold line 108",
+        "warn 108 on stderr",
+        "tick 109 18:41:53",
+        "warn 109 on stderr",
+        "red green bold line 109",
+        "warn 110 on stderr",
+        "tick 110 18:41:54",
+        "red green bold line 110",
+        "warn 111 on stderr",
+        "tick 111 18:41:55",
+        "red green bold line 111",
+        "tick 112 18:41:56",
+        "red green bold line 112",
+        "warn 112 on stderr",
+        "tick 113 18:41:57",
+        "warn 113 on stderr",
+        "red green bold line 113",
+        "tick 114 18:41:58",
+        "red green bold line 114",
+        "warn 114 on stderr",
+        "tick 115 18:41:59",
+        "warn 115 on stderr",
+        "red green bold line 115"
+      ],
+      "log": 6
+    },
+    {
+      "ended": true,
+      "lines": [],
+      "log": 8
+    },
+    {
+      "ended": true,
+      "lines": [
+        "Container stopped at 2026-12-08 18:43:09 UTC",
+        "Container removed"
+      ],
+      "log": 10
+    },
+    {
+      "ended": true,
+      "lines": [
+        "2026-12-08T18:41:51.170598549Z tick 107 18:41:51",
+        "2026-12-08T18:41:51.170613383Z red green bold line 107",
+        "2026-12-08T18:41:52.176397717Z tick 108 18:41:52",
+        "2026-12-08T18:41:52.176416675Z red green bold line 108",
+        "2026-12-08T18:41:52.176435133Z warn 108 on stderr",
+        "2026-12-08T18:41:53.182220175Z tick 109 18:41:53",
+        "2026-12-08T18:41:53.182220550Z warn 109 on stderr",
+        "2026-12-08T18:41:53.182242967Z red green bold line 109",
+        "2026-12-08T18:41:54.188155759Z warn 110 on stderr",
+        "2026-12-08T18:41:54.188156634Z tick 110 18:41:54",
+        "2026-12-08T18:41:54.188171509Z red green bold line 110",
+        "2026-12-08T18:41:55.191471801Z warn 111 on stderr",
+        "2026-12-08T18:41:55.191509718Z tick 111 18:41:55",
+        "2026-12-08T18:41:55.191515510Z red green bold line 111",
+        "2026-12-08T18:41:56.197387052Z tick 112 18:41:56",
+        "2026-12-08T18:41:56.197402718Z red green bold line 112",
+        "2026-12-08T18:41:56.197408843Z warn 112 on stderr",
+        "2026-12-08T18:41:57.199364136Z tick 113 18:41:57",
+        "2026-12-08T18:41:57.199364261Z warn 113 on stderr",
+        "2026-12-08T18:41:57.199393011Z red green bold line 113",
+        "2026-12-08T18:41:58.205397178Z tick 114 18:41:58",
+        "2026-12-08T18:41:58.205414803Z red green bold line 114",
+        "2026-12-08T18:41:58.205475178Z warn 114 on stderr",
+        "2026-12-08T18:41:59.208632428Z tick 115 18:41:59",
+        "2026-12-08T18:41:59.208637137Z warn 115 on stderr",
+        "2026-12-08T18:41:59.208653595Z red green bold line 115",
+        "2026-12-08T18:42:00.212300804Z warn 116 on stderr",
+        "2026-12-08T18:42:00.212323554Z tick 116 18:42:00",
+        "2026-12-08T18:42:00.212327054Z red green bold line 116",
+        "2026-12-08T18:42:01.218223471Z warn 117 on stderr",
+        "2026-12-08T18:42:01.218223596Z tick 117 18:42:01",
+        "2026-12-08T18:42:01.218240846Z red green bold line 117",
+        "2026-12-08T18:42:02.224000055Z warn 118 on stderr",
+        "2026-12-08T18:42:02.224002638Z tick 118 18:42:02",
+        "2026-12-08T18:42:02.224025930Z red green bold line 118",
+        "2026-12-08T18:42:03.229954097Z warn 119 on stderr",
+        "2026-12-08T18:42:03.229954180Z tick 119 18:42:03",
+        "2026-12-08T18:42:03.229976097Z red green bold line 119",
+        "Container stopped at 2026-12-08 18:42:03 UTC",
+        "Container started at 2026-12-08 18:42:04 UTC",
+        "2026-12-08T18:42:04.930757375Z tick 1 18:42:04",
+        "2026-12-08T18:42:04.930765667Z red green bold line 1",
+        "2026-12-08T18:42:04.930771125Z warn 1 on stderr",
+        "2026-12-08T18:42:05.932309750Z warn 2 on stderr",
+        "2026-12-08T18:42:05.932361292Z tick 2 18:42:05",
+        "2026-12-08T18:42:05.932368792Z red green bold line 2",
+        "2026-12-08T18:42:06.935835834Z warn 3 on stderr",
+        "2026-12-08T18:42:06.935856959Z tick 3 18:42:06",
+        "2026-12-08T18:42:06.935967084Z red green bold line 3",
+        "2026-12-08T18:42:07.936777293Z warn 4 on stderr",
+        "2026-12-08T18:42:07.936807710Z tick 4 18:42:07",
+        "2026-12-08T18:42:07.936818001Z red green bold line 4",
+        "2026-12-08T18:42:08.939516544Z tick 5 18:42:08",
+        "2026-12-08T18:42:08.939533585Z red green bold line 5",
+        "2026-12-08T18:42:08.939547752Z warn 5 on stderr",
+        "2026-12-08T18:42:09.945226377Z tick 6 18:42:09",
+        "2026-12-08T18:42:09.945227044Z warn 6 on stderr",
+        "2026-12-08T18:42:09.945254294Z red green bold line 6"
+      ],
+      "log": 12
+    }
+  ],
+  "settings_writes": [
+    {
+      "key": "log_timestamps",
+      "scope": "user",
+      "value": true
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "following",
+      "runs": [],
+      "step": 6,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    text \"Select a container or a Compose project to see its details.\" muted"
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit-here: wisp-kit-here {icon=boxes} | [this project] {info} |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) |  |  (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) |  |  (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) |  |  (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 10
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        },
+        {
+          "focus": true,
+          "key": "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock off",
+            "  log #output stream=6"
+          ],
+          "title": "wisp-kit-loop logs",
+          "view": "logs"
+        },
+        {
+          "focus": true,
+          "key": "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock off",
+            "  log #output stream=8"
+          ],
+          "title": "wisp-kit-cpu logs",
+          "view": "logs"
+        }
+      ]
+    },
+    {
+      "name": "stopped",
+      "runs": [],
+      "step": 12,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    text \"Select a container or a Compose project to see its details.\" muted"
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit-here: wisp-kit-here {icon=boxes} | [this project] {info} |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) |  |  (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) |  |  (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) |  |  (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 10
+            }
+          },
+          "title": "Docker",
+          "view": "containers",
+          "visible": false
+        },
+        {
+          "focus": true,
+          "key": "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock on",
+            "  log #output stream=12"
+          ],
+          "title": "wisp-kit-loop logs",
+          "view": "logs"
+        },
+        {
+          "focus": true,
+          "key": "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock on",
+            "  log #output stream=10"
+          ],
+          "title": "wisp-kit-cpu logs",
+          "view": "logs"
+        }
+      ]
+    },
+    {
+      "name": "removed",
+      "runs": [],
+      "step": 18,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    text \"Select a container or a Compose project to see its details.\" muted"
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit-here: wisp-kit-here {icon=boxes} | [this project] {info} |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) |  |  (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) |  |  (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) |  |  (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 10
+            }
+          },
+          "title": "Docker",
+          "view": "containers",
+          "visible": false
+        },
+        {
+          "focus": true,
+          "key": "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock on",
+            "  log #output stream=12"
+          ],
+          "title": "wisp-kit-loop logs",
+          "view": "logs"
+        },
+        {
+          "focus": true,
+          "key": "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock on",
+            "  log #output stream=10"
+          ],
+          "title": "wisp-kit-cpu logs",
+          "view": "logs"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stats",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "logs",
+        "--follow",
+        "--tail",
+        "1000",
+        "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "logs",
+        "--follow",
+        "--tail",
+        "1000",
+        "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "logs",
+        "--follow",
+        "--tail",
+        "1000",
+        "--timestamps",
+        "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "logs",
+        "--follow",
+        "--tail",
+        "1000",
+        "--timestamps",
+        "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "logs",
+        "--follow",
+        "--timestamps",
+        "--since",
+        "1796755323.824509764",
+        "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+        "  toolbar",
+        "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+        "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+        "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+        "    separator",
+        "    text-field #filter \"Filter containers\" value=\"\"",
+        "  split #main",
+        "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+        "    text \"Select a container or a Compose project to see its details.\" muted"
+      ],
+      "rows": {
+        "containers": {
+          "rows": [
+            "compose:wisp-kit-here: wisp-kit-here {icon=boxes} | [this project] {info} |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+            "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+            "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+            "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+            "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+            "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+            "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+            "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) |  |  (container, actions: stop restart logs shell inspect-json)",
+            "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) |  |  (container, actions: stop restart logs shell inspect-json)",
+            "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) |  |  (container, actions: stop restart logs shell inspect-json)"
+          ],
+          "total": 10
+        }
+      },
+      "title": "Docker",
+      "view": "containers",
+      "visible": false
+    },
+    {
+      "closed": "by the user",
+      "focus": true,
+      "key": "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9",
+      "title": "wisp-kit-loop logs",
+      "view": "logs"
+    },
+    {
+      "closed": "by the user",
+      "focus": true,
+      "key": "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d",
+      "title": "wisp-kit-cpu logs",
+      "view": "logs"
+    }
+  ]
+}

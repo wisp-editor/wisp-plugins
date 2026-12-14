@@ -1,0 +1,13 @@
+{
+  "name": "@audit/tools",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "eslint": "10.17.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "prettier": "3.9.6",
+    "vscode-langservers-extracted": "4.10.0"
+  }
+}

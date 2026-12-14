@@ -1,0 +1,230 @@
+description = "The actions scenario in a folder you haven't trusted (`trusted = false`): Docker says `untrusted = \"limited\"`, so it starts there, and every call it makes is allowed, since it runs `docker` by its name and Down gives Compose an empty folder of its own as the project directory. The recording matches `actions`."
+trusted = false
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-after-stop.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-group-stopped.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-after-remove.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-after-down.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["stop", "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"]
+delay_ms = 3000
+output = [{ stdout = "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1\n" }]
+
+[[processes]]
+program = "docker"
+args = ["start", "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"]
+output = [{ stdout = "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1\n" }]
+
+[[processes]]
+program = "docker"
+args = ["restart", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"]
+output = [{ stdout = "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9\n" }]
+
+[[processes]]
+program = "docker"
+args = ["stop", "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103", "e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864"]
+delay_ms = 3000
+output = [{ stdout = "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103\ne8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864\n" }]
+
+[[processes]]
+program = "docker"
+args = ["start", "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103", "e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864"]
+output = [{ stdout = "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103\ne8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864\n" }]
+
+[[processes]]
+program = "docker"
+args = ["stop", "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2"]
+exit_code = 1
+output = [{ stderr = "Error response from daemon: No such container: 41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2\n" }]
+
+# Partly succeeds, as action-group-stop did: the CLI echoes what it acted on.
+[[processes]]
+program = "docker"
+args = ["restart", "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103", "e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864"]
+exit_code = 1
+output = [{ stdout = "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103\n" }, { stderr = "Error response from daemon: No such container: e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864\n" }]
+
+[[processes]]
+program = "docker"
+args = ["rm", "-f", "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"]
+output = [{ stdout = "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d\n" }]
+
+[[processes]]
+program = "docker"
+args = ["compose", "--project-directory", "$SCRATCH/compose", "-p", "wisp-kit", "down"]
+delay_ms = 1000
+output = [{ stderr_file = "data/compose-down-no-files.stderr" }]
+
+# The daemon went away: the CLI's daemon-down line.
+[[processes]]
+program = "docker"
+args = ["stop", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"]
+exit_code = 1
+output = [{ stderr_file = "data/version-daemon-down.stderr" }]
+
+[[processes]]
+program = "docker"
+args = ["rm", "..."]
+exit_code = 1
+output = [{ stderr = "this rm must not run\n" }]
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers", parent = "compose:wisp-kit" }
+
+# Stop: `docker stop` takes 3 s, as the recordings' default stop timeout.
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "stop", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+snapshot = "stopping"
+
+[[steps]]
+advance_ms = 3000
+
+[[steps]]
+snapshot = "stopped"
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "start", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "restart", rows = ["f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"] }
+
+# The group's Stop: one `docker stop` with both ids.
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "stop", rows = ["compose:wisp-kit"] }
+
+[[steps]]
+snapshot = "group-stopping"
+
+[[steps]]
+advance_ms = 3000
+
+[[steps]]
+snapshot = "group-stopped"
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "start", rows = ["compose:wisp-kit"] }
+
+# A failing stop.
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "stop", rows = ["41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2"] }
+
+# A group restart that partly succeeds.
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "restart", rows = ["compose:wisp-kit"] }
+
+# Remove… from the row's menu, declined.
+[[steps]]
+command = "remove"
+view_row = { view = "containers", source = "containers", rows = ["a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9"] }
+
+[[steps]]
+confirm = false
+
+# Remove…'s key in the tool on a running container, confirmed.
+[[steps]]
+key = { keys = "cmd-backspace", view = "containers", view_item = "container", row = { source = "containers", row = "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d" } }
+
+[[steps]]
+confirm = true
+
+# Down… from the group's menu, confirmed.
+[[steps]]
+command = "down"
+view_row = { view = "containers", source = "containers", rows = ["compose:wisp-kit"] }
+
+[[steps]]
+confirm = true
+
+[[steps]]
+snapshot = "going-down"
+
+[[steps]]
+advance_ms = 1000
+
+# The daemon goes away.
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "stop", rows = ["f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"] }

@@ -1,0 +1,10 @@
+description = "Identify the nearest package and its enclosing pnpm workspace through the read-only component."
+fixture = "tests/fixtures/nested"
+
+[editor]
+path = "apps/web/src/index.ts"
+line = 0
+column = 0
+
+[[steps]]
+command = "inspect"

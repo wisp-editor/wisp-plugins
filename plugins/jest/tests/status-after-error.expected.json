@@ -1,0 +1,202 @@
+{
+  "activation": "workspace-contains:node_modules/.bin/jest",
+  "context": {
+    "disabled": false,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `node_modules/.bin/jest`",
+    "info: project: 2 test files"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-2.json",
+        "--watchAll=false",
+        "--testPathPattern",
+        "$PROJECT\\/src\\/mul\\.test\\.js$"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-3.json",
+        "--watchAll=false",
+        "--testPathPattern",
+        "$PROJECT\\/src\\/mul\\.test\\.js$",
+        "--testNamePattern",
+        "^multiplies$"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    }
+  ],
+  "state": "running",
+  "status": {
+    "jest": {
+      "command": "reveal-output",
+      "text": "Jest: on-demand | ✓ 1 ✗ 0 ? 1",
+      "tooltip": "Jest in project: run mode on-demand, coverage off. Test files: 1 passed, 0 failed, 1 not run. Click to show the output."
+    }
+  },
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "src/mul.test.js#multiplies",
+                    "kind": "test",
+                    "label": "multiplies",
+                    "path": "src/mul.test.js",
+                    "range": "0:0-2:2"
+                  }
+                ],
+                "id": "src/mul.test.js",
+                "kind": "file",
+                "label": "mul.test.js",
+                "path": "src/mul.test.js"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "src/sum.test.js#sum adds",
+                        "kind": "test",
+                        "label": "adds",
+                        "path": "src/sum.test.js",
+                        "range": "3:2-5:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum fails",
+                        "kind": "test",
+                        "label": "fails",
+                        "path": "src/sum.test.js",
+                        "range": "7:2-9:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum adds %i + %i",
+                        "kind": "test",
+                        "label": "adds %i + %i",
+                        "path": "src/sum.test.js",
+                        "range": "11:2-16:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum skipped",
+                        "kind": "test",
+                        "label": "skipped",
+                        "path": "src/sum.test.js",
+                        "range": "18:2-18:32"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum template ${1 + 1}",
+                        "kind": "test",
+                        "label": "template ${1 + 1}",
+                        "path": "src/sum.test.js",
+                        "range": "20:2-22:4"
+                      }
+                    ],
+                    "id": "src/sum.test.js#sum",
+                    "kind": "suite",
+                    "label": "sum",
+                    "path": "src/sum.test.js",
+                    "range": "2:0-23:2"
+                  },
+                  {
+                    "id": "src/sum.test.js#top level",
+                    "kind": "test",
+                    "label": "top level",
+                    "path": "src/sum.test.js",
+                    "range": "25:0-28:2",
+                    "tags": [
+                      "snapshot"
+                    ]
+                  }
+                ],
+                "id": "src/sum.test.js",
+                "kind": "file",
+                "label": "sum.test.js",
+                "path": "src/sum.test.js"
+              }
+            ],
+            "id": "src",
+            "kind": "folder",
+            "label": "src",
+            "path": "src"
+          }
+        ],
+        "id": ".",
+        "kind": "folder",
+        "label": "project",
+        "path": ".",
+        "tags": [
+          "workspace-root"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Jest",
+        "output": "FAIL src/mul.test.js\n  ● Test suite failed to run\n\n    SyntaxError: Unexpected token (5:0)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\n",
+        "profile": "run",
+        "request": 1,
+        "run": 3,
+        "states": {
+          "src/mul.test.js": {
+            "messages": [
+              {
+                "location": {
+                  "path": "src/mul.test.js"
+                },
+                "text": "● Test suite failed to run\n\n  SyntaxError: $PROJECT/src/mul.test.js: Unexpected token (5:0)\n\n    3 | });\n    4 | test(\n  > 5 |\n      | ^"
+              }
+            ],
+            "state": "errored"
+          },
+          "src/mul.test.js#multiplies": {
+            "state": "skipped"
+          }
+        }
+      },
+      {
+        "ended": true,
+        "name": "Jest",
+        "output": "PASS src/mul.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\n",
+        "profile": "run",
+        "request": 2,
+        "run": 5,
+        "states": {
+          "src/mul.test.js#multiplies": {
+            "duration_ms": 1,
+            "state": "passed"
+          }
+        }
+      }
+    ]
+  }
+}

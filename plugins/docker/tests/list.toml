@@ -1,0 +1,90 @@
+description = "The list as a tree with columns: Compose groups (expanded, with 'N of M running') before standalone containers, a group whose working dir is inside the project first with a 'this project' badge, containers by service or name, a badge per state, ports deduped as host→container, docker's own status. Show Stopped off writes the setting for all projects and hides containers that aren't running, paused or restarting; the filter narrows by name, service, image or project. Turning Show Stopped back on lists again at once, which brings the states the recording lacks; Refresh then brings only stopped containers, which with Show Stopped off read \"No running containers.\" with a Show Stopped button. Fixtures: ps-all-states turned into the plugin's template, plus two rows of a second project and the extra states."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-list.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-more-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-stopped-only.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers", parent = "compose:wisp-kit-here" }
+
+[[steps]]
+rows = { view = "containers", source = "containers", parent = "compose:wisp-kit" }
+
+[[steps]]
+snapshot = "all"
+
+[[steps]]
+toggle = { view = "containers", id = "show-stopped" }
+
+[[steps]]
+snapshot = "running-only"
+
+[[steps]]
+type = { view = "containers", id = "filter", text = "web" }
+
+[[steps]]
+snapshot = "filtered"
+
+[[steps]]
+type = { view = "containers", id = "filter", text = "" }
+
+[[steps]]
+toggle = { view = "containers", id = "show-stopped" }
+
+[[steps]]
+snapshot = "more-states"
+
+[[steps]]
+toggle = { view = "containers", id = "show-stopped" }
+
+[[steps]]
+click = { view = "containers", id = "refresh" }
+
+[[steps]]
+snapshot = "no-running"
+
+[[steps]]
+click = { view = "containers", id = "show-stopped-empty" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }

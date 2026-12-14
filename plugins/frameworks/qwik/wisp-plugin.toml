@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "qwik"
+name = "Qwik"
+version = "0.1.0"
+description = "Navigate Qwik projects and run the owning package's scripts."
+component = "qwik.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to Qwik Project File"
+
+[[commands]]
+id = "dev"
+title = "Start Qwik Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build Qwik Package"
+
+[[commands]]
+id = "debug"
+title = "Debug Qwik Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find Qwik Test Files"
+
+[[commands]]
+id = "test"
+title = "Run Qwik Test Script"

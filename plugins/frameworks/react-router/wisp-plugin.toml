@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "react-router"
+name = "React Router"
+version = "0.1.0"
+description = "Navigate React Router projects and run the owning package's scripts."
+component = "react-router.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to React Router Project File"
+
+[[commands]]
+id = "dev"
+title = "Start React Router Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build React Router Package"
+
+[[commands]]
+id = "debug"
+title = "Debug React Router Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find React Router Test Files"
+
+[[commands]]
+id = "test"
+title = "Run React Router Test Script"

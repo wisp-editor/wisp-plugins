@@ -1,0 +1,15 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "js-project"
+name = "JavaScript Projects"
+version = "0.1.0"
+description = "Find the package, workspace and tools for a file without running project code."
+component = "js-project.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["provide project@1.0"]
+
+[[commands]]
+id = "inspect"
+title = "Show JavaScript Project for Current File"

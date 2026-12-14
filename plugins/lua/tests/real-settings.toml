@@ -1,0 +1,14 @@
+description = "The user's Lua.diagnostics.globals names the undefined global, LuaLS asks for its Lua section and gets it, and only the unused local is reported. Run with --real to see it."
+fixture = "tests/fixtures/real"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+settings = { user = { language_servers = { lua-language-server = { settings = { Lua = { diagnostics = { globals = ["undefined_global"] } } } } } } }
+
+[[steps]]
+server = { file = "src/main.lua" }
+
+[real]
+settle_ms = 3000

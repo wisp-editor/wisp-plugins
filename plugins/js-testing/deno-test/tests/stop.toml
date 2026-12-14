@@ -1,0 +1,15 @@
+description = "Stop terminates the selected Deno Test process and ends the run."
+fixture = "tests/fixture"
+
+[[processes]]
+program = "deno"
+keep_running = true
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = {include = ["test:sample.test.js#long [case]"]}
+
+[[steps]]
+cancel_run = true

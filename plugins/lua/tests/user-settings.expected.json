@@ -1,0 +1,105 @@
+{
+  "log": [],
+  "servers": [
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "src/main.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 1,
+      "version": "3.19.2"
+    },
+    {
+      "args": [
+        "--logpath=/opt/luals/log"
+      ],
+      "command": "/opt/luals/bin/lua-language-server",
+      "file": "src/main.lua",
+      "found": "/opt/luals/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "user",
+      "step": 3
+    },
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "src/main.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": false,
+            "semicolon": "Disable"
+          },
+          "runtime": {
+            "version": "LuaJIT"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 5,
+      "version": "3.19.2"
+    },
+    {
+      "file": "src/main.lua",
+      "language": "lua",
+      "off": [
+        "lua-language-server"
+      ],
+      "step": 7
+    }
+  ],
+  "state": "not started"
+}

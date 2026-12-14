@@ -1,0 +1,17 @@
+description = "Open Shell on a Windows daemon, from the palette with the tool never opened: the plugin lists the containers itself for the pick, reads the daemon's OS with `docker version` (`Server.Os` is `windows`), and runs `cmd` in the container. The version fixture is the version-up recording with the server's Os read as windows. The terminal opens once the version read ends and still takes the keyboard for the pick's gesture."
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-list.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-windows.stdout" }]
+
+[[steps]]
+command = "shell"
+
+[[steps]]
+answer_pick = [0]

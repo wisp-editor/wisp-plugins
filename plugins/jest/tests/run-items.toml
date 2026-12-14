@@ -1,0 +1,43 @@
+description = "Running a file, a test and a test.each block: each passes Jest a path pattern and, for blocks, a name pattern; test.each runs through its describe; states are set only inside what was asked."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testNamePattern", "^sum fails$"]
+exit_code = 1
+output = [{ stderr_file = "data/run-fails.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run-fails.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testNamePattern", "^sum( |$)"]
+exit_code = 1
+output = [{ stderr_file = "data/run-each.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run-each.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*sum*"]
+exit_code = 1
+output = [{ stderr_file = "data/run-sum.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run-sum.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = { include = ["src/sum.test.js"] }
+
+[[steps]]
+run = { include = ["src/sum.test.js#sum fails"] }
+
+[[steps]]
+run = { include = ["src/sum.test.js#sum adds %i + %i"] }

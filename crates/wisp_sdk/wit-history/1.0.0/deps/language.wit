@@ -1,0 +1,152 @@
+/// Hooks into the language servers a plugin's `wisp-plugin.toml` declares
+/// under `[language_servers.<id>]`. A server lists the steps the plugin
+/// answers in `hooks = [...]`: `root`, `command`,
+/// `initialization-options` and `workspace-configuration`. Wisp asks only
+/// for those, and only for the plugin's own servers. Every other step uses
+/// the declared values.
+///
+/// How a hook runs:
+/// - Wisp sends `hooks.requested` with a request id, the server, and the
+///   value it would use without the hook. The first request starts a plugin
+///   that hasn't started yet, with the activation reason
+///   `language(<language id>)`.
+/// - The plugin answers with `host.answer`, once, within 5 s of wall-clock
+///   time. It may read files or run a declared process first: the wait
+///   doesn't count against the 5 s of wasm a call may run.
+/// - Answering `none` keeps the declared value. An error, a trap, an
+///   answer that doesn't fit, or no answer in time is logged with the
+///   hook's name, and Wisp uses the declared value, except for `command`:
+///   then the server doesn't start, and its row says why.
+/// - The user's own `language_servers.<id>` settings apply after the hook,
+///   so they win over its answer.
+///
+/// Needs no capability of its own. Reading the project's files takes
+/// `workspace = ["read"]`, as anywhere else.
+package wisp:language@1.0.0;
+
+/// Types both directions use. This interface has no functions.
+interface types {
+  use wisp:types/types@1.0.0.{json};
+
+  /// A hook request Wisp is waiting on. Ids come from one counter that
+  /// survives restarts.
+  type request-id = u64;
+
+  /// How a server is started.
+  record server-command {
+    /// An absolute path, or a bare name Wisp looks up on the login
+    /// shell's `PATH`.
+    program: string,
+    args: list<string>,
+    /// Variables added to the login shell's environment, which the server
+    /// gets as well.
+    env: list<tuple<string, string>>,
+  }
+
+  /// Where Wisp found the server's program.
+  variant source {
+    /// The user's `language_servers.<id>.command` setting.
+    user,
+    /// The project, such as `node_modules/.bin`.
+    project,
+    /// The login shell's `PATH`.
+    machine,
+    /// Wisp's own install of the server.
+    wisp,
+    /// A place a later Wisp added, by name.
+    other(string),
+  }
+
+  /// The program Wisp found for the server.
+  record found {
+    /// Its absolute path.
+    program: string,
+    source: source,
+    /// The version it reported, such as `3.15.0`, when Wisp could read
+    /// one.
+    version: option<string>,
+  }
+
+  /// The step a request is for, with the value Wisp uses without the hook.
+  variant declared {
+    /// The server's root folder, from its `root_markers`, or the project
+    /// folder when none matched.
+    root(string),
+    /// The program found and the declared `args`, with no extra
+    /// environment.
+    command(server-command),
+    /// The declared `initialization_options`, if any.
+    initialization-options(option<json>),
+    /// The declared `settings`, a JSON object, which Wisp answers the
+    /// server's `workspace/configuration` requests from.
+    workspace-configuration(json),
+    /// A step a later Wisp added, by name. Answer `none` to keep Wisp's
+    /// value.
+    other(string),
+  }
+
+  /// A request for one hook of one server.
+  record hook-request {
+    /// The server's id under `[language_servers]`.
+    server: string,
+    /// The Wisp language id of the file the server is for, such as
+    /// `typescript`.
+    language: string,
+    /// For `root`, the absolute path of the file being opened. For the
+    /// others, the server's root folder.
+    path: string,
+    /// The program Wisp found, if it found one. None for `root`, which
+    /// Wisp asks before it looks.
+    found: option<found>,
+    /// The folder of the package the program belongs to, when Wisp knows
+    /// it: Wisp's install of the server, or the npm package that owns the
+    /// program, following its `bin` link. A server's own files, such as
+    /// its `package.json`, are there. It is outside the project, so the
+    /// plugin can't read it, but can pass it on in `args`.
+    install-dir: option<string>,
+    declared: declared,
+  }
+
+  /// A plugin's answer. Its case must match the request's.
+  variant hook-answer {
+    /// Keep the declared value.
+    none,
+    /// An absolute path to an existing folder.
+    root(string),
+    /// A non-empty `program`, and variable names that aren't empty and
+    /// hold no `=`.
+    command(server-command),
+    /// Any JSON value.
+    initialization-options(json),
+    /// A JSON object.
+    workspace-configuration(json),
+  }
+}
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error};
+  use types.{request-id, hook-answer};
+
+  /// Answers a request from `hooks.requested`. An `err` says the hook
+  /// failed, with text for the log; Wisp uses the declared value then
+  /// (for `command`, the server doesn't start).
+  ///
+  /// Fails with:
+  /// - `not-found` when no request with this id is waiting: it was
+  ///   answered already, its 5 s ran out, or it came before a restart;
+  /// - `invalid-argument` when the answer's case isn't the request's, or
+  ///   its value doesn't fit (see `hook-answer`). The request fails then,
+  ///   and Wisp uses the declared value.
+  answer: func(request: request-id, answer: result<hook-answer, string>) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements it, answering `none` for
+/// every hook a plugin doesn't handle.
+interface hooks {
+  use types.{request-id, hook-request};
+
+  /// Wisp asks for a hook. Answer with `host.answer`, now or from a task
+  /// that waits on a process or a file first.
+  requested: func(request: request-id, hook: hook-request);
+}

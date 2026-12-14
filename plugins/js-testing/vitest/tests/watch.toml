@@ -1,0 +1,45 @@
+description = "Watch relists after a change, reruns the matching test, then Stop cancels a long single run."
+fixture = "tests/fixture"
+
+[[processes]]
+once = true
+program = "node"
+cwd = "pkg"
+args = ["$SUPPORT/support/collect.mjs"]
+output = [{ stdout = '[{"file":"$PROJECT/pkg/math.test.ts","titles":["one (a)"],"location":{"line":1}}]' }]
+
+[[processes]]
+program = "node"
+cwd = "pkg"
+args = ["$SUPPORT/support/collect.mjs"]
+output = [{ stdout = '[{"file":"$PROJECT/pkg/math.test.ts","titles":["one (a)"],"location":{"line":2}}]' }]
+
+[[processes]]
+program = "node"
+cwd = "pkg"
+args = ["node_modules/vitest/vitest.mjs", "run", "$PROJECT/pkg/math.test.ts", "--testNamePattern", '^one \(a\)$', "--no-file-parallelism", "--reporter=json"]
+output = [{ stdout = '{"testResults":[{"name":"$PROJECT/pkg/math.test.ts","assertionResults":[{"fullName":"one (a)","status":"passed"}]}]}' }]
+
+[[processes]]
+program = "node"
+cwd = "pkg"
+args = ["node_modules/vitest/vitest.mjs", "run", "..."]
+keep_running = true
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+command = "watch"
+
+[[steps]]
+change = [{path = "pkg/math.test.ts", text = "\ntest(\"one (a)\", () => {});\n"}]
+
+[[steps]]
+advance_ms = 300
+
+[[steps]]
+run = {profile = "coverage", include = ["test:pkg/math.test.ts#one (a)"]}
+
+[[steps]]
+cancel_run = true

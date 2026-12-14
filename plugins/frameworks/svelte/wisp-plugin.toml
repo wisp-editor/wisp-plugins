@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "svelte"
+name = "Svelte"
+version = "0.1.0"
+description = "Navigate Svelte projects and run the owning package's scripts."
+component = "svelte.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to Svelte Project File"
+
+[[commands]]
+id = "dev"
+title = "Start Svelte Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build Svelte Package"
+
+[[commands]]
+id = "debug"
+title = "Debug Svelte Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find Svelte Test Files"
+
+[[commands]]
+id = "test"
+title = "Run Svelte Test Script"

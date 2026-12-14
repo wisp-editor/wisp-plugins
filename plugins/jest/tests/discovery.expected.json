@@ -1,0 +1,132 @@
+{
+  "activation": "workspace-contains:node_modules/.bin/jest",
+  "context": {
+    "disabled": false,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `node_modules/.bin/jest`",
+    "info: project: 2 test files"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    }
+  ],
+  "state": "running",
+  "status": {
+    "jest": {
+      "command": "reveal-output",
+      "text": "Jest: on-demand | ✓ 0 ✗ 0 ? 2",
+      "tooltip": "Jest in project: run mode on-demand, coverage off. Test files: 0 passed, 0 failed, 2 not run. Click to show the output."
+    }
+  },
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "src/mul.test.js#multiplies",
+                    "kind": "test",
+                    "label": "multiplies",
+                    "path": "src/mul.test.js",
+                    "range": "0:0-2:2"
+                  }
+                ],
+                "id": "src/mul.test.js",
+                "kind": "file",
+                "label": "mul.test.js",
+                "path": "src/mul.test.js"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "src/sum.test.js#sum adds",
+                        "kind": "test",
+                        "label": "adds",
+                        "path": "src/sum.test.js",
+                        "range": "3:2-5:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum fails",
+                        "kind": "test",
+                        "label": "fails",
+                        "path": "src/sum.test.js",
+                        "range": "7:2-9:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum adds %i + %i",
+                        "kind": "test",
+                        "label": "adds %i + %i",
+                        "path": "src/sum.test.js",
+                        "range": "11:2-16:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum skipped",
+                        "kind": "test",
+                        "label": "skipped",
+                        "path": "src/sum.test.js",
+                        "range": "18:2-18:32"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum template ${1 + 1}",
+                        "kind": "test",
+                        "label": "template ${1 + 1}",
+                        "path": "src/sum.test.js",
+                        "range": "20:2-22:4"
+                      }
+                    ],
+                    "id": "src/sum.test.js#sum",
+                    "kind": "suite",
+                    "label": "sum",
+                    "path": "src/sum.test.js",
+                    "range": "2:0-23:2"
+                  },
+                  {
+                    "id": "src/sum.test.js#top level",
+                    "kind": "test",
+                    "label": "top level",
+                    "path": "src/sum.test.js",
+                    "range": "25:0-28:2",
+                    "tags": [
+                      "snapshot"
+                    ]
+                  }
+                ],
+                "id": "src/sum.test.js",
+                "kind": "file",
+                "label": "sum.test.js",
+                "path": "src/sum.test.js"
+              }
+            ],
+            "id": "src",
+            "kind": "folder",
+            "label": "src",
+            "path": "src"
+          }
+        ],
+        "id": ".",
+        "kind": "folder",
+        "label": "project",
+        "path": ".",
+        "tags": [
+          "workspace-root"
+        ]
+      }
+    ]
+  }
+}

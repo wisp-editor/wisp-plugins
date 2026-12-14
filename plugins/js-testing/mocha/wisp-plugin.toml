@@ -1,0 +1,24 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "mocha"
+name = "Mocha"
+version = "0.1.0"
+description = "Find and run Mocha tests in the Testing tool."
+component = "mocha.wasm"
+
+[capabilities]
+workspace = ["read"]
+process = ["node"]
+debug = true
+
+[activation]
+workspace_contains = ["**/*.test.{js,ts,jsx,tsx,mjs,cjs,mts,cts}", "**/*.spec.{js,ts,jsx,tsx,mjs,cjs,mts,cts}", "**/test/**/*.{js,ts,mjs,cjs}", "**/*_test.{js,ts}"]
+
+[testing]
+label = "Mocha"
+profiles = ["run", "debug", "coverage"]
+tags = ["case"]
+
+[[commands]]
+id = "refresh"
+title = "Refresh Mocha Tests"

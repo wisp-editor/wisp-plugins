@@ -1,0 +1,22 @@
+{
+  "name": "@audit/sveltekit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "prettier": "3.9.6",
+    "vite": "8.4.2",
+    "svelte": "5.61.0",
+    "svelte-check": "4.8.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "svelte-language-server": "0.19.0",
+    "prettier-plugin-svelte": "4.2.0",
+    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/adapter-node": "6.0.7"
+  }
+}

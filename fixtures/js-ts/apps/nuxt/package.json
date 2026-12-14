@@ -1,0 +1,22 @@
+{
+  "name": "@audit/nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --no-fork",
+    "build": "nuxt build",
+    "prepare:types": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "4.7.1",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "prettier": "3.9.6",
+    "@vue/language-server": "3.1.8",
+    "@vue/typescript-plugin": "3.1.8",
+    "typescript-language-server": "6.1.0",
+    "vue-tsc": "3.1.8"
+  }
+}

@@ -1,0 +1,65 @@
+description = "Live trust changes invalidate pending and running project operations, while ordinary Docker remains available."
+trusted = false
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "image", "ls", "--no-trunc", "--format", "json"]
+output = [{ stdout = "{\"ID\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"Repository\": \"alpine\", \"Tag\": \"latest\"}\n{\"ID\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"Repository\": \"other\", \"Tag\": \"latest\"}\n{\"ID\": \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"Repository\": \"redis\", \"Tag\": \"latest\"}\n" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "build", "--file", "./Dockerfile", "."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "compose", "--project-directory", ".", "--file", "./compose.yaml", "up", "--detach"]
+
+[[steps]]
+command = "images"
+[[steps]]
+snapshot = "restricted"
+[[steps]]
+trust = true
+[[steps]]
+snapshot = "trusted"
+[[steps]]
+click = {view="images", id="compose-up"}
+[[steps]]
+trust = false
+[[steps]]
+trust = true
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "stale confirmation"
+[[steps]]
+click = {view="images", id="build-project"}
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "building"
+[[steps]]
+trust = false
+[[steps]]
+snapshot = "revoked"
+[[steps]]
+click = {view="images", id="reload"}
+[[steps]]
+trust = true
+[[steps]]
+click = {view="images", id="compose-up"}
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "up"

@@ -1,0 +1,30 @@
+# VSCodium for Testing: VSCodium's keys, with two changes for test runs.
+# Everything VSCodium binds comes from `extends`; this file lists only
+# what differs.
+id = "vscode-testing"
+name = "VSCodium for Testing"
+description = "VSCodium's keys, with Jest's Run Related Tests on Cmd+; F (Ctrl+; F off macOS) and Rerun on Cmd+R (Ctrl+R) in the Testing tool."
+extends = "vscode"
+
+# Cmd+; F leaves VSCodium's Run Tests in Current File. The entry matches
+# VSCodium's own: the same command, context and keys.
+[[bindings]]
+command = "wisp::RunTestsInCurrentFile"
+context = "Workspace"
+keys = { macos = "cmd-; f", other = "ctrl-; f" }
+unbind = true
+
+# ...for Jest's Run Related Tests, which also runs the tests that import
+# the file. A plugin command takes no context: it runs where the plugin's
+# `when` holds, and while Jest is off the key does nothing.
+[[bindings]]
+command = "wisp::RunPluginCommand"
+args = { plugin = "jest", command = "run-related" }
+keys = { macos = "cmd-; f", other = "ctrl-; f" }
+
+# Rerun in the Testing tool, as IntelliJ IDEA has it. VSCodium leaves
+# this command to menus.
+[[bindings]]
+command = "wisp::RerunLastRunInTool"
+context = "TestingTool"
+keys = { macos = "cmd-r", other = "ctrl-r" }

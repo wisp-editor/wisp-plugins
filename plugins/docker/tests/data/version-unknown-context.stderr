@@ -1,0 +1,1 @@
+Failed to initialize: unable to resolve docker endpoint: context "wisp-no-such": context not found: open /Users/me/.docker/contexts/meta/7dd130ff71d3db36e623a6f47408707d2d49c4d3aa53c8d483c6f5fdd545ae10/meta.json: no such file or directory

@@ -1,0 +1,150 @@
+/// Talking to the user: notices, status items, quick picks, text input,
+/// confirmations, and opening places. Needs no capability.
+///
+/// Calls that ask the user return an id at once. The answer arrives later
+/// as an event with that id, so the plugin never waits on the user while
+/// it holds Wisp.
+package wisp:ui@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error, location};
+
+  /// A notice from `notify`.
+  type notification-id = u64;
+  /// A quick pick from `quick-pick`.
+  type pick-id = u64;
+  /// An input box from `input`.
+  type input-id = u64;
+  /// A confirmation from `confirm`.
+  type confirm-id = u64;
+
+  /// How a notice looks.
+  enum level {
+    info,
+    warning,
+    error,
+  }
+
+  /// Shows a notice with `message` and a button for each of `actions`,
+  /// such as `["Open Log", "Retry"]`. A click delivers
+  /// `notification-action` with the button's text. Closing a notice sends
+  /// nothing. Keep notices for what the user must know; routine progress
+  /// belongs in the log or a status item.
+  notify: func(level: level, message: string, actions: list<string>) -> notification-id;
+
+  /// A status item in the window's status line.
+  record status-item {
+    /// The text shown, such as `Jest: watch 12 passed`.
+    text: string,
+    /// Shown on hover, or none.
+    tooltip: option<string>,
+    /// An `id` from `[[commands]]` that a click runs, or none.
+    command: option<string>,
+  }
+
+  /// Shows or replaces the status item the plugin calls `id`. Fails with
+  /// `invalid-argument` for a command the plugin didn't declare under
+  /// `[[commands]]`.
+  set-status: func(id: string, item: status-item) -> result<_, error>;
+
+  /// Removes the status item `id`. Removing one that isn't shown does
+  /// nothing.
+  clear-status: func(id: string);
+
+  /// One choice of a quick pick.
+  record pick-item {
+    label: string,
+    /// Dimmed text beside the label, or none.
+    description: option<string>,
+    /// Starts chosen, when the pick allows many. In a pick of one, the
+    /// first item picked is the one selected when the pick opens, as the
+    /// current setting, so Enter alone keeps it.
+    picked: bool,
+  }
+
+  /// How a quick pick looks and works.
+  record pick-options {
+    /// Shown above the list, or none.
+    title: option<string>,
+    /// Shown in the empty filter field, or none.
+    placeholder: option<string>,
+    /// True lets the user choose several items.
+    many: bool,
+  }
+
+  /// Shows a filterable list of `items`. The answer arrives as
+  /// `quick-pick-answered` with the returned id.
+  quick-pick: func(items: list<pick-item>, options: pick-options) -> pick-id;
+
+  /// How an input box looks.
+  record input-options {
+    /// Shown above the field, or none.
+    title: option<string>,
+    /// Shown in the empty field, or none.
+    placeholder: option<string>,
+    /// The text the field starts with.
+    value: string,
+  }
+
+  /// Asks the user for a line of text. The answer arrives as
+  /// `input-answered` with the returned id.
+  input: func(options: input-options) -> input-id;
+
+  /// What a confirmation asks. Its title, message and button are plain
+  /// text, as VS Code's modal messages are, not Markdown.
+  record confirm-options {
+    /// The dialog's title, such as "Remove web-1?".
+    title: string,
+    /// What happens, in a sentence or two.
+    message: string,
+    /// The confirming button's words, such as "Remove". Cancel is
+    /// always there.
+    confirm: string,
+    /// True for what can't be undone: the button reads as dangerous and
+    /// Cancel has the keyboard.
+    destructive: bool,
+  }
+
+  /// Asks the user to confirm something in a dialog over the window. The
+  /// answer arrives as `confirm-answered` with the returned id. Escape,
+  /// Cancel and closing the window answer false. Fails with
+  /// `invalid-argument` while another of the instance's confirmations is
+  /// open.
+  confirm: func(options: confirm-options) -> result<confirm-id, error>;
+
+  /// Opens a file in an editor, at the range if the location has one.
+  /// Fails with `invalid-argument` for a relative path, and `not-found`
+  /// when the file doesn't exist.
+  open: func(location: location) -> result<_, error>;
+
+  /// Opens the Testing tool and selects the item with this id. Fails with
+  /// `not-found` for an item this instance hasn't sent.
+  reveal-test: func(item: string) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// A notice from `host.notify`.
+  type notification-id = u64;
+  /// A quick pick from `host.quick-pick`.
+  type pick-id = u64;
+  /// An input box from `host.input`.
+  type input-id = u64;
+  /// A confirmation from `host.confirm`.
+  type confirm-id = u64;
+
+  /// The user clicked the button whose text is `action` on a notice.
+  notification-action: func(notification: notification-id, action: string);
+
+  /// The user answered a quick pick: the positions in its `items` of what
+  /// they chose, starting at 0, or none if they dismissed it.
+  quick-pick-answered: func(pick: pick-id, chosen: option<list<u32>>);
+
+  /// The user answered an input box with `value`, or dismissed it (none).
+  input-answered: func(input: input-id, value: option<string>);
+
+  /// The user answered a confirmation: true when they confirmed.
+  confirm-answered: func(confirm: confirm-id, confirmed: bool);
+}

@@ -1,0 +1,51 @@
+description = "Browse a pinned container, save, then detect a concurrent change"
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{stdout_file = "data/context-ls.stdout"}]
+
+[[processes]]
+program = "docker"
+args = ["--host", "unix:///Users/me/.docker/run/docker.sock", "ps", "--no-trunc", "--format", "{{.ID}}"]
+once = true
+output = [{stdout = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--host", "unix:///Users/me/.docker/run/docker.sock", "exec", "-i", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "python3", "-I", "-S", "-c", "*"]
+once = true
+output = [{stdout = "[[\"app.txt\", false, 5]]\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--host", "unix:///Users/me/.docker/run/docker.sock", "exec", "-i", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "python3", "-I", "-S", "-c", "*"]
+once = true
+output = [{stdout = "[\"rev1\", 5, \"hello\"]\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--host", "unix:///Users/me/.docker/run/docker.sock", "exec", "-i", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "python3", "-I", "-S", "-c", "*"]
+once = true
+output = [{stdout = "\"rev2\"\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--host", "unix:///Users/me/.docker/run/docker.sock", "exec", "-i", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "python3", "-I", "-S", "-c", "*"]
+once = true
+output = [{stdout = "null\n"}]
+
+[[steps]]
+command = "files"
+[[steps]]
+answer_pick = [0]
+[[steps]]
+confirm = true
+[[steps]]
+answer_pick = [0]
+[[steps]]
+answer_pick = [0]
+[[steps]]
+save_virtual = {index = 0, text = "updated"}
+[[steps]]
+save_virtual = {index = 0, text = "draft"}

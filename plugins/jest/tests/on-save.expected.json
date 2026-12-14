@@ -1,0 +1,294 @@
+{
+  "activation": "workspace-contains:node_modules/.bin/jest",
+  "context": {
+    "disabled": false,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `node_modules/.bin/jest`",
+    "info: project: 2 test files",
+    "info: settings changed: run_mode",
+    "info: project: 2 test files"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-2.json",
+        "--watchAll=false",
+        "--testPathPattern",
+        "$PROJECT\\/src\\/mul\\.test\\.js$"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-3.json",
+        "--watchAll=false",
+        "--findRelatedTests",
+        "$PROJECT/src/sum.js",
+        "--reporters",
+        "default",
+        "--reporters",
+        "$SCRATCH/wisp-jest-reporter.cjs"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-4.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-5.json",
+        "--watchAll=false",
+        "--testPathPattern",
+        "$PROJECT\\/src\\/mul\\.test\\.js$"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    }
+  ],
+  "state": "running",
+  "status": {
+    "jest": {
+      "command": "reveal-output",
+      "text": "Jest: on-save (test files) | ✓ 1 ✗ 1 ? 0",
+      "tooltip": "Jest in project: run mode on-save (test files), coverage off. Test files: 1 passed, 1 failed, 0 not run. Click to show the output."
+    }
+  },
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "src/mul.test.js#multiplies",
+                    "kind": "test",
+                    "label": "multiplies",
+                    "path": "src/mul.test.js",
+                    "range": "0:0-2:2"
+                  }
+                ],
+                "id": "src/mul.test.js",
+                "kind": "file",
+                "label": "mul.test.js",
+                "path": "src/mul.test.js"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "src/sum.test.js#sum adds",
+                        "kind": "test",
+                        "label": "adds",
+                        "path": "src/sum.test.js",
+                        "range": "3:2-5:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum fails",
+                        "kind": "test",
+                        "label": "fails",
+                        "path": "src/sum.test.js",
+                        "range": "7:2-9:4"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "src/sum.test.js#sum adds 1 + 1",
+                            "kind": "test",
+                            "label": "adds 1 + 1",
+                            "path": "src/sum.test.js",
+                            "range": "14:0-15:0"
+                          },
+                          {
+                            "id": "src/sum.test.js#sum adds 2 + 2",
+                            "kind": "test",
+                            "label": "adds 2 + 2",
+                            "path": "src/sum.test.js",
+                            "range": "14:0-15:0"
+                          }
+                        ],
+                        "id": "src/sum.test.js#sum adds %i + %i",
+                        "kind": "test",
+                        "label": "adds %i + %i",
+                        "path": "src/sum.test.js",
+                        "range": "11:2-16:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum skipped",
+                        "kind": "test",
+                        "label": "skipped",
+                        "path": "src/sum.test.js",
+                        "range": "18:2-18:32"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "src/sum.test.js#sum template 2",
+                            "kind": "test",
+                            "label": "template 2",
+                            "path": "src/sum.test.js",
+                            "range": "20:0-21:0"
+                          }
+                        ],
+                        "id": "src/sum.test.js#sum template ${1 + 1}",
+                        "kind": "test",
+                        "label": "template ${1 + 1}",
+                        "path": "src/sum.test.js",
+                        "range": "20:2-22:4"
+                      }
+                    ],
+                    "id": "src/sum.test.js#sum",
+                    "kind": "suite",
+                    "label": "sum",
+                    "path": "src/sum.test.js",
+                    "range": "2:0-23:2"
+                  },
+                  {
+                    "id": "src/sum.test.js#top level",
+                    "kind": "test",
+                    "label": "top level",
+                    "path": "src/sum.test.js",
+                    "range": "25:0-28:2",
+                    "tags": [
+                      "snapshot"
+                    ]
+                  }
+                ],
+                "id": "src/sum.test.js",
+                "kind": "file",
+                "label": "sum.test.js",
+                "path": "src/sum.test.js"
+              }
+            ],
+            "id": "src",
+            "kind": "folder",
+            "label": "src",
+            "path": "src"
+          }
+        ],
+        "id": ".",
+        "kind": "folder",
+        "label": "project",
+        "path": ".",
+        "tags": [
+          "workspace-root"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Jest (on-save)",
+        "output": "PASS src/mul.test.js\n",
+        "run": 3,
+        "states": {
+          "src/mul.test.js#multiplies": {
+            "duration_ms": 1,
+            "state": "passed"
+          }
+        }
+      },
+      {
+        "ended": true,
+        "name": "Jest (on-save)",
+        "output": "FAIL src/sum.test.js\n",
+        "run": 5,
+        "states": {
+          "src/sum.test.js#sum adds": {
+            "duration_ms": 1,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum adds 1 + 1": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum adds 2 + 2": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum fails": {
+            "duration_ms": 0,
+            "messages": [
+              {
+                "actual": "2",
+                "expected": "3",
+                "location": {
+                  "path": "src/sum.test.js",
+                  "range": "8:22-8:22"
+                },
+                "stack": [
+                  {
+                    "path": "src/sum.test.js",
+                    "range": "8:22-8:22"
+                  }
+                ],
+                "text": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 2"
+              }
+            ],
+            "state": "failed"
+          },
+          "src/sum.test.js#sum skipped": {
+            "state": "skipped"
+          },
+          "src/sum.test.js#sum template 2": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#top level": {
+            "duration_ms": 6,
+            "state": "passed"
+          }
+        }
+      },
+      {
+        "ended": true,
+        "name": "Jest (on-save)",
+        "output": "PASS src/mul.test.js\n",
+        "run": 8,
+        "states": {
+          "src/mul.test.js#multiplies": {
+            "duration_ms": 1,
+            "state": "passed"
+          }
+        }
+      }
+    ]
+  }
+}

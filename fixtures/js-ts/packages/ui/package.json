@@ -1,0 +1,12 @@
+{
+  "name": "@audit/ui",
+  "private": true,
+  "exports": "./index.tsx",
+  "peerDependencies": {
+    "react": "^19.2.6"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "@types/react": "19.3.3"
+  }
+}

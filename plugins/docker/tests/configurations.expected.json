@@ -1,0 +1,689 @@
+{
+  "confirms": [
+    {
+      "answer": true,
+      "confirm": "Run",
+      "destructive": false,
+      "id": 4,
+      "message": "$PROJECT\ndesktop-linux · unix:///Users/me/.docker/run/docker.sock\ndocker build --file ./Dockerfile --tag local/app:dev .\nSends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.",
+      "title": "Run Docker configuration?"
+    },
+    {
+      "answer": true,
+      "confirm": "Run",
+      "destructive": false,
+      "id": 9,
+      "message": "$PROJECT\ndesktop-linux · unix:///Users/me/.docker/run/docker.sock\ndocker build --file ./Dockerfile --tag local/app:dev .\nSends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.",
+      "title": "Run Docker configuration?"
+    },
+    {
+      "answer": true,
+      "confirm": "Run",
+      "destructive": false,
+      "id": 14,
+      "message": "$PROJECT\ndesktop-linux · unix:///Users/me/.docker/run/docker.sock\ndocker build --file ./Dockerfile --tag local/app:dev .\nSends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.",
+      "title": "Run Docker configuration?"
+    },
+    {
+      "answer": true,
+      "confirm": "Run",
+      "destructive": false,
+      "id": 20,
+      "message": "$PROJECT\ndesktop-linux · unix:///Users/me/.docker/run/docker.sock\ndocker run --detach --pull=never local/app:dev\nStarts a new detached container each time. It keeps running after this client exits.",
+      "title": "Run Docker configuration?"
+    },
+    {
+      "answer": true,
+      "confirm": "Run",
+      "destructive": false,
+      "id": 26,
+      "message": "$PROJECT\ndesktop-linux · unix:///Users/me/.docker/run/docker.sock\ndocker compose --project-directory . --file ./compose.yaml up --detach --no-deps --scale web=2 web\nUses compose.yaml on disk. May build, mount host files, recreate or scale this service. Detached containers outlive this client.",
+      "title": "Run Docker configuration?"
+    },
+    {
+      "answer": true,
+      "confirm": "Run",
+      "destructive": false,
+      "id": 31,
+      "message": "$PROJECT\ndesktop-linux · unix:///Users/me/.docker/run/docker.sock\ndocker compose --project-directory . --file ./compose.yaml up --detach --no-deps --scale web=2 web\nUses compose.yaml on disk. May build, mount host files, recreate or scale this service. Detached containers outlive this client.",
+      "title": "Run Docker configuration?"
+    }
+  ],
+  "hints": [
+    {
+      "decorations": [
+        {
+          "gutter": [
+            "run",
+            "compose.yaml",
+            "Run Compose configuration…"
+          ],
+          "lens": null,
+          "range": [
+            0,
+            0,
+            8
+          ],
+          "tone": null
+        }
+      ],
+      "id": 9,
+      "labels": [],
+      "revision": 1
+    }
+  ],
+  "log": [
+    "info: docker activated by startup"
+  ],
+  "logs": [
+    {
+      "ended": true,
+      "lines": [
+        "Building image"
+      ],
+      "log": 6
+    },
+    {
+      "ended": true,
+      "lines": [
+        "Build failed"
+      ],
+      "log": 11
+    },
+    {
+      "ended": true,
+      "lines": [
+        "Built image"
+      ],
+      "log": 16
+    },
+    {
+      "ended": true,
+      "lines": [
+        "container-id"
+      ],
+      "log": 22
+    },
+    {
+      "ended": true,
+      "lines": [
+        "Scaled web"
+      ],
+      "log": 28
+    }
+  ],
+  "menus": [
+    {
+      "groups": [
+        [
+          {
+            "command": "run",
+            "title": "Run Docker Configuration…"
+          }
+        ]
+      ],
+      "slot": "run",
+      "step": 1
+    }
+  ],
+  "picks": [
+    {
+      "answer": [
+        0
+      ],
+      "id": 1,
+      "items": [
+        "Build (Dockerfile)",
+        "Image (Image)",
+        "Scale (Compose)",
+        "New configuration…"
+      ],
+      "title": "Run Docker configuration"
+    },
+    {
+      "answer": [
+        1
+      ],
+      "id": 18,
+      "items": [
+        "Build (Dockerfile)",
+        "Image (Image)",
+        "Scale (Compose)",
+        "New configuration…"
+      ],
+      "title": "Run Docker configuration"
+    },
+    {
+      "answer": [
+        0
+      ],
+      "id": 24,
+      "items": [
+        "Scale (Compose)",
+        "New configuration…"
+      ],
+      "title": "Run Docker configuration"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "refuse an option",
+      "runs": [],
+      "step": 9,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\" disabled",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Enter a local image name or ID.\"",
+            "  text \"Starts a new detached container each time. It keeps running after this client exits.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Image\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Image\")",
+            "    field #image \"Local image\" enabled=true value=\"--privileged\""
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "failed before spawn",
+      "runs": [],
+      "step": 19,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\"",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Cannot resolve the Docker context.\"",
+            "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Build\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+            "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\""
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "attached build",
+      "runs": [],
+      "step": 22,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\" disabled",
+            "    button #run \"Run…\" disabled",
+            "    button #rerun \"Rerun…\" disabled",
+            "    button #stop \"Stop\"",
+            "  text \"Running…\"",
+            "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=true",
+            "    field #name \"Configuration name\" enabled=true value=\"Build\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+            "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\"",
+            "  log #output stream=6"
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "stop only the build",
+      "runs": [],
+      "step": 24,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\"",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Client exited after Stop. Check Docker for resources already created.\"",
+            "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Build\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+            "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\"",
+            "  log #output stream=6"
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "failed",
+      "runs": [],
+      "step": 27,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\"",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Failed with exit code 1.\"",
+            "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Build\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+            "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\"",
+            "  log #output stream=11"
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "succeeded",
+      "runs": [],
+      "step": 30,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\"",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Completed with exit code 0.\"",
+            "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Build\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+            "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\"",
+            "  log #output stream=16"
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "detached",
+      "runs": [],
+      "step": 34,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\"",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Completed with exit code 0.\"",
+            "  text \"Starts a new detached container each time. It keeps running after this client exits.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Image\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Image\")",
+            "    field #image \"Local image\" enabled=true value=\"local/app:dev\"",
+            "  log #output stream=22"
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "compose from gutter",
+      "runs": [],
+      "step": 40,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\"",
+            "    button #stop \"Stop\" disabled",
+            "  text \"Completed with exit code 0.\"",
+            "  text \"Uses compose.yaml on disk. May build, mount host files, recreate or scale this service. Detached containers outlive this client.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"Scale\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Compose\")",
+            "    field #service \"Service\" enabled=true value=\"web\"",
+            "    field #scale \"Replicas\" enabled=true value=\"2\"",
+            "  log #output stream=28"
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    },
+    {
+      "name": "stale confirmation",
+      "runs": [],
+      "step": 46,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  toolbar",
+            "    button #choose \"Saved…\"",
+            "    button #run \"Run…\"",
+            "    button #rerun \"Rerun…\" disabled",
+            "    button #stop \"Stop\" disabled",
+            "  text \"\"",
+            "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+            "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+            "    field #name \"Configuration name\" enabled=true value=\"\"",
+            "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+            "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\""
+          ],
+          "title": "Docker Run Configurations",
+          "view": "runs"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "build",
+        "--file",
+        "./Dockerfile",
+        "--tag",
+        "local/app:dev",
+        "."
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "build",
+        "--file",
+        "./Dockerfile",
+        "--tag",
+        "local/app:dev",
+        "."
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "build",
+        "--file",
+        "./Dockerfile",
+        "--tag",
+        "local/app:dev",
+        "."
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "run",
+        "--detach",
+        "--pull=never",
+        "local/app:dev"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "compose",
+        "--project-directory",
+        ".",
+        "--file",
+        "./compose.yaml",
+        "up",
+        "--detach",
+        "--no-deps",
+        "--scale",
+        "web=2",
+        "web"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  toolbar",
+        "    button #choose \"Saved…\"",
+        "    button #run \"Run…\"",
+        "    button #rerun \"Rerun…\" disabled",
+        "    button #stop \"Stop\" disabled",
+        "  text \"\"",
+        "  text \"Sends this folder to Docker and builds the on-disk Dockerfile. An existing tag can be replaced.\"",
+        "  form #configuration submit=\"Save by name\" cancel=\"Reset\" busy=false",
+        "    field #name \"Configuration name\" enabled=true value=\"\"",
+        "    field #recipe \"Type\" enabled=true choices=[(\"Dockerfile\", \"Dockerfile\"), (\"Image\", \"Image\"), (\"Compose\", \"Compose\")] selected=Some(\"Dockerfile\")",
+        "    field #tag \"Build tag\" enabled=true value=\"local/app:dev\""
+      ],
+      "title": "Docker Run Configurations",
+      "view": "runs"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+description = "Against real Jest 30 with --real: watch mode without git, so --watchAll, in band; the first cycle runs every test file and is a run; a changed test file starts a cycle, another run; Stop ends the watcher. Scripted, it replays what that Jest printed in this fixture."
+fixture = "tests/fixtures/real"
+setup = [{ path = "jest.config.js", text = "module.exports = {};" }]
+
+[settings.user]
+run_mode = "watch"
+jest_command_line = "npx --no-install jest --runInBand"
+
+[real]
+scrub = ['Time:\S*\s+[\d.]+ m?s(, estimated \d+ m?s)?']
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--runInBand", "--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--runInBand", "...", "--watchAll", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+keep_running = true
+output = [{ stderr_file = "data/real-watch-1.err" }]
+writes = [{ path_after = "--outputFile", file = "data/real-watch-1.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+change = [{ path = "src/mul.test.js", text = "test('multiplies', () => {\n  expect(2 * 3).toBe(7);\n});\n" }]
+
+# Jest's next cycle, which the change starts. Real Jest printed it 31 ms after
+# the change and finished in 106 ms, well within the default settle_ms.
+[[steps]]
+emit = { program = "npx", writes = [{ path_after = "--outputFile", file = "data/real-watch-2.json" }], output = [{ stderr_file = "data/real-watch-2.err" }] }
+
+[[steps]]
+command = "stop"

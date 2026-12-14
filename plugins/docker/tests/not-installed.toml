@@ -1,0 +1,10 @@
+description = "No `docker` on the login shell's PATH: no [[processes]] entry answers, so the spawn fails with NotFound as in Wisp, and the tool says Docker isn't installed with Retry. Retry checks again; nothing retries by itself."
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+advance_ms = 60000
+
+[[steps]]
+click = { view = "containers", id = "retry" }

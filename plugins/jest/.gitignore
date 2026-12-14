@@ -1,0 +1,6 @@
+/target
+/jest.wasm
+*.wisp
+# Real Jest for the `--real` scenarios: see AGENTS.md.
+/scratch
+/tests/fixtures/real/node_modules

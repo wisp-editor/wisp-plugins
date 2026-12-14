@@ -1,0 +1,179 @@
+{
+  "hints": [
+    {
+      "id": 1,
+      "labels": [],
+      "revision": 1
+    },
+    {
+      "id": 2,
+      "labels": [],
+      "revision": 2
+    },
+    {
+      "invalidate": 1
+    },
+    {
+      "invalidate": 2
+    },
+    {
+      "id": 1,
+      "labels": [
+        [
+          1,
+          9,
+          "running"
+        ]
+      ],
+      "revision": 3
+    },
+    {
+      "id": 2,
+      "labels": [
+        [
+          1,
+          9,
+          "exited"
+        ]
+      ],
+      "revision": 4
+    },
+    {
+      "id": 1,
+      "labels": [],
+      "revision": 5
+    },
+    {
+      "invalidate": 1
+    },
+    {
+      "id": 1,
+      "labels": [
+        [
+          2,
+          9,
+          "exited"
+        ]
+      ],
+      "revision": 6
+    },
+    {
+      "invalidate": null
+    },
+    {
+      "id": 1,
+      "labels": [],
+      "revision": 7
+    }
+  ],
+  "log": [
+    "info: docker activated by language `yaml`",
+    "info: watching containers",
+    "info: following docker events",
+    "info: context is now `other`",
+    "info: ending docker events: the context changed",
+    "info: watching containers"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "other",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running"
+}

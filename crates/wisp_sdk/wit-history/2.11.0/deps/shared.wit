@@ -1,0 +1,15 @@
+/// Subscribe to a host-owned, read-only feed from this window.
+package wisp:shared@1.0.0;
+
+interface host {
+  use wisp:types/types@1.0.0.{error};
+  variant reading {
+    connecting,
+    sample(string),
+    retrying,
+    other(string),
+  }
+  subscribe: func(service: string) -> result<u64, error>;
+  latest: func(subscription: u64) -> result<reading, error>;
+  release: func(subscription: u64);
+}

@@ -1,0 +1,198 @@
+{
+  "hints": [
+    {
+      "id": 1,
+      "labels": [],
+      "revision": 1
+    },
+    {
+      "invalidate": 1
+    },
+    {
+      "id": 1,
+      "labels": [
+        [
+          1,
+          9,
+          "exited"
+        ]
+      ],
+      "revision": 2
+    }
+  ],
+  "log": [
+    "info: docker activated by view `containers`",
+    "info: watching containers",
+    "info: following docker events",
+    "info: ending docker events: the tool is out of sight",
+    "info: watching containers",
+    "info: following docker events",
+    "info: ending docker events: the last Compose editor closed"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+        "  toolbar",
+        "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+        "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+        "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+        "    separator",
+        "    text-field #filter \"Filter containers\" value=\"\"",
+        "  split #main",
+        "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+        "    text \"Select a container or a Compose project to see its details.\" muted"
+      ],
+      "title": "Docker",
+      "view": "containers",
+      "visible": false
+    }
+  ]
+}

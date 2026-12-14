@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "strict": true, "target": "ES2022", "module": "preserve",
+    "experimentalDecorators": true, "skipLibCheck": true,
+    "types": ["vite/client"], "outDir": "./dist"
+  },
+  "angularCompilerOptions": { "strictTemplates": true },
+  "include": ["src/**/*.ts"]
+}

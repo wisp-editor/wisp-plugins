@@ -1,0 +1,11 @@
+description = "LuaLS 3.19.2 from the pin starts and reports an unused local and an undefined global. Run with --real to install and start it."
+fixture = "tests/fixtures/real"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "src/main.lua" }
+
+[real]
+settle_ms = 3000

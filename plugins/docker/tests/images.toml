@@ -1,0 +1,188 @@
+description = "Pinned image list, pull, validated container draft and partial removal. Synthetic daemon output."
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "image", "ls", "--no-trunc", "--format", "json"]
+output = [{ stdout = "{\"ID\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"Repository\": \"alpine\", \"Tag\": \"latest\"}\n{\"ID\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"Repository\": \"other\", \"Tag\": \"latest\"}\n{\"ID\": \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"Repository\": \"redis\", \"Tag\": \"latest\"}\n" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "pull", "slow:latest"]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "pull", "redis:latest"]
+output = [{ stdout = "Already up to date" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "run", "--detach", "--pull=never", "--name", "cache", "--rm", "--publish", "127.0.0.1:6380:6379", "--mount", "type=bind,src=/data,dst=/store,readonly", "--env", "MODE=test", "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]
+output = [{ stdout = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "image", "rm", "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+output = [{ stdout = "Removed" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "image", "rm", "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]
+exit_code = 1
+
+[[processes]]
+program = "docker"
+args = ["--context", "default", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls-default.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "default", "image", "ls", "--no-trunc", "--format", "json"]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[steps]]
+command = "images"
+
+[[steps]]
+click = { view = "images", id = "pull" }
+
+[[steps]]
+answer_input = "slow:latest"
+
+[[steps]]
+click = "status:docker-pull"
+
+[[steps]]
+snapshot = "cancelled pull"
+
+[[steps]]
+click = { view = "images", id = "pull" }
+
+[[steps]]
+answer_input = "redis:latest"
+
+[[steps]]
+rows = { view = "images", source = "images" }
+
+[[steps]]
+sort = { view = "images", source = "images", column = 0, descending = true }
+
+[[steps]]
+snapshot = "inventory"
+
+[[steps]]
+click = { view = "images", id = "new" }
+
+[[steps]]
+type = { view = "images", id = "name", text = "cache" }
+
+[[steps]]
+choose = { view = "images", id = "image", choice = "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" }
+
+[[steps]]
+toggle = { view = "images", id = "auto-remove" }
+
+[[steps]]
+type = { view = "images", id = "ports-0-key", text = "6380" }
+
+[[steps]]
+type = { view = "images", id = "ports-0-value", text = "6379" }
+
+[[steps]]
+type = { view = "images", id = "ports-1-key", text = "06380" }
+
+[[steps]]
+submit_form = { view = "images", id = "create" }
+
+[[steps]]
+snapshot = "duplicate host port"
+
+[[steps]]
+type = { view = "images", id = "ports-1-key", text = "" }
+
+[[steps]]
+choose = { view = "images", id = "section", choice = "mounts" }
+
+[[steps]]
+click = { view = "images", id = "pick-mount" }
+
+[[steps]]
+answer_input = false
+
+[[steps]]
+snapshot = "cancelled folder picker"
+
+[[steps]]
+click = { view = "images", id = "pick-mount" }
+
+[[steps]]
+answer_input = "/data"
+
+[[steps]]
+choose = { view = "images", id = "section", choice = "env" }
+
+[[steps]]
+type = { view = "images", id = "env-0-key", text = "MODE" }
+
+[[steps]]
+type = { view = "images", id = "env-0-value", text = "test" }
+
+[[steps]]
+submit_form = { view = "images", id = "create" }
+
+[[steps]]
+snapshot = "missing mount destination"
+
+[[steps]]
+type = { view = "images", id = "mounts-0-value", text = "/store" }
+
+[[steps]]
+submit_form = { view = "images", id = "create" }
+
+[[steps]]
+snapshot = "started"
+
+[[steps]]
+rows = { view = "images", source = "images" }
+
+[[steps]]
+select = { view = "images", source = "images", rows = ["sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] }
+
+[[steps]]
+type = { view = "images", id = "filter-images", text = "redis" }
+
+[[steps]]
+click = { view = "images", id = "delete" }
+
+[[steps]]
+confirm = false
+
+[[steps]]
+click = { view = "images", id = "delete" }
+
+[[steps]]
+confirm = true
+
+[[steps]]
+snapshot = "partial removal"
+
+# A stale dialog cannot authorize a launch on the replacement context.
+[[steps]]
+rows = { view = "images", source = "images" }
+[[steps]]
+select = { view = "images", source = "images", rows = ["sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] }
+[[steps]]
+click = { view = "images", id = "delete" }
+[[steps]]
+settings = { user = { context = "default" } }
+[[steps]]
+confirm = true

@@ -1,0 +1,236 @@
+{
+  "log": [
+    "info: docker activated by view `containers`",
+    "info: watching containers",
+    "info: docker isn't running: failed to connect to the docker API at unix:///tmp/wisp-no-such.sock; check if the path is correct and if the daemon is running: dial unix /tmp/wisp-no-such.sock: connect: no such file or directory",
+    "info: docker isn't running: failed to connect to the docker API at unix:///tmp/wisp-no-such.sock; check if the path is correct and if the daemon is running: dial unix /tmp/wisp-no-such.sock: connect: no such file or directory",
+    "info: docker isn't running: failed to connect to the docker API at unix:///tmp/wisp-no-such.sock; check if the path is correct and if the daemon is running: dial unix /tmp/wisp-no-such.sock: connect: no such file or directory",
+    "info: docker isn't running: failed to connect to the docker API at unix:///tmp/wisp-no-such.sock; check if the path is correct and if the daemon is running: dial unix /tmp/wisp-no-such.sock: connect: no such file or directory",
+    "info: following docker events",
+    "info: following docker stats",
+    "info: context is now `wisp-no-such`",
+    "info: ending docker events: the context changed",
+    "info: ending docker stats: the context changed",
+    "info: watching containers",
+    "info: unknown context: Failed to initialize: unable to resolve docker endpoint: context \"wisp-no-such\": context not found: open /Users/me/.docker/contexts/meta/7dd130ff71d3db36e623a6f47408707d2d49c4d3aa53c8d483c6f5fdd545ae10/meta.json: no such file or directory"
+  ],
+  "snapshots": [
+    {
+      "name": "down",
+      "runs": [],
+      "step": 2,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"default\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  callout \"Docker isn't running.\" \"failed to connect to the docker API at unix:///tmp/wisp-no-such.sock; check if the path is correct and if the daemon is running: dial unix /tmp/wisp-no-such.sock: connect: no such file or directory\" warning",
+            "    button #retry \"Retry\" icon=refresh-cw"
+          ],
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    },
+    {
+      "name": "up",
+      "runs": [],
+      "step": 8,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  callout \"No containers.\" \"Containers you run with docker run or docker compose up show here.\"",
+            "    button #refresh-empty \"Refresh\" icon=refresh-cw"
+          ],
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stats",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "wisp-no-such",
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"wisp-no-such\" muted",
+        "  toolbar",
+        "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+        "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+        "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+        "    separator",
+        "    text-field #filter \"Filter containers\" value=\"\"",
+        "  callout \"Failed to initialize: unable to resolve docker endpoint: context \\\"wisp-no-such\\\": context not found: open /Users/me/.docker/contexts/meta/7dd130ff71d3db36e623a6f47408707d2d49c4d3aa53c8d483c6f5fdd545ae10/meta.json: no such file or directory\" \"\" danger",
+        "    button #switch-context-empty \"Switch Context…\" icon=network",
+        "    button #retry \"Retry\" icon=refresh-cw"
+      ],
+      "title": "Docker",
+      "view": "containers"
+    }
+  ]
+}

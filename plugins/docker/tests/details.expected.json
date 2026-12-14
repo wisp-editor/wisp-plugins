@@ -1,0 +1,546 @@
+{
+  "confirms": [
+    {
+      "answer": true,
+      "confirm": "Open",
+      "destructive": false,
+      "id": 8,
+      "message": "http://127.0.0.1:18080/",
+      "title": "Open published port?"
+    },
+    {
+      "answer": false,
+      "confirm": "Remove",
+      "destructive": true,
+      "id": 14,
+      "message": "It is running and will be stopped first.",
+      "title": "Remove the container wisp-kit-web?"
+    }
+  ],
+  "external": [
+    {
+      "clipboard_bytes": 64
+    },
+    {
+      "browser": "http://127.0.0.1:18080/"
+    }
+  ],
+  "keys": [
+    {
+      "bound": "remove",
+      "keys": "cmd-backspace",
+      "platform": "macos",
+      "profile": "vscode",
+      "runs": "remove",
+      "step": 21
+    }
+  ],
+  "log": [
+    "info: docker activated by view `containers`",
+    "info: watching containers",
+    "info: following docker events",
+    "info: following docker stats",
+    "info: ending docker events: the plugin is stopping",
+    "info: ending docker stats: the plugin is stopping"
+  ],
+  "opened": [
+    {
+      "path": "$SCRATCH/inspect/wisp-kit-web.json"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "nothing-selected",
+      "runs": [],
+      "step": 4,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    text \"Select a container or a Compose project to see its details.\" muted"
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 9
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    },
+    {
+      "name": "web-selected",
+      "runs": [],
+      "step": 6,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    stack",
+            "      toolbar",
+            "        button #inspect-json-details \"Inspect as JSON\" icon=braces tooltip=\"Open docker inspect's JSON in an editor\"",
+            "        button #copy-id-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1 \"Copy ID\"",
+            "        button #browse-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1-18080 \"Open 127.0.0.1:18080\"",
+            "      text line \"Last minute, one sample per second\" \"CPU %\" max=100 Tone::Info [0.54] \"CPU 0.54%\"",
+            "      text line \"Last minute, one sample per second\" \"Memory %\" max=100 Tone::Success [0.25] \"Memory 20.2 MiB of 7.7 GiB (0.25%)\"",
+            "      markdown \"### Overview\\n\\n| Field | Value |\\n| --- | --- |\\n| Name | wisp-kit-web |\\n| ID | 0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1 |\\n| Image | nginx:1.27-alpine |\\n| Image ID | sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 |\\n| Digest | sha256:63ffc0d1f14e4082b832c6a42e606e9a0384a526f16ddd720af7c1f018f2f7c4 |\\n| State | running (healthy) |\\n| Started | 2026-12-08 18:40:04 UTC |\\n| Restart policy | no |\\n| Command | nginx -g daemon off; |\\n| Entrypoint | /docker-entrypoint.sh |\\n| Created | 2026-12-08 18:40:04 UTC |\\n| Platform | linux/arm64/v8 |\\n\\n### Ports\\n\\n| Container | Host |\\n| --- | --- |\\n| 80/tcp | 18080 |\\n\\n### Networks\\n\\n| Network | IP address | Gateway |\\n| --- | --- | --- |\\n| bridge | 172.17.0.2 | 172.17.0.1 |\\n\\n### Labels\\n\\n| Name | Value |\\n| --- | --- |\\n| maintainer | NGINX Docker Maintainers \\\\<docker-maint@nginx.com\\\\> |\\n| wisp.kit | s5 |\\n\\n### Environment\\n\\n| Name | Value |\\n| --- | --- |\\n| PATH | /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin |\\n| NGINX\\\\_VERSION | 1.27.5 |\\n| PKG\\\\_RELEASE | 1 |\\n| DYNPKG\\\\_RELEASE | 1 |\\n| NJS\\\\_VERSION | 0.8.10 |\\n| NJS\\\\_RELEASE | 1 |\\n\""
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 9
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    },
+    {
+      "name": "web-after-event",
+      "runs": [],
+      "step": 13,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    stack",
+            "      toolbar",
+            "        button #inspect-json-details \"Inspect as JSON\" icon=braces tooltip=\"Open docker inspect's JSON in an editor\"",
+            "        button #copy-id-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1 \"Copy ID\"",
+            "        button #browse-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1-18080 \"Open 127.0.0.1:18080\"",
+            "      text line \"Last minute, one sample per second\" \"CPU %\" max=100 Tone::Info [0.54] \"CPU 0.54%\"",
+            "      text line \"Last minute, one sample per second\" \"Memory %\" max=100 Tone::Success [0.25] \"Memory 20.2 MiB of 7.7 GiB (0.25%)\"",
+            "      markdown \"### Overview\\n\\n| Field | Value |\\n| --- | --- |\\n| Name | wisp-kit-web |\\n| ID | 0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1 |\\n| Image | nginx:1.27-alpine |\\n| Image ID | sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 |\\n| Digest | sha256:63ffc0d1f14e4082b832c6a42e606e9a0384a526f16ddd720af7c1f018f2f7c4 |\\n| State | running (healthy) |\\n| Started | 2026-12-08 18:40:04 UTC |\\n| Restart policy | no |\\n| Command | nginx -g daemon off; |\\n| Entrypoint | /docker-entrypoint.sh |\\n| Created | 2026-12-08 18:40:04 UTC |\\n| Platform | linux/arm64/v8 |\\n\\n### Ports\\n\\n| Container | Host |\\n| --- | --- |\\n| 80/tcp | 18080 |\\n\\n### Networks\\n\\n| Network | IP address | Gateway |\\n| --- | --- | --- |\\n| bridge | 172.17.0.2 | 172.17.0.1 |\\n\\n### Labels\\n\\n| Name | Value |\\n| --- | --- |\\n| maintainer | NGINX Docker Maintainers \\\\<docker-maint@nginx.com\\\\> |\\n| wisp.kit | s5 |\\n\\n### Environment\\n\\n| Name | Value |\\n| --- | --- |\\n| PATH | /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin |\\n| NGINX\\\\_VERSION | 1.27.5 |\\n| PKG\\\\_RELEASE | 1 |\\n| DYNPKG\\\\_RELEASE | 1 |\\n| NJS\\\\_VERSION | 0.8.10 |\\n| NJS\\\\_RELEASE | 1 |\\n\""
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 9
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    },
+    {
+      "name": "project-selected",
+      "runs": [],
+      "step": 15,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    markdown \"### Compose project\\n\\n| Field | Value |\\n| --- | --- |\\n| Project | wisp-kit |\\n| Working dir | /Users/me/src/wisp-kit |\\n| Config files | /Users/me/src/wisp-kit/compose.yaml |\\n\\n### Containers\\n\\n| Name | State |\\n| --- | --- |\\n| wisp-kit-web-1 | running |\\n| wisp-kit-worker-1 | running |\\n\""
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 9
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    },
+    {
+      "name": "compose-container-selected",
+      "runs": [],
+      "step": 17,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    stack",
+            "      toolbar",
+            "        button #inspect-json-details \"Inspect as JSON\" icon=braces tooltip=\"Open docker inspect's JSON in an editor\"",
+            "        button #copy-id-4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103 \"Copy ID\"",
+            "        button #browse-4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103-18081 \"Open 127.0.0.1:18081\"",
+            "      text line \"Last minute, one sample per second\" \"CPU %\" max=100 Tone::Info [0.03] \"CPU 0.03%\"",
+            "      text line \"Last minute, one sample per second\" \"Memory %\" max=100 Tone::Success [0.12] \"Memory 9.5 MiB of 7.7 GiB (0.12%)\"",
+            "      markdown \"### Overview\\n\\n| Field | Value |\\n| --- | --- |\\n| Name | wisp-kit-web-1 |\\n| ID | 4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103 |\\n| Image | nginx:1.27-alpine |\\n| Image ID | sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 |\\n| Digest | sha256:63ffc0d1f14e4082b832c6a42e606e9a0384a526f16ddd720af7c1f018f2f7c4 |\\n| State | running |\\n| Started | 2026-12-08 18:40:45 UTC |\\n| Restart policy | no |\\n| Command | nginx -g daemon off; |\\n| Entrypoint | /docker-entrypoint.sh |\\n| Created | 2026-12-08 18:40:05 UTC |\\n| Platform | linux/arm64/v8 |\\n\\n### Ports\\n\\n| Container | Host |\\n| --- | --- |\\n| 80/tcp | 18081 |\\n\\n### Networks\\n\\n| Network | IP address | Gateway |\\n| --- | --- | --- |\\n| wisp-kit\\\\_default | 172.18.0.3 | 172.18.0.1 |\\n\\n### Compose\\n\\n| Field | Value |\\n| --- | --- |\\n| Project | wisp-kit |\\n| Service | web |\\n| Working dir | /Users/me/src/wisp-kit |\\n| Config files | /Users/me/src/wisp-kit/compose.yaml |\\n\\n### Labels\\n\\n| Name | Value |\\n| --- | --- |\\n| com.docker.compose.config-hash | 28a707b313d9b4857953c359415fcea05cd97c959fd8430319e43d8d7288a82f |\\n| com.docker.compose.container-number | 1 |\\n| com.docker.compose.image | sha256:63ffc0d1f14e4082b832c6a42e606e9a0384a526f16ddd720af7c1f018f2f7c4 |\\n| com.docker.compose.oneoff | False |\\n| com.docker.compose.project | wisp-kit |\\n| com.docker.compose.project.config\\\\_files | /Users/me/src/wisp-kit/compose.yaml |\\n| com.docker.compose.project.working\\\\_dir | /Users/me/src/wisp-kit |\\n| com.docker.compose.service | web |\\n| com.docker.compose.version | 5.8.1 |\\n| maintainer | NGINX Docker Maintainers \\\\<docker-maint@nginx.com\\\\> |\\n| wisp.kit | s5 |\\n\\n### Environment\\n\\n| Name | Value |\\n| --- | --- |\\n| PATH | /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin |\\n| NGINX\\\\_VERSION | 1.27.5 |\\n| PKG\\\\_RELEASE | 1 |\\n| DYNPKG\\\\_RELEASE | 1 |\\n| NJS\\\\_VERSION | 0.8.10 |\\n| NJS\\\\_RELEASE | 1 |\\n\""
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 9
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    },
+    {
+      "name": "selection-cleared",
+      "runs": [],
+      "step": 19,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+            "  toolbar",
+            "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+            "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+            "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+            "    separator",
+            "    text-field #filter \"Filter containers\" value=\"\"",
+            "  split #main",
+            "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+            "    text \"Select a container or a Compose project to see its details.\" muted"
+          ],
+          "rows": {
+            "containers": {
+              "rows": [
+                "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+                "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+                "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+                "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+                "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+                "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+              ],
+              "total": 9
+            }
+          },
+          "title": "Docker",
+          "view": "containers"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stats",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+        "  toolbar",
+        "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+        "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+        "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+        "    separator",
+        "    text-field #filter \"Filter containers\" value=\"\"",
+        "  split #main",
+        "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+        "    stack",
+        "      toolbar",
+        "        button #inspect-json-details \"Inspect as JSON\" icon=braces tooltip=\"Open docker inspect's JSON in an editor\"",
+        "        button #copy-id-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1 \"Copy ID\"",
+        "        button #browse-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1-18080 \"Open 127.0.0.1:18080\"",
+        "      text line \"Last minute, one sample per second\" \"CPU %\" max=100 Tone::Info [0.54] \"CPU 0.54%\"",
+        "      text line \"Last minute, one sample per second\" \"Memory %\" max=100 Tone::Success [0.25] \"Memory 20.2 MiB of 7.7 GiB (0.25%)\"",
+        "      markdown \"### Overview\\n\\n| Field | Value |\\n| --- | --- |\\n| Name | wisp-kit-web |\\n| ID | 0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1 |\\n| Image | nginx:1.27-alpine |\\n| Image ID | sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 |\\n| Digest | sha256:63ffc0d1f14e4082b832c6a42e606e9a0384a526f16ddd720af7c1f018f2f7c4 |\\n| State | running (healthy) |\\n| Started | 2026-12-08 18:40:04 UTC |\\n| Restart policy | no |\\n| Command | nginx -g daemon off; |\\n| Entrypoint | /docker-entrypoint.sh |\\n| Created | 2026-12-08 18:40:04 UTC |\\n| Platform | linux/arm64/v8 |\\n\\n### Ports\\n\\n| Container | Host |\\n| --- | --- |\\n| 80/tcp | 18080 |\\n\\n### Networks\\n\\n| Network | IP address | Gateway |\\n| --- | --- | --- |\\n| bridge | 172.17.0.2 | 172.17.0.1 |\\n\\n### Labels\\n\\n| Name | Value |\\n| --- | --- |\\n| maintainer | NGINX Docker Maintainers \\\\<docker-maint@nginx.com\\\\> |\\n| wisp.kit | s5 |\\n\\n### Environment\\n\\n| Name | Value |\\n| --- | --- |\\n| PATH | /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin |\\n| NGINX\\\\_VERSION | 1.27.5 |\\n| PKG\\\\_RELEASE | 1 |\\n| DYNPKG\\\\_RELEASE | 1 |\\n| NJS\\\\_VERSION | 0.8.10 |\\n| NJS\\\\_RELEASE | 1 |\\n\""
+      ],
+      "rows": {
+        "containers": {
+          "rows": [
+            "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+            "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds | ~0.03% [1] | 9.5 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+            "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.02% [1] | 1.3 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+            "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~98.79% [1] | 548 KiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+            "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+            "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+            "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds | ~0.09% [1] | 3.6 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+            "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+            "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) | ~0.00% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+            "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) | ~0.92% [1] | 2.0 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)",
+            "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) | ~0.54% [1] | 20.2 MiB {tooltip=\"Limit 7.7 GiB\"} (container, actions: stop restart logs shell inspect-json)"
+          ],
+          "total": 9
+        }
+      },
+      "title": "Docker",
+      "view": "containers"
+    }
+  ]
+}

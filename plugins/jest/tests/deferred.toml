@@ -1,0 +1,26 @@
+description = "deferred: nothing lists or runs at start and the status says deferred; the first run leaves the mode, lists the tests and runs them."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "deferred"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["--testLocationInResults", "..."]
+exit_code = 1
+output = [{ stderr_file = "data/run.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+menu = { slot = "testing_item_inline", places = ["Testing"], test_kind = "folder", tags = ["workspace-root"] }
+
+[[steps]]
+run = "all"

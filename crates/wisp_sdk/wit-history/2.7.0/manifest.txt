@@ -1,0 +1,474 @@
+activation
+activation.languages
+activation.startup
+activation.workspace_contains
+agent_servers
+agent_servers.<id>.args
+agent_servers.<id>.command
+agent_servers.<id>.env
+agent_servers.<id>.icon
+agent_servers.<id>.install
+agent_servers.<id>.install.<platform>.program
+agent_servers.<id>.install.<platform>.root
+agent_servers.<id>.install.<platform>.sha256
+agent_servers.<id>.install.<platform>.url
+agent_servers.<id>.install.bin
+agent_servers.<id>.install.darwin-arm64
+agent_servers.<id>.install.darwin-x64
+agent_servers.<id>.install.linux-arm64
+agent_servers.<id>.install.linux-arm64-musl
+agent_servers.<id>.install.linux-x64
+agent_servers.<id>.install.linux-x64-musl
+agent_servers.<id>.install.npm
+agent_servers.<id>.install.version
+agent_servers.<id>.install.win-arm64
+agent_servers.<id>.install.win-x64
+authors
+capabilities
+capabilities.cargo-test-artifacts
+capabilities.debug
+capabilities.inlay-hints
+capabilities.process
+capabilities.project-python
+capabilities.support-files
+capabilities.terminal
+capabilities.workspace
+capabilities.workspace = "read"
+capabilities.workspace = "write"
+code_lens_providers
+code_lens_providers.<id>.args
+code_lens_providers.<id>.command
+code_lens_providers.<id>.languages
+code_lens_providers.<id>.wasm
+code_lens_providers.<id>.workspace_files
+commands
+commands[].icon
+commands[].id
+commands[].keys
+commands[].keys.<profile>.linux
+commands[].keys.<profile>.macos
+commands[].keys.<profile>.other
+commands[].keys.<profile>.windows
+commands[].palette
+commands[].title
+commands[].when
+completion_providers
+completion_providers.<id>.args
+completion_providers.<id>.command
+completion_providers.<id>.languages
+completion_providers.<id>.wasm
+completion_providers.<id>.workspace_files
+component
+context
+context.<name>.description
+context.<name>.type
+context.<name>.type = "bool"
+context.<name>.type = "string"
+context.<name>.values
+debug_adapters
+debug_adapters.<id>.args
+debug_adapters.<id>.command
+debug_adapters.<id>.configurations
+debug_adapters.<id>.configurations[].languages
+debug_adapters.<id>.configurations[].name
+debug_adapters.<id>.configurations[].request
+debug_adapters.<id>.configurations[].request = "attach"
+debug_adapters.<id>.configurations[].request = "launch"
+debug_adapters.<id>.configurations[].workspace_contains
+debug_adapters.<id>.env
+debug_adapters.<id>.install
+debug_adapters.<id>.install.<platform>.program
+debug_adapters.<id>.install.<platform>.root
+debug_adapters.<id>.install.<platform>.sha256
+debug_adapters.<id>.install.<platform>.url
+debug_adapters.<id>.install.bin
+debug_adapters.<id>.install.darwin-arm64
+debug_adapters.<id>.install.darwin-x64
+debug_adapters.<id>.install.linux-arm64
+debug_adapters.<id>.install.linux-arm64-musl
+debug_adapters.<id>.install.linux-x64
+debug_adapters.<id>.install.linux-x64-musl
+debug_adapters.<id>.install.npm
+debug_adapters.<id>.install.version
+debug_adapters.<id>.install.win-arm64
+debug_adapters.<id>.install.win-x64
+debug_adapters.<id>.name
+debug_adapters.<id>.target_for
+debug_adapters.<id>.transport
+debug_adapters.<id>.transport = "connect"
+debug_adapters.<id>.transport = "listen"
+debug_adapters.<id>.transport = "stdio"
+definition_providers
+definition_providers.<id>.args
+definition_providers.<id>.command
+definition_providers.<id>.languages
+definition_providers.<id>.wasm
+definition_providers.<id>.workspace_files
+description
+diagnostics
+diagnostics.<id>.args
+diagnostics.<id>.code_actions
+diagnostics.<id>.command
+diagnostics.<id>.languages
+diagnostics.<id>.output
+diagnostics.<id>.output = "json"
+diagnostics.<id>.trigger
+diagnostics.<id>.trigger = "manual"
+diagnostics.<id>.trigger = "on-save"
+diagnostics.<id>.workspace_files
+formatters
+formatters.<id>.args
+formatters.<id>.command
+formatters.<id>.languages
+hover_providers
+hover_providers.<id>.args
+hover_providers.<id>.command
+hover_providers.<id>.languages
+hover_providers.<id>.wasm
+hover_providers.<id>.workspace_files
+icon = "activity"
+icon = "arrow-down-to-line"
+icon = "bell"
+icon = "book-open"
+icon = "boxes"
+icon = "braces"
+icon = "bug"
+icon = "camera"
+icon = "check"
+icon = "circle-check"
+icon = "circle-pause"
+icon = "circle-play"
+icon = "circle-stop"
+icon = "circle-x"
+icon = "clock"
+icon = "code"
+icon = "container"
+icon = "copy"
+icon = "cpu"
+icon = "ellipsis"
+icon = "eye"
+icon = "eye-off"
+icon = "file"
+icon = "file-text"
+icon = "flask-conical"
+icon = "folder"
+icon = "funnel"
+icon = "git-branch"
+icon = "hammer"
+icon = "hard-drive"
+icon = "info"
+icon = "layers"
+icon = "list"
+icon = "list-checks"
+icon = "memory-stick"
+icon = "network"
+icon = "package"
+icon = "pause"
+icon = "pencil"
+icon = "play"
+icon = "plus"
+icon = "refresh-cw"
+icon = "rocket"
+icon = "rotate-ccw"
+icon = "scroll-text"
+icon = "search"
+icon = "settings"
+icon = "skip-forward"
+icon = "sparkles"
+icon = "square"
+icon = "square-terminal"
+icon = "step-forward"
+icon = "terminal"
+icon = "test-tube"
+icon = "trash"
+icon = "triangle-alert"
+icon = "wrench"
+icon = "x"
+icon = "zap"
+icon_themes
+id
+inlay_hint_providers
+inlay_hint_providers.<id>.args
+inlay_hint_providers.<id>.command
+inlay_hint_providers.<id>.languages
+inlay_hint_providers.<id>.wasm
+inlay_hint_providers.<id>.workspace_files
+key: alt
+key: backspace
+key: control
+key: delete
+key: down
+key: end
+key: enter
+key: escape
+key: f1
+key: f10
+key: f11
+key: f12
+key: f13
+key: f14
+key: f15
+key: f16
+key: f17
+key: f18
+key: f19
+key: f2
+key: f20
+key: f21
+key: f22
+key: f23
+key: f24
+key: f25
+key: f26
+key: f27
+key: f28
+key: f29
+key: f3
+key: f30
+key: f31
+key: f32
+key: f33
+key: f34
+key: f35
+key: f4
+key: f5
+key: f6
+key: f7
+key: f8
+key: f9
+key: function
+key: home
+key: insert
+key: left
+key: menu
+key: pagedown
+key: pageup
+key: platform
+key: right
+key: shift
+key: space
+key: tab
+key: up
+keymap: bindings
+keymap: bindings[].args
+keymap: bindings[].args.args
+keymap: bindings[].args.command
+keymap: bindings[].args.plugin
+keymap: bindings[].command
+keymap: bindings[].context
+keymap: bindings[].keys
+keymap: bindings[].keys.linux
+keymap: bindings[].keys.macos
+keymap: bindings[].keys.other
+keymap: bindings[].keys.windows
+keymap: bindings[].terminal
+keymap: bindings[].unbind
+keymap: bindings[].upstream
+keymap: context AgentPanel
+keymap: context BranchPicker
+keymap: context DebugConsole
+keymap: context DebugTool
+keymap: context DebugVariables
+keymap: context DebugWatch
+keymap: context GitPanel
+keymap: context ImageViewer
+keymap: context Input
+keymap: context LayoutMode
+keymap: context MarkdownPreview
+keymap: context MarkdownTab
+keymap: context Picker
+keymap: context PopupMenu
+keymap: context ProjectPanel
+keymap: context Terminal
+keymap: context TestingTool
+keymap: context TestingTree
+keymap: context Tree
+keymap: context UncommittedChanges
+keymap: context Workspace
+keymap: context debug_state
+keymap: context debug_state == idle
+keymap: context debug_state == running
+keymap: context debug_state == stopped
+keymap: context language
+keymap: context mode
+keymap: context mode == editor
+keymap: description
+keymap: extends
+keymap: id
+keymap: menu_only
+keymap: name
+keymap: terminal
+keymap: terminal.keep
+keymap: terminal.leave
+keymaps
+language_providers
+language_servers
+language_servers.<id>.args
+language_servers.<id>.commands
+language_servers.<id>.hooks
+language_servers.<id>.hooks = "command"
+language_servers.<id>.hooks = "initialization-options"
+language_servers.<id>.hooks = "root"
+language_servers.<id>.hooks = "workspace-configuration"
+language_servers.<id>.initialization_options
+language_servers.<id>.install
+language_servers.<id>.install.<platform>.program
+language_servers.<id>.install.<platform>.root
+language_servers.<id>.install.<platform>.sha256
+language_servers.<id>.install.<platform>.url
+language_servers.<id>.install.bin
+language_servers.<id>.install.darwin-arm64
+language_servers.<id>.install.darwin-x64
+language_servers.<id>.install.linux-arm64
+language_servers.<id>.install.linux-arm64-musl
+language_servers.<id>.install.linux-x64
+language_servers.<id>.install.linux-x64-musl
+language_servers.<id>.install.npm
+language_servers.<id>.install.version
+language_servers.<id>.install.win-arm64
+language_servers.<id>.install.win-x64
+language_servers.<id>.language_ids
+language_servers.<id>.languages
+language_servers.<id>.name
+language_servers.<id>.root
+language_servers.<id>.root = "nearest"
+language_servers.<id>.root = "topmost"
+language_servers.<id>.root_markers
+language_servers.<id>.settings
+language_servers.<id>.version_args
+languages
+languages[].file_names
+languages[].grammar
+languages[].grammar.name
+languages[].grammar.path
+languages[].grammar.source
+languages[].id
+languages[].interpreters
+languages[].name
+languages[].suffixes
+license
+menus
+menus.<slot>[].command
+menus.<slot>[].group
+menus.<slot>[].when
+menus.app
+menus.editor_context
+menus.project_context
+menus.run
+menus.tab_context
+menus.testing_gutter
+menus.testing_item
+menus.testing_item_inline
+menus.view_item
+modifier: alt
+modifier: cmd
+modifier: ctrl
+modifier: fn
+modifier: secondary
+modifier: shift
+modifier: super
+modifier: win
+name
+queries
+queries[].kind
+queries[].kind = "highlights"
+queries[].kind = "injections"
+queries[].kind = "locals"
+queries[].language
+queries[].mode
+queries[].mode = "extend"
+queries[].mode = "replace"
+queries[].path
+reference_providers
+reference_providers.<id>.args
+reference_providers.<id>.command
+reference_providers.<id>.languages
+reference_providers.<id>.wasm
+reference_providers.<id>.workspace_files
+repository
+settings
+settings.<key>.default
+settings.<key>.description
+settings.<key>.scope
+settings.<key>.scope = "any"
+settings.<key>.scope = "user"
+settings.<key>.title
+settings.<key>.type
+settings.<key>.type = "bool"
+settings.<key>.type = "enum"
+settings.<key>.type = "int"
+settings.<key>.type = "json"
+settings.<key>.type = "map"
+settings.<key>.type = "number"
+settings.<key>.type = "string"
+settings.<key>.type = "strings"
+settings.<key>.values
+snippets
+snippets[].languages
+snippets[].path
+symbol_providers
+symbol_providers.<id>.args
+symbol_providers.<id>.command
+symbol_providers.<id>.languages
+symbol_providers.<id>.wasm
+symbol_providers.<id>.workspace_files
+testing
+testing.collection
+testing.label
+testing.profiles
+testing.profiles = "coverage"
+testing.profiles = "debug"
+testing.profiles = "run"
+testing.tags
+themes
+untrusted
+untrusted = "limited"
+untrusted = "supported"
+version
+views
+views[].icon
+views[].id
+views[].many
+views[].place
+views[].place = "bottom"
+views[].place = "left"
+views[].place = "right"
+views[].place = "stage"
+views[].title
+when: Editor
+when: PluginView
+when: ProjectPanel
+when: Terminal
+when: Testing
+when: Workspace
+when: debug_state
+when: debug_state == idle
+when: debug_state == running
+when: debug_state == stopped
+when: language
+when: os
+when: os == linux
+when: os == macos
+when: os == windows
+when: test_kind
+when: test_kind == file
+when: test_kind == folder
+when: test_kind == suite
+when: test_kind == test
+when: test_state
+when: test_state == errored
+when: test_state == failed
+when: test_state == passed
+when: test_state == queued
+when: test_state == running
+when: test_state == skipped
+when: test_state == unknown
+when: test_state == unrun
+when: view
+when: view_item
+workspace_edit_providers
+workspace_edit_providers.<id>.args
+workspace_edit_providers.<id>.command
+workspace_edit_providers.<id>.languages
+workspace_edit_providers.<id>.wasm
+workspace_edit_providers.<id>.workspace_files

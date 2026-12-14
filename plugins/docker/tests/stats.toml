@@ -1,0 +1,222 @@
+description = "CPU and Memory from streaming `docker stats`: the recorded frames with their cursor codes, 500 ms apart (stats-stream-5s cut into frames). Every second frame is a sample, so the sparkline's count after its label reads [1], [2] and [3] over frames 1, 3 and 5: the first frame fills CPU (a sparkline with the CLI's percentage) and Memory (with the limit as tooltip) for running containers only; wisp-kit-unhealthy, killed mid-stream, reads 0.00% and then drops out, leaving its cells blank. A minute more of frames (64 samples taken) keeps the history at 60, so the sparklines read [60]. Turning the stats setting off ends the stream and blanks the cells; on starts it again. A stream that ends by itself blanks the cells until the next list reopens it."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+output = [
+    { stdout_file = "data/stats-frame-1.out" },
+    { stdout_file = "data/stats-frame-2.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-3.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-4.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+]
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+# Frame 1 is the first sample: [1].
+[[steps]]
+snapshot = "first-frame"
+
+# Frames 2 and 3: frame 3 is the second sample, [2], wisp-kit-unhealthy at 0.00%.
+[[steps]]
+advance_ms = 1000
+
+[[steps]]
+snapshot = "unhealthy-at-zero"
+
+# Frames 4 and 5: [3], and wisp-kit-unhealthy is gone from the sample.
+[[steps]]
+advance_ms = 1000
+
+[[steps]]
+snapshot = "unhealthy-gone"
+
+# Frames 6 and 7, then a minute more: 120 frames make 60 more samples, and
+# the history stops at 60.
+[[steps]]
+advance_ms = 1000
+
+[[steps]]
+emit = { program = "docker", args = ["...", "stats", "--no-trunc", "--format", "json"], output = [
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-5.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-6.out", delay_ms = 500 },
+    { stdout_file = "data/stats-frame-7.out", delay_ms = 500 },
+] }
+
+[[steps]]
+advance_ms = 60000
+
+[[steps]]
+snapshot = "a-minute-later"
+
+[[steps]]
+settings = { user = { stats = false } }
+
+[[steps]]
+snapshot = "stats-off"
+
+# On again: a new stream, whose seven frames print over 3 s; the history
+# starts over and reads [4].
+[[steps]]
+settings = { user = { stats = true } }
+
+[[steps]]
+advance_ms = 3000
+
+[[steps]]
+snapshot = "stats-on"
+
+# The stream ends by itself (the daemon restarted, say): the cells go
+# blank, and the 30 s re-list opens it again.
+[[steps]]
+end = { program = "docker", args = ["...", "stats", "--no-trunc", "--format", "json"], exit_code = 0 }
+
+[[steps]]
+snapshot = "stats-ended"
+
+[[steps]]
+advance_ms = 30000

@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "react"
+name = "React"
+version = "0.1.0"
+description = "Navigate React projects and run the owning package's scripts."
+component = "react.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to React Project File"
+
+[[commands]]
+id = "dev"
+title = "Start React Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build React Package"
+
+[[commands]]
+id = "debug"
+title = "Debug React Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find React Test Files"
+
+[[commands]]
+id = "test"
+title = "Run React Test Script"

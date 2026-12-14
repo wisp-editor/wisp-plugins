@@ -1,0 +1,98 @@
+{
+  "activation": "workspace-contains:**/jest.config.{js,ts,mjs,cjs,json}",
+  "context": {
+    "disabled": true,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `**/jest.config.{js,ts,mjs,cjs,json}`",
+    "info: app: 1 test files",
+    "info: settings changed: monitor_long_run",
+    "info: app: 1 test files",
+    "info: settings changed: enable, monitor_long_run, node_env, root_path, run_mode, use_dashed_args"
+  ],
+  "notices": [
+    {
+      "actions": [
+        "Turn Off"
+      ],
+      "id": 5,
+      "level": "warning",
+      "message": "Jest has run for more than 5 s in app. A test may hang: run fewer tests, or turn this warning off."
+    }
+  ],
+  "settings_writes": [
+    {
+      "key": "monitor_long_run",
+      "scope": "user",
+      "value": "off"
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "--list-tests",
+        "--json",
+        "--output-file",
+        "$SCRATCH/jest-list-1.json",
+        "--watch-all=false"
+      ],
+      "cwd": "packages/app",
+      "env": {
+        "NODE_ENV": "test",
+        "TZ": "UTC"
+      },
+      "program": "packages/app/node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--test-location-in-results",
+        "--json",
+        "--use-stderr",
+        "--output-file",
+        "$SCRATCH/jest-run-2.json",
+        "--watch-all=false"
+      ],
+      "cwd": "packages/app",
+      "env": {
+        "NODE_ENV": "test",
+        "TZ": "UTC"
+      },
+      "program": "packages/app/node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--list-tests",
+        "--json",
+        "--output-file",
+        "$SCRATCH/jest-list-3.json",
+        "--watch-all=false"
+      ],
+      "cwd": "packages/app",
+      "env": {
+        "NODE_ENV": "test",
+        "TZ": "UTC"
+      },
+      "program": "packages/app/node_modules/.bin/jest"
+    }
+  ],
+  "state": "running",
+  "testing": {
+    "runs": [
+      {
+        "ended": true,
+        "name": "Jest",
+        "output": "PASS src/mul.test.js\n",
+        "profile": "run",
+        "request": 1,
+        "run": 3,
+        "states": {
+          "packages/app/src/mul.test.js#multiplies": {
+            "duration_ms": 1,
+            "state": "passed"
+          }
+        }
+      }
+    ]
+  }
+}

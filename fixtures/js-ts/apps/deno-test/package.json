@@ -1,0 +1,8 @@
+{
+  "name": "@audit/deno-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "deno test sample.test.js"
+  }
+}

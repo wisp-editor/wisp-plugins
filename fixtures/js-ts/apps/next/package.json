@@ -1,0 +1,22 @@
+{
+  "name": "@audit/next",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --webpack",
+    "build": "next build --webpack"
+  },
+  "dependencies": {
+    "@audit/shared": "workspace:*",
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "@audit/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@biomejs/biome": "2.2.2",
+    "typescript": "6.0.3",
+    "prettier": "3.9.6"
+  }
+}

@@ -1,0 +1,13 @@
+description = "Opening a project with node_modules/.bin/jest starts Jest, which lists the test files and shows their describe and test blocks; test.each and template names show as their source text."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "--json", "--outputFile", "*", "--watchAll=false"]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[steps]]
+activate = "open"

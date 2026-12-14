@@ -1,0 +1,23 @@
+# The guest SDK for Wisp's code plugins. It travels with its WIT (`wit/`)
+# into the authoring kit, outside this workspace, so it names its own
+# fields and dependency versions instead of inheriting the workspace's.
+[package]
+name = "wisp_sdk"
+version = "2.13.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Names the key that failed when settings or stored JSON don't fit a type.
+serde_path_to_error = "0.1"
+# The newest release whose components wasmtime 48 loads.
+wit-bindgen = { version = "0.64", default-features = false, features = ["macros", "realloc", "std"] }
+
+# Reads the preopened folders' flags, so `fs` can name the capability a
+# path needs. Wisp runs plugins only as `wasm32-wasip2` components.
+[target.'cfg(target_family = "wasm")'.dependencies]
+wasip2 = "1"

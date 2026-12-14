@@ -1,0 +1,37 @@
+description = "The status count after a partial run fails a test in a file that had passed (on-demand): the file run passes and counts passed; the test then fails alone, and the file counts failed. Before, only a run of the whole file changed the count."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+# The one test alone, after its expectation changed: it fails.
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*", "--testNamePattern", "^multiplies$"]
+exit_code = 1
+output = [{ stderr = "FAIL src/mul.test.js\n  ● multiplies\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 7\n    Received: 6\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 1 total\n" }]
+writes = [{ path_after = "--outputFile", text = '''{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"failed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"failed","duration":2,"failureMessages":["Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 7\nReceived: 6\n    at Object.toBe ($PROJECT/src/mul.test.js:2:17)"],"location":{"line":1,"column":1}}]}]}''' }]
+
+# The whole file: it passes.
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*"]
+output = [{ stderr = "PASS src/mul.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\n" }]
+writes = [{ path_after = "--outputFile", text = '''{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"passed","duration":1,"failureMessages":[],"location":{"line":1,"column":1}}]}]}''' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = { include = ["src/mul.test.js"] }
+
+[[steps]]
+change = [{ path = "src/mul.test.js", text = "test('multiplies', () => {\n  expect(2 * 3).toBe(7);\n});\n" }]
+
+[[steps]]
+run = { include = ["src/mul.test.js#multiplies"] }

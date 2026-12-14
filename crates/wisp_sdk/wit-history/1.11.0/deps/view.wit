@@ -1,0 +1,430 @@
+/// The plugin's own views: tools and tabs declared under `[[views]]` in
+/// `wisp-plugin.toml`, whose content the plugin describes and Wisp draws.
+/// Needs no capability.
+///
+/// How a view works:
+/// - A view with `many = false` is a tool, one per window, which the user
+///   opens from View > Tools, the palette or an area's + button. A view
+///   with `many = true` is a tab the plugin opens with a key, one per key.
+/// - Wisp tells the plugin a view is open with `events.opened`, then asks
+///   for its content with `events.render` when it comes into sight, and
+///   again after `host.invalidate`. A render is a pure read of the
+///   plugin's state: one that must fetch something renders what it has,
+///   fetches, then invalidates.
+/// - A render is a flat list of nodes in pre-order. Node 0 is the root,
+///   and every other node names its parent by an index lower than its
+///   own. Siblings keep list order.
+/// - Nodes that send events or keep state (buttons, toggles, text fields,
+///   rows, splits, logs) need an `id`, unique within the render. Wisp
+///   keeps their state across renders by id: scroll, selection,
+///   expansion, a split's divider, focus, and a field's text while it has
+///   the keyboard.
+/// - Rows come from the plugin a page at a time through `events.rows`, for
+///   the range in sight, so a source may hold many thousands of rows.
+/// - What the user does comes back as `events.event`, with the ids the
+///   plugin gave.
+/// - Limits: at most 2,000 nodes and a depth of 32; titles and text at
+///   most 4 KiB each, badges at most 32 characters, Markdown at most
+///   256 KiB, the whole render at most 1 MiB; ids at most 128 bytes. A
+///   render or a page that breaks one fails, and Wisp keeps the last good
+///   render under a strip naming the node and the limit, such as
+///   "view.render: node 4 (`badge`) text is 41 characters; badges take at
+///   most 32".
+package wisp:view@1.0.0;
+
+/// Types the host calls and the events share.
+interface types {
+  /// An open view: which one, and for a `many` view, the key the plugin
+  /// opened it with. A single view has no key.
+  record view {
+    /// The view's `id` under `[[views]]`.
+    id: string,
+    /// The key from `host.open`, or none for a single view.
+    key: option<string>,
+  }
+
+  /// A log stream from `host.create-log`, unique across restarts.
+  type log-id = u64;
+
+  /// A color by meaning. Wisp maps each to its theme, so text keeps its
+  /// contrast in every theme.
+  enum tone {
+    /// The text color.
+    default,
+    /// Quieter text, for what matters less.
+    muted,
+    info,
+    success,
+    warning,
+    danger,
+  }
+
+  /// Which side of its column a cell's content keeps to.
+  enum align {
+    start,
+    end,
+  }
+
+  /// A column of a rows node.
+  record column {
+    /// The heading.
+    title: string,
+    /// The width in pixels, held between 24 and 800, or none to share
+    /// what the fixed columns leave, never less than the heading's width
+    /// or 120 px; the rows scroll sideways when the columns don't fit.
+    width: option<u32>,
+    align: align,
+  }
+
+  /// How a rows node draws its rows.
+  enum form {
+    /// One line per row, without headings.
+    %list,
+    /// Rows under column headings.
+    table,
+    /// Rows with children the user opens and closes, with headings when
+    /// the node has columns.
+    tree,
+  }
+
+  /// How many rows the user can select.
+  enum selection-mode {
+    /// None: rows are only read and activated.
+    none,
+    /// One at a time.
+    one,
+  }
+
+  /// Something the user can do to a row, from its menu or as a button at
+  /// its end. A row lists in `row.actions` which of its node's actions it
+  /// offers.
+  record row-action {
+    /// Unique among the node's actions. `events.event` names it.
+    id: string,
+    /// The menu's words, and the button's tooltip and name.
+    title: string,
+    /// An icon name from Wisp's icon list. An inline action needs one.
+    icon: option<string>,
+    /// True also shows it as a button at the row's end, on hover and on
+    /// the selected row.
+    inline: bool,
+    tone: tone,
+    /// The row menu's group, as VS Code's menus have: a line parts two
+    /// actions next to each other in different groups. None is a group
+    /// of its own.
+    group: option<string>,
+  }
+
+  /// A list, table or tree whose rows come from `events.rows`.
+  record rows {
+    form: form,
+    /// The plugin's name for where the rows come from, which
+    /// `events.rows` and `host.source-changed` take. Any text the plugin
+    /// picks.
+    source: string,
+    /// The columns. A row has at most as many cells as there are columns,
+    /// or one cell when there are none.
+    columns: list<column>,
+    selection: selection-mode,
+    actions: list<row-action>,
+    /// The text shown when the source has no rows, or none for Wisp's.
+    empty: option<string>,
+  }
+
+  /// A button in a toolbar or a callout. Clicking it sends `clicked`.
+  record button {
+    /// Its words, and its name for screen readers.
+    title: string,
+    /// An icon name from Wisp's icon list, or none.
+    icon: option<string>,
+    tooltip: option<string>,
+    tone: tone,
+    /// False draws it disabled.
+    enabled: bool,
+  }
+
+  /// A button that stays on or off in a toolbar. Clicking it sends
+  /// `toggled` with the new state, and the next render says which it is.
+  record toggle {
+    title: string,
+    icon: option<string>,
+    on: bool,
+  }
+
+  /// A one-line field in a toolbar. Typing sends `changed`, at most one
+  /// per 150 ms, and Enter sends `submitted`. While the field has the
+  /// keyboard, the user's text stays whatever the render says.
+  record text-field {
+    /// Shown in the empty field, and its name for screen readers.
+    placeholder: string,
+    value: string,
+  }
+
+  /// A line or paragraph.
+  record text {
+    text: string,
+    tone: tone,
+    /// True sets it in the editor's monospace font.
+    mono: bool,
+  }
+
+  /// Short text, at most 32 characters, in its tone's color: a state
+  /// such as "running".
+  record badge {
+    text: string,
+    tone: tone,
+  }
+
+  /// A box with a title and text, whose children are buttons: an empty
+  /// state ("Docker isn't running." with Retry) or an error in place. A
+  /// `danger` one is announced as an alert.
+  record callout {
+    tone: tone,
+    title: string,
+    text: string,
+  }
+
+  /// A trend line of recent values.
+  record sparkline {
+    /// At most 240 finite numbers, oldest first.
+    values: list<f64>,
+    /// The value at the top, or none for the largest value.
+    max: option<f64>,
+    tone: tone,
+    /// Its name for screen readers and its tooltip, such as "CPU 12.5%".
+    label: string,
+  }
+
+  /// What a node is.
+  variant kind {
+    /// Children top to bottom.
+    stack,
+    /// Children side by side.
+    row,
+    /// Two children side by side, stacked when the view is narrow, with a
+    /// divider the user drags. Needs an id.
+    split,
+    /// A line between what's before and after it, in a layout or a
+    /// toolbar.
+    separator,
+    /// A bar of buttons, toggles, text fields and separators.
+    toolbar,
+    /// Needs an id. Only in a toolbar or a callout.
+    button(button),
+    /// Needs an id. Only in a toolbar.
+    toggle(toggle),
+    /// Needs an id. Only in a toolbar.
+    text-field(text-field),
+    /// Needs an id.
+    rows(rows),
+    text(text),
+    /// Markdown, at most 256 KiB. Links to a file in the project open it,
+    /// and `http` and `https` links open in the browser when clicked.
+    markdown(string),
+    badge(badge),
+    callout(callout),
+    /// A log stream from `host.create-log`. Needs an id.
+    log(log-id),
+    /// A sparkline 48 px high with its label beside it.
+    sparkline(sparkline),
+  }
+
+  /// One node of a render.
+  record node {
+    /// The node's index in the render of its parent, which is lower than
+    /// its own, or none for node 0, the root.
+    parent: option<u32>,
+    /// Unique within the render, at most 128 bytes. Nodes that send events
+    /// or keep state need one.
+    id: option<string>,
+    kind: kind,
+  }
+
+  /// A cell of a row.
+  variant cell {
+    /// Text, with an optional icon before it.
+    text(text-cell),
+    badge(badge),
+    /// A sparkline the height of the row.
+    sparkline(sparkline),
+  }
+
+  /// A text cell.
+  record text-cell {
+    text: string,
+    tone: tone,
+    /// An icon name from Wisp's icon list, or none.
+    icon: option<string>,
+    /// Shown on hover and given to screen readers as the cell's
+    /// description, at most 4 KiB, or none.
+    tooltip: option<string>,
+  }
+
+  /// One row of a source.
+  record row {
+    /// Unique in the source. Wisp keeps selection and expansion by it.
+    id: string,
+    /// At most as many as the node's columns, or one without columns.
+    cells: list<cell>,
+    /// What kind of thing the row is, which `view_item` conditions in
+    /// `wisp-plugin.toml` read, such as `container`. None matches no
+    /// condition.
+    item-kind: option<string>,
+    /// True when the row has children, so a tree offers to open it.
+    children: bool,
+    /// True opens it the first time Wisp sees it. After that Wisp keeps
+    /// whether the user opened it.
+    expanded: bool,
+    /// True draws a spinner in place of the first cell's icon.
+    busy: bool,
+    /// The ids of the node's actions this row offers.
+    actions: list<string>,
+  }
+
+  /// A range of a source's rows.
+  record page {
+    /// How many rows the source has under the parent asked for.
+    total: u32,
+    /// The rows from the start asked for, at most as many as asked.
+    rows: list<row>,
+  }
+
+  /// A button or toggle by its node's id, with the toggle's new state.
+  record toggled {
+    id: string,
+    on: bool,
+  }
+
+  /// A text field by its node's id, with its text.
+  record field-text {
+    id: string,
+    text: string,
+  }
+
+  /// A row of a source.
+  record row-ref {
+    source: string,
+    row: string,
+  }
+
+  /// Rows of a source.
+  record rows-ref {
+    source: string,
+    rows: list<string>,
+  }
+
+  /// A row action on rows of a source.
+  record action-on-rows {
+    source: string,
+    /// The action's id from the rows node.
+    action: string,
+    rows: list<string>,
+  }
+
+  /// What the user did in a view.
+  variant view-event {
+    /// A button with this id was clicked.
+    clicked(string),
+    /// A toggle was clicked, and is now `on` or off.
+    toggled(toggled),
+    /// The user typed in a text field. At most one per 150 ms.
+    changed(field-text),
+    /// The user pressed Enter in a text field.
+    submitted(field-text),
+    /// The user pressed Enter on a row, or double-clicked it.
+    activated(row-ref),
+    /// The selection of a source changed: the rows now selected, none
+    /// when nothing is.
+    selection(rows-ref),
+    /// The user chose a row action, from the row's menu or its button.
+    row-action(action-on-rows),
+    /// Something a later Wisp lets the user do, by name. Ignore what the
+    /// plugin doesn't know.
+    other(string),
+  }
+}
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error};
+  use types.{view, log-id};
+
+  /// Opens a view, or brings it forward when it's open: a single view
+  /// with no key, a `many` view with a key, one tab per key, at most 20
+  /// of one kind. `title` replaces a `many` view's title from
+  /// `[[views]]`, such as "Logs: web-1". The tab doesn't take the
+  /// keyboard unless the plugin opens it for something the user did,
+  /// within 5 seconds and before the user presses a key or clicks again;
+  /// one gesture gives the keyboard to one view or terminal. Fails with `invalid-argument` for a view that isn't
+  /// declared, a key for a single view, no key for a `many` view, or a
+  /// 21st open view of one kind.
+  open: func(id: string, key: option<string>, title: option<string>) -> result<view, error>;
+
+  /// Closes an open view. Fails with `not-found` for one that isn't open.
+  close: func(view: view) -> result<_, error>;
+
+  /// Sets an open view's title. Fails with `not-found` for one that isn't
+  /// open.
+  set-title: func(view: view, title: string) -> result<_, error>;
+
+  /// Says a view's content changed, so Wisp asks for a render: at once
+  /// when it's in sight, at most one per 50 ms, or when it comes into
+  /// sight. Calls in between ask for one render.
+  invalidate: func(view: view);
+
+  /// Says a source's rows changed under `parent` (a row id), or the whole
+  /// source when none. Wisp drops the pages it holds there and asks for
+  /// those in sight again. Selection and expansion stay by row id.
+  source-changed: func(view: view, source: string, parent: option<string>);
+
+  /// Starts a log stream, which `log` nodes show. Wisp keeps its last
+  /// 5,000 lines, with ANSI colors. Streams end with the instance, and an
+  /// instance may hold 64.
+  create-log: func() -> result<log-id, error>;
+
+  /// Adds bytes to a stream, at most 64 KiB per call. Fails with
+  /// `not-found` for a stream that ended or isn't the instance's.
+  append-log: func(log: log-id, bytes: list<u8>) -> result<_, error>;
+
+  /// Empties a stream in every view that shows it.
+  clear-log: func(log: log-id) -> result<_, error>;
+
+  /// Ends a stream: its views keep its lines and say it ended.
+  end-log: func(log: log-id) -> result<_, error>;
+
+  /// Sends a process's stdout and stderr into a stream as they arrive,
+  /// without passing through the plugin: the process's `output` events
+  /// stop, and `exited` still comes. Fails with `not-found` for a process
+  /// that exited or a stream that ended.
+  pipe-to-log: func(process: u64, log: log-id) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  use types.{view, node, page, view-event};
+
+  /// The content of an open view in sight: a flat list of nodes in
+  /// pre-order, node 0 the root. An empty list draws nothing. An error is
+  /// shown in the view's strip and logged.
+  render: func(view: view) -> result<list<node>, string>;
+
+  /// Rows of `source` from `start`, at most `count` of them, under
+  /// `parent` (a row id) or at the top when none.
+  rows: func(view: view, source: string, parent: option<string>, start: u32, count: u32) -> result<page, string>;
+
+  /// The user did something in a view.
+  event: func(view: view, event: view-event);
+
+  /// A view opened: by the user, by the plugin, or still open when this
+  /// instance started after a restart. A render follows when it's in
+  /// sight.
+  opened: func(view: view);
+
+  /// A view closed. Its state is gone.
+  closed: func(view: view);
+
+  /// A view came into sight (its tab in front of an open area) or went
+  /// out of it, so the plugin can poll only while someone looks.
+  visibility: func(view: view, visible: bool);
+}

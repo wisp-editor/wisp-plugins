@@ -1,0 +1,40 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "cypress"
+name = "Cypress"
+version = "0.1.0"
+description = "Find and run Cypress tests in the Testing tool."
+component = "cypress.wasm"
+
+[capabilities]
+workspace = ["read"]
+process = ["node", "open", "xdg-open"]
+support-files = ["support/runner.mjs"]
+
+[activation]
+workspace_contains = ["**/cypress.config.{js,ts,mjs,cjs}"]
+
+[testing]
+label = "Cypress"
+profiles = ["run"]
+tags = ["case"]
+
+[[commands]]
+id = "refresh"
+title = "Refresh Cypress Tests"
+
+[[commands]]
+id = "artifacts"
+title = "Open Cypress Result Artifact"
+palette = false
+
+[[menus.testing_item]]
+command = "artifacts"
+when = "case"
+
+[settings.browser]
+type = "enum"
+values = ["electron", "chrome", "edge", "firefox"]
+default = "electron"
+title = "Cypress browser"
+description = "Choose the browser for Cypress end-to-end runs."

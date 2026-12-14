@@ -1,0 +1,219 @@
+trusted = false
+description = "Logs: Show Logs opens a tab keyed by the container's full id and follows `docker logs --follow --tail 1000` piped into its stream (tail, then a line a second), and Show Logs again brings the tab forward. With the tool out of sight the open tab keeps `docker events` (stats end). The Timestamps toggle writes `log_timestamps` and follows again with `--timestamps` in a new stream. The container stops: the `die` event and the CLI's exit add \"Container stopped at\"; it starts: \"Container started at\" and a follow with `--since` set to the `die` time, so the lines after it start at tick 1 and none repeats. A second tab's container is removed: \"Container removed\" and the stream ends. Closing the last tab ends its `docker logs` and the event stream. Output is verbatim from the recordings logs-follow-across-stop, logs-follow-ts-across-stop and logs-follow-since-die, events from events-design-filters."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-list.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+# The tail, then a line a second.
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"]
+keep_running = true
+output = [
+  { stdout = "tick 107 18:41:51\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 107\n" },
+  { stdout = "tick 108 18:41:52\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 108\n" },
+  { stderr = "warn 108 on stderr\n" },
+  { stdout = "tick 109 18:41:53\n" },
+  { stderr = "warn 109 on stderr\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 109\n" },
+  { stderr = "warn 110 on stderr\n" },
+  { stdout = "tick 110 18:41:54\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 110\n" },
+  { stderr = "warn 111 on stderr\n" },
+  { stdout = "tick 111 18:41:55\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 111\n" },
+  { stdout = "tick 112 18:41:56\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 112\n" },
+  { stderr = "warn 112 on stderr\n" },
+  { stdout = "tick 113 18:41:57\n" },
+  { stderr = "warn 113 on stderr\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 113\n" },
+  { stdout = "tick 114 18:41:58\n", delay_ms = 1000 },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 114\n" },
+  { stderr = "warn 114 on stderr\n" },
+  { stdout = "tick 115 18:41:59\n", delay_ms = 1000 },
+  { stderr = "warn 115 on stderr\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 115\n" },
+  { stderr = "warn 116 on stderr\n", delay_ms = 1000 },
+  { stdout = "tick 116 18:42:00\n" },
+  { stdout = "\u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 116\n" },
+]
+
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"]
+keep_running = true
+
+# The same log with the CLI's timestamps, up to the stop.
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "--timestamps", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"]
+keep_running = true
+output = [
+  { stdout = "2026-12-08T18:41:51.170598549Z tick 107 18:41:51\n" },
+  { stdout = "2026-12-08T18:41:51.170613383Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 107\n" },
+  { stdout = "2026-12-08T18:41:52.176397717Z tick 108 18:41:52\n" },
+  { stdout = "2026-12-08T18:41:52.176416675Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 108\n" },
+  { stderr = "2026-12-08T18:41:52.176435133Z warn 108 on stderr\n" },
+  { stdout = "2026-12-08T18:41:53.182220175Z tick 109 18:41:53\n" },
+  { stderr = "2026-12-08T18:41:53.182220550Z warn 109 on stderr\n" },
+  { stdout = "2026-12-08T18:41:53.182242967Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 109\n" },
+  { stderr = "2026-12-08T18:41:54.188155759Z warn 110 on stderr\n" },
+  { stdout = "2026-12-08T18:41:54.188156634Z tick 110 18:41:54\n" },
+  { stdout = "2026-12-08T18:41:54.188171509Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 110\n" },
+  { stderr = "2026-12-08T18:41:55.191471801Z warn 111 on stderr\n" },
+  { stdout = "2026-12-08T18:41:55.191509718Z tick 111 18:41:55\n" },
+  { stdout = "2026-12-08T18:41:55.191515510Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 111\n" },
+  { stdout = "2026-12-08T18:41:56.197387052Z tick 112 18:41:56\n" },
+  { stdout = "2026-12-08T18:41:56.197402718Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 112\n" },
+  { stderr = "2026-12-08T18:41:56.197408843Z warn 112 on stderr\n" },
+  { stdout = "2026-12-08T18:41:57.199364136Z tick 113 18:41:57\n" },
+  { stderr = "2026-12-08T18:41:57.199364261Z warn 113 on stderr\n" },
+  { stdout = "2026-12-08T18:41:57.199393011Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 113\n" },
+  { stdout = "2026-12-08T18:41:58.205397178Z tick 114 18:41:58\n" },
+  { stdout = "2026-12-08T18:41:58.205414803Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 114\n" },
+  { stderr = "2026-12-08T18:41:58.205475178Z warn 114 on stderr\n" },
+  { stdout = "2026-12-08T18:41:59.208632428Z tick 115 18:41:59\n" },
+  { stderr = "2026-12-08T18:41:59.208637137Z warn 115 on stderr\n" },
+  { stdout = "2026-12-08T18:41:59.208653595Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 115\n" },
+  { stderr = "2026-12-08T18:42:00.212300804Z warn 116 on stderr\n" },
+  { stdout = "2026-12-08T18:42:00.212323554Z tick 116 18:42:00\n" },
+  { stdout = "2026-12-08T18:42:00.212327054Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 116\n" },
+  { stderr = "2026-12-08T18:42:01.218223471Z warn 117 on stderr\n" },
+  { stdout = "2026-12-08T18:42:01.218223596Z tick 117 18:42:01\n" },
+  { stdout = "2026-12-08T18:42:01.218240846Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 117\n" },
+  { stderr = "2026-12-08T18:42:02.224000055Z warn 118 on stderr\n" },
+  { stdout = "2026-12-08T18:42:02.224002638Z tick 118 18:42:02\n" },
+  { stdout = "2026-12-08T18:42:02.224025930Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 118\n" },
+  { stderr = "2026-12-08T18:42:03.229954097Z warn 119 on stderr\n" },
+  { stdout = "2026-12-08T18:42:03.229954180Z tick 119 18:42:03\n" },
+  { stdout = "2026-12-08T18:42:03.229976097Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 119\n" },
+]
+
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "--timestamps", "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"]
+keep_running = true
+
+# Following again from the die event's time.
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--timestamps", "--since", "1796755323.824509764", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"]
+keep_running = true
+output = [
+  { stdout = "2026-12-08T18:42:04.930757375Z tick 1 18:42:04\n" },
+  { stdout = "2026-12-08T18:42:04.930765667Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 1\n" },
+  { stderr = "2026-12-08T18:42:04.930771125Z warn 1 on stderr\n" },
+  { stderr = "2026-12-08T18:42:05.932309750Z warn 2 on stderr\n" },
+  { stdout = "2026-12-08T18:42:05.932361292Z tick 2 18:42:05\n" },
+  { stdout = "2026-12-08T18:42:05.932368792Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 2\n" },
+  { stderr = "2026-12-08T18:42:06.935835834Z warn 3 on stderr\n" },
+  { stdout = "2026-12-08T18:42:06.935856959Z tick 3 18:42:06\n" },
+  { stdout = "2026-12-08T18:42:06.935967084Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 3\n" },
+  { stderr = "2026-12-08T18:42:07.936777293Z warn 4 on stderr\n", delay_ms = 1000 },
+  { stdout = "2026-12-08T18:42:07.936807710Z tick 4 18:42:07\n" },
+  { stdout = "2026-12-08T18:42:07.936818001Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 4\n" },
+  { stdout = "2026-12-08T18:42:08.939516544Z tick 5 18:42:08\n", delay_ms = 1000 },
+  { stdout = "2026-12-08T18:42:08.939533585Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 5\n" },
+  { stderr = "2026-12-08T18:42:08.939547752Z warn 5 on stderr\n" },
+  { stdout = "2026-12-08T18:42:09.945226377Z tick 6 18:42:09\n", delay_ms = 1000 },
+  { stderr = "2026-12-08T18:42:09.945227044Z warn 6 on stderr\n" },
+  { stdout = "2026-12-08T18:42:09.945254294Z \u001b[31mred\u001b[0m \u001b[1;32mgreen bold\u001b[0m line 6\n" },
+]
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "logs", rows = ["f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"] }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "logs", rows = ["0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"] }
+
+# Two more lines arrive.
+[[steps]]
+advance_ms = 2000
+
+[[steps]]
+snapshot = "following"
+
+# Show Logs on an open tab brings it forward: no second `docker logs`.
+[[steps]]
+command = "logs"
+view_row = { view = "containers", source = "containers", rows = ["f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"] }
+
+# The tool goes out of sight: stats end, events stay for the log tabs.
+[[steps]]
+visible = { view = "containers", visible = false }
+
+[[steps]]
+toggle = { view = "logs", key = "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9", id = "timestamps" }
+
+# wisp-kit-loop dies; its follow still runs, so no marker yet.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"die\",\"Actor\":{\"ID\":\"f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"execDuration\":\"119\",\"exitCode\":\"137\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-loop\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755323,\"timeNano\":1796755323824509764}\n" }] }
+
+[[steps]]
+end = { program = "docker", args = ["logs", "--follow", "--tail", "1000", "--timestamps", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"], exit_code = 0 }
+
+[[steps]]
+snapshot = "stopped"
+
+# It starts again: the marker, and a follow from the die time.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"start\",\"Actor\":{\"ID\":\"f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-loop\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755324,\"timeNano\":1796755324931713125}\n" }] }
+
+[[steps]]
+advance_ms = 3000
+
+# wisp-kit-cpu dies, and its follow ends.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"die\",\"Actor\":{\"ID\":\"0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"execDuration\":\"184\",\"exitCode\":\"137\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-cpu\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755389,\"timeNano\":1796755389789583044}\n" }] }
+
+[[steps]]
+end = { program = "docker", args = ["logs", "--follow", "--tail", "1000", "--timestamps", "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d"], exit_code = 0 }
+
+# It is removed: the marker, and the stream ends.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"destroy\",\"Actor\":{\"ID\":\"0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-cpu\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755389,\"timeNano\":1796755389881176877}\n" }] }
+
+[[steps]]
+snapshot = "removed"
+
+[[steps]]
+close_view = { view = "logs", key = "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9" }
+
+[[steps]]
+close_view = { view = "logs", key = "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d" }
+
+# Nothing runs: no tab follows a container and the tool is out of sight.
+[[steps]]
+advance_ms = 60000

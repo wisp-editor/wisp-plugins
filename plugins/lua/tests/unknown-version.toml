@@ -1,0 +1,12 @@
+description = "A LuaLS on the PATH whose version can't be read runs while Wisp's install is missing, marked version unknown."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[found]]
+command = "lua-language-server"
+place = "machine"
+
+[[steps]]
+server = { file = "src/main.lua" }

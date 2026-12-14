@@ -1,0 +1,45 @@
+description = "Jest 30 refuses --testPathPattern: the file turns errored, a notice offers useJest30, and with it on the runner restarts and passes --testPathPatterns, keeping the session's run mode (on-save, not saved) and coverage."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*"]
+exit_code = 1
+output = [{ stderr_file = "data/jest30.err" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPatterns", "*"]
+exit_code = 1
+output = [{ stderr_file = "data/run-sum.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run-sum.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = { include = ["src/sum.test.js"] }
+
+# The session's run mode and coverage, which the restart keeps.
+[[steps]]
+command = "change-run-mode"
+
+[[steps]]
+answer_pick = [1]
+
+[[steps]]
+command = "toggle-coverage"
+
+[[steps]]
+click = "Use Jest 30"
+
+[[steps]]
+run = { include = ["src/sum.test.js"] }

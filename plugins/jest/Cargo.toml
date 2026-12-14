@@ -1,0 +1,30 @@
+[package]
+name = "jest"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+[lib]
+# A wasm component, which `wisp-plugin build` makes.
+crate-type = ["cdylib"]
+
+[dependencies]
+js-istanbul = { path = "../js-testing/istanbul" }
+wisp_sdk = { path = "../../crates/wisp_sdk" }
+# The derives for typed settings, such as `#[derive(Deserialize)]`.
+serde = { version = "1", features = ["derive"] }
+# `preserve_order` keeps a JSON object's keys as written, so a virtual folder
+# the plugin writes back keeps its keys in the user's order.
+serde_json = { version = "1", features = ["preserve_order"] }
+# Splits `jestCommandLine` into words as a shell would.
+shell-words = "1"
+
+# Small components that keep their function names, so a trap's backtrace
+# in the plugin's log reads.
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "debuginfo"
+
+# A workspace of its own, so it builds wherever it is.
+[workspace]

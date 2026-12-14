@@ -1,0 +1,365 @@
+{
+  "confirms": [
+    {
+      "answer": true,
+      "confirm": "Start",
+      "destructive": false,
+      "id": 3,
+      "message": "$PROJECT\nDocker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nThis can build images, mount host files and recreate services from compose.yaml. Started services keep running after the client exits.",
+      "title": "Start Compose project?"
+    },
+    {
+      "answer": true,
+      "confirm": "Build",
+      "destructive": false,
+      "id": 4,
+      "message": "$PROJECT\nDocker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nThis sends the build context to the daemon and runs the project's Dockerfile.",
+      "title": "Build Dockerfile?"
+    },
+    {
+      "answer": true,
+      "confirm": "Start",
+      "destructive": false,
+      "id": 9,
+      "message": "$PROJECT\nDocker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nThis can build images, mount host files and recreate services from compose.yaml. Started services keep running after the client exits.",
+      "title": "Start Compose project?"
+    }
+  ],
+  "log": [
+    "info: docker activated by startup",
+    "info: project trust changed, stopping process 6"
+  ],
+  "snapshots": [
+    {
+      "name": "restricted",
+      "runs": [],
+      "step": 2,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  text \"Trust this folder to build its Dockerfile or start its Compose project.\"",
+            "  table #images-1 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "trusted",
+      "runs": [],
+      "step": 4,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  table #images-1 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "stale confirmation",
+      "runs": [],
+      "step": 9,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  text \"Project operation cancelled after trust changed. Check Docker for resources already created.\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  table #images-2 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "building",
+      "runs": [],
+      "step": 12,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  text \"Running docker build…\"",
+            "  toolbar",
+            "    button #reload \"Refresh\" disabled",
+            "    button #pull \"Pull…\" disabled",
+            "    button #new \"Create Container\" disabled",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\" disabled",
+            "    button #compose-up \"Compose Up…\" disabled",
+            "  table #images-2 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "revoked",
+      "runs": [],
+      "step": 14,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  text \"Project operation cancelled after trust changed. Check Docker for resources already created.\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  text \"Trust this folder to build its Dockerfile or start its Compose project.\"",
+            "  table #images-3 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "up",
+      "runs": [],
+      "step": 19,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  text \"Completed docker compose\"",
+            "  table #images-5 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "build",
+        "--file",
+        "./Dockerfile",
+        "."
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "compose",
+        "--project-directory",
+        ".",
+        "--file",
+        "./compose.yaml",
+        "up",
+        "--detach"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+        "  toolbar",
+        "    button #reload \"Refresh\"",
+        "    button #pull \"Pull…\"",
+        "    button #new \"Create Container\"",
+        "    button #delete \"Remove Selected (0)…\" disabled",
+        "    text-field #filter-images \"Filter images\" value=\"\"",
+        "  toolbar",
+        "    button #build-project \"Build Dockerfile…\"",
+        "    button #compose-up \"Compose Up…\"",
+        "  text \"Completed docker compose\"",
+        "  table #images-5 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+      ],
+      "title": "Docker Images",
+      "view": "images"
+    }
+  ]
+}

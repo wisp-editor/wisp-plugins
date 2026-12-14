@@ -1,0 +1,44 @@
+description = "Change RunMode opens on the current mode: its item is picked, so the pick's cursor starts there, and its description says it is the current one. on-demand, then on-save (test files) after choosing it, then deferred after choosing it; a saved on-save with deferred shows as the deferred item, on-save (deferred). Dismissing the pick changes nothing."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+command = "change-run-mode"
+test_item = "."
+
+[[steps]]
+answer_pick = [2]
+
+[[steps]]
+command = "change-run-mode"
+test_item = "."
+
+[[steps]]
+answer_pick = [4]
+
+[[steps]]
+command = "change-run-mode"
+test_item = "."
+
+[[steps]]
+answer_pick = false
+
+[[steps]]
+settings = { user = { run_mode = { type = "on-save", deferred = true } } }
+
+[[steps]]
+command = "change-run-mode"
+test_item = "."
+
+[[steps]]
+answer_pick = false

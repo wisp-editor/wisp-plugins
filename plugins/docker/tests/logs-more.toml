@@ -1,0 +1,91 @@
+description = "More logs: Enter on a Compose group's row opens a tab for each of its containers; the palette's Show Logs with no row picks a container; a tab opened on a stopped container shows its log and stops following (the container's log is empty here), and when the container starts (no `die` seen) the follow resumes from `docker inspect`'s `State.FinishedAt`; a rename retitles the tab; removal ends the stream. Events are verbatim from events-design-filters; the FinishedAt is the `die` time of line 9 there."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-list.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+# wisp-kit-fail has exited: the CLI prints its log (empty here) and
+# exits.
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9"]
+
+[[processes]]
+program = "docker"
+args = ["inspect", "--format", "{{json .State.FinishedAt}}", "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9"]
+output = [{ stdout = "\"2026-12-08T18:40:04.927486542Z\"\n" }]
+
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--since", "2026-12-08T18:40:04.927486542Z", "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9"]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "*"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+# Enter on the group: a tab for web-1 and one for worker-1.
+[[steps]]
+activate_row = { view = "containers", source = "containers", row = "compose:wisp-kit" }
+
+[[steps]]
+close_view = { view = "logs", key = "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103" }
+
+[[steps]]
+close_view = { view = "logs", key = "e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864" }
+
+# The palette with no row: a pick of every container.
+[[steps]]
+command = "logs"
+
+[[steps]]
+answer_pick = [2]
+
+# wisp-kit-fail starts: no die was seen, so FinishedAt gives --since.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"start\",\"Actor\":{\"ID\":\"a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-fail\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755242,\"timeNano\":1796755242453651420}\n" }] }
+
+# It dies again, then is renamed and removed.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"die\",\"Actor\":{\"ID\":\"a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"execDuration\":\"0\",\"exitCode\":\"3\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-fail\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755242,\"timeNano\":1796755242497976295}\n" }] }
+
+[[steps]]
+end = { program = "docker", args = ["logs", "--follow", "--since", "*", "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9"], exit_code = 0 }
+
+# The rename retitles the tab.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"rename\",\"Actor\":{\"ID\":\"a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-fail-renamed\",\"oldName\":\"/wisp-kit-fail\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755242,\"timeNano\":1796755242505369004}\n" }] }
+
+# Removed: the marker, and the stream ends.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout = "{\"Type\":\"container\",\"Action\":\"destroy\",\"Actor\":{\"ID\":\"a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9\",\"Attributes\":{\"desktop.docker.io/ports.scheme\":\"v2\",\"image\":\"alpine:3.19\",\"name\":\"wisp-kit-fail-renamed\",\"wisp.kit\":\"s5\"}},\"scope\":\"local\",\"time\":1796755242,\"timeNano\":1796755242802983462}\n" }] }
+

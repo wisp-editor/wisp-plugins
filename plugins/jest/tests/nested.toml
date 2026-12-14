@@ -1,0 +1,27 @@
+description = "Each configured package lists locally. Disable while two lists are in flight. Neither reply may target the replacement layout."
+setup = [
+    { path = "api/package.json", text = '{"devDependencies":{"jest":"30.5.2"}}' },
+    { path = "api/jest.config.js", text = "module.exports = {};" },
+    { path = "app/package.json", text = '{"devDependencies":{"jest":"30.5.2"}}' },
+    { path = "app/jest.config.js", text = "module.exports = {};" },
+    # Hoisted entry for both packages. The harness supplies the process output.
+    { path = "node_modules/jest/bin/jest.js", text = "" },
+]
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "node"
+args = ["$PROJECT/node_modules/jest/bin/jest.js", "--listTests", "..."]
+delay_ms = 500
+writes = [{ path_after = "--outputFile", text = '["$PROJECT/app/stale.test.js"]' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+settings = { user = { enable = false } }
+
+[[steps]]
+advance_ms = 600

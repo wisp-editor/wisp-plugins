@@ -1,0 +1,15 @@
+description = "Stop terminates the selected Mocha process and ends the run."
+fixture = "tests/fixture"
+
+[[processes]]
+program = "node"
+keep_running = true
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = {include = ["test:sample.test.js#long [case]"]}
+
+[[steps]]
+cancel_run = true

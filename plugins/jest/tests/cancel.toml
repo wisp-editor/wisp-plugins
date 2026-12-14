@@ -1,0 +1,28 @@
+description = "Run All queues the project's tests: the snapshot `queued` shows each queued in the open run while Jest runs. Stop on the run terminates its Jest, which leaves no report: the run ends with its tests skipped and no error."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["--testLocationInResults", "..."]
+keep_running = true
+output = [{ stderr = "RUNS src/sum.test.js\n" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = "all"
+
+[[steps]]
+snapshot = "queued"
+
+[[steps]]
+cancel_run = true

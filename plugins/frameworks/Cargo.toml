@@ -1,0 +1,27 @@
+[workspace]
+members = ["angular", "analog", "react", "next", "react-router", "tanstack-start", "vue-project", "nuxt", "svelte", "sveltekit", "qwik", "qwik-city", "astro", "solid", "solidstart"]
+resolver = "3"
+
+[workspace.dependencies]
+wisp_sdk = { path = "../../crates/wisp_sdk" }
+js-frameworks = { path = "." }
+
+[package]
+name = "js-frameworks"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+globset = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wisp_sdk.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "debuginfo"

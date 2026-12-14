@@ -1,0 +1,84 @@
+description = "Debug Test starts js-debug (pwa-node) with vscode-jest's generated configuration and the jest variables filled in; a test.each row's block debugs through its describe; a vscode-jest-tests.v2 configuration in a launch file wins once the project has one, .wisp/launch.json before .vscode/launch.json, and a launch file that is not JSON gives a warning and is skipped; the run ends with the session."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+node_env = { NODE_OPTIONS = "--max-old-space-size=4096" }
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = { include = ["src/sum.test.js#sum fails"], profile = "debug" }
+
+[[steps]]
+end_debug = true
+
+[[steps]]
+run = { include = ["src/sum.test.js#sum adds %i + %i"], profile = "debug" }
+
+[[steps]]
+end_debug = true
+
+[[steps]]
+change = [{ path = ".vscode/launch.json", text = '''{
+  // Written by the user.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "name": "vscode-jest-tests.v2",
+      "request": "launch",
+      "runtimeExecutable": "yarn",
+      "args": ["test", "--run-in-band", "--test-name-pattern", "${jest.testNamePattern}", "--test-path-pattern", "${jest.testFilePattern}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+    },
+  ],
+}
+''' }]
+
+[[steps]]
+run = { include = ["src/mul.test.js"], profile = "debug" }
+
+[[steps]]
+end_debug = true
+
+# A `.wisp/launch.json` that isn't JSON: a warning, and the configuration
+# comes from `.vscode/launch.json` as before.
+[[steps]]
+change = [{ path = ".wisp/launch.json", text = '{ "configurations": [' }]
+
+[[steps]]
+run = { include = ["src/mul.test.js"], profile = "debug" }
+
+[[steps]]
+end_debug = true
+
+# Wisp reads `.wisp/launch.json` before `.vscode/launch.json`, so its
+# configuration wins.
+[[steps]]
+change = [{ path = ".wisp/launch.json", text = '''{
+  "configurations": [
+    {
+      "type": "pwa-node",
+      "name": "vscode-jest-tests.v2",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/.bin/jest",
+      "args": ["--runInBand", "--testNamePattern", "${jest.testNamePattern}", "--testPathPattern", "${jest.testFilePattern}"],
+      "cwd": "${workspaceFolder}",
+    },
+  ],
+}
+''' }]
+
+[[steps]]
+run = { include = ["src/mul.test.js#multiplies"], profile = "debug" }
+
+[[steps]]
+end_debug = true

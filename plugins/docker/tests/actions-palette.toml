@@ -1,0 +1,140 @@
+description = "Where the actions appear besides the row buttons. A container row's menu shows Remove… and a group's Down… (`view_item` entries). In the tool the palette offers every command with Remove…'s default key on macOS (Cmd+Backspace) and Linux (Delete), in both profiles; outside it Remove… isn't offered and Cmd+Backspace runs nothing. Delete on a group row runs Remove…, which needs a container and does nothing. From the palette with no row, or from outside the tree, Stop opens a quick pick of the containers it applies to (running, paused or restarting) and stops the one picked; Down… picks a Compose project (dismissed here); Remove… picks a container and still asks first. From the palette opened in the tree with wisp-kit-web selected, Stop gets that row and stops it with no pick. Inspect as JSON from a row's menu and from its row action writes docker inspect's output to the scratch folder and opens it. With the tool hidden, Start reads `docker ps` itself for its pick and runs without a re-list."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["stop", "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"]
+output = [{ stdout = "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9\n" }]
+
+[[processes]]
+program = "docker"
+args = ["stop", "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"]
+output = [{ stdout = "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1\n" }]
+
+[[processes]]
+program = "docker"
+args = ["start", "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415"]
+output = [{ stdout = "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415\n" }]
+
+[[processes]]
+program = "docker"
+args = ["inspect", "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"]
+output = [{ stdout_file = "data/inspect-nginx.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["inspect", "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103"]
+output = [{ stdout_file = "data/inspect-compose.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["rm", "..."]
+exit_code = 1
+output = [{ stderr = "this rm must not run\n" }]
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers", parent = "compose:wisp-kit" }
+
+[[steps]]
+menu = { slot = "view_item", view = "containers", view_item = "container" }
+
+[[steps]]
+menu = { slot = "view_item", view = "containers", view_item = "group" }
+
+[[steps]]
+palette = { view = "containers", view_item = "container" }
+
+[[steps]]
+palette = { view = "containers", view_item = "container", platform = "linux", profile = "intellij-idea" }
+
+[[steps]]
+palette = { places = ["Editor"], language = "rust" }
+
+[[steps]]
+key = { keys = "cmd-backspace", places = ["Editor"], language = "rust" }
+
+[[steps]]
+key = { keys = "delete", platform = "linux", view = "containers", view_item = "group", row = { source = "containers", row = "compose:wisp-kit" } }
+
+# Stop from the palette: running, paused and restarting containers by
+# name; the second is wisp-kit-loop.
+[[steps]]
+command = "stop"
+
+[[steps]]
+answer_pick = [1]
+
+[[steps]]
+command = "down"
+
+[[steps]]
+answer_pick = false
+
+# Remove… from the palette in the tool, with no row: pick, then the confirm.
+[[steps]]
+command = "remove"
+
+[[steps]]
+answer_pick = [0]
+
+[[steps]]
+confirm = false
+
+# The palette opened from the tree with wisp-kit-web selected: Stop gets
+# the selected row, so it stops wisp-kit-web with no quick pick.
+[[steps]]
+select = { view = "containers", source = "containers", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+command = "stop"
+view_row = { view = "containers", source = "containers", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+select = { view = "containers", source = "containers", rows = [] }
+
+[[steps]]
+command = "inspect-json"
+view_row = { view = "containers", source = "containers", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "inspect-json", rows = ["4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103"] }
+
+[[steps]]
+visible = { view = "containers", visible = false }
+
+# Start from the palette with the tool hidden: created and exited ones.
+[[steps]]
+command = "start"
+
+[[steps]]
+answer_pick = [0]

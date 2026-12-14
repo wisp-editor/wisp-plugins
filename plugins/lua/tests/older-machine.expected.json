@@ -1,0 +1,36 @@
+{
+  "log": [],
+  "servers": [
+    {
+      "args": [],
+      "behind": "3.9.0, older than the pack's 3.19.2",
+      "command": "$MACHINE/lua-language-server",
+      "file": "src/main.lua",
+      "found": "$MACHINE/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "machine",
+      "step": 1,
+      "version": "3.9.0"
+    }
+  ],
+  "state": "not started"
+}

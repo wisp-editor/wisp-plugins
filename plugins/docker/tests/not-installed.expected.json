@@ -1,0 +1,56 @@
+{
+  "log": [
+    "info: docker activated by view `containers`",
+    "info: watching containers",
+    "warn: process.spawn: not found: `docker` with [\"version\", \"--format\", \"json\"] in $PROJECT and env DOCKER_CLI_HINTS=false matches no [[processes]] in tests/not-installed.toml: add one whose `program`, `args`, `cwd` and `env` match, or run the scenario with --real",
+    "info: `docker` isn't on the login shell's PATH",
+    "warn: process.spawn: not found: `docker` with [\"version\", \"--format\", \"json\"] in $PROJECT and env DOCKER_CLI_HINTS=false matches no [[processes]] in tests/not-installed.toml: add one whose `program`, `args`, `cwd` and `env` match, or run the scenario with --real",
+    "info: `docker` isn't on the login shell's PATH"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"Docker\" muted",
+        "  toolbar",
+        "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+        "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+        "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+        "    separator",
+        "    text-field #filter \"Filter containers\" value=\"\"",
+        "  callout \"Docker isn't installed, or the docker command isn't on your login shell's PATH.\" \"\" warning",
+        "    button #retry \"Retry\" icon=refresh-cw"
+      ],
+      "title": "Docker",
+      "view": "containers"
+    }
+  ]
+}

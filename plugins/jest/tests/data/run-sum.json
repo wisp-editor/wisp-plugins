@@ -1,0 +1,191 @@
+{
+ "numFailedTestSuites": 1,
+ "numFailedTests": 1,
+ "numPassedTestSuites": 0,
+ "numPassedTests": 5,
+ "numPendingTestSuites": 0,
+ "numPendingTests": 1,
+ "numRuntimeErrorTestSuites": 0,
+ "numTodoTests": 0,
+ "numTotalTestSuites": 1,
+ "numTotalTests": 7,
+ "openHandles": [],
+ "snapshot": {
+  "added": 1,
+  "didUpdate": false,
+  "failure": false,
+  "filesAdded": 1,
+  "filesRemoved": 0,
+  "filesRemovedList": [],
+  "filesUnmatched": 0,
+  "filesUpdated": 0,
+  "matched": 0,
+  "total": 1,
+  "unchecked": 0,
+  "uncheckedKeysByFile": [],
+  "unmatched": 0,
+  "updated": 0
+ },
+ "success": false,
+ "testResults": [
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "sum"
+     ],
+     "duration": 1,
+     "failing": false,
+     "failureDetails": [],
+     "failureMessages": [],
+     "fullName": "sum adds",
+     "invocations": 1,
+     "location": {
+      "column": 3,
+      "line": 4
+     },
+     "numPassingAsserts": 1,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "passed",
+     "title": "adds"
+    },
+    {
+     "ancestorTitles": [
+      "sum"
+     ],
+     "duration": 0,
+     "failing": false,
+     "failureDetails": [
+      {
+       "matcherResult": {
+        "actual": 2,
+        "expected": 3,
+        "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 2",
+        "name": "toBe",
+        "pass": false
+       }
+      }
+     ],
+     "failureMessages": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 2\n    at Object.toBe ($PROJECT/src/sum.test.js:9:23)\n    at Promise.finally.completed ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:1834:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:1774:10)\n    at _callCircusTest ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:1167:40)\n    at _runTestInContext ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:1103:3)\n    at runTestWithContext ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:1003:11)\n    at _runTestsForDescribeBlock ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:824:5)\n    at run ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:789:3)\n    at runAndTransformResultsToJestFormat ($PROJECT/node_modules/jest-circus/build/jestAdapterInit.js:2300:21)\n    at jestAdapter ($PROJECT/node_modules/jest-circus/build/runner.js:111:19)\n    at runTestInternal ($PROJECT/node_modules/jest-runner/build/index.js:247:16)\n    at runTest ($PROJECT/node_modules/jest-runner/build/index.js:315:7)"
+     ],
+     "fullName": "sum fails",
+     "invocations": 1,
+     "location": {
+      "column": 3,
+      "line": 8
+     },
+     "numPassingAsserts": 0,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "failed",
+     "title": "fails"
+    },
+    {
+     "ancestorTitles": [
+      "sum"
+     ],
+     "duration": 0,
+     "failing": false,
+     "failureDetails": [],
+     "failureMessages": [],
+     "fullName": "sum adds 1 + 1",
+     "invocations": 1,
+     "location": {
+      "column": 5,
+      "line": 15
+     },
+     "numPassingAsserts": 1,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "passed",
+     "title": "adds 1 + 1"
+    },
+    {
+     "ancestorTitles": [
+      "sum"
+     ],
+     "duration": 0,
+     "failing": false,
+     "failureDetails": [],
+     "failureMessages": [],
+     "fullName": "sum adds 2 + 2",
+     "invocations": 1,
+     "location": {
+      "column": 5,
+      "line": 15
+     },
+     "numPassingAsserts": 1,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "passed",
+     "title": "adds 2 + 2"
+    },
+    {
+     "ancestorTitles": [
+      "sum"
+     ],
+     "duration": null,
+     "failing": false,
+     "failureDetails": [],
+     "failureMessages": [],
+     "fullName": "sum skipped",
+     "invocations": 1,
+     "location": {
+      "column": 8,
+      "line": 19
+     },
+     "numPassingAsserts": 0,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "pending",
+     "title": "skipped"
+    },
+    {
+     "ancestorTitles": [
+      "sum"
+     ],
+     "duration": 0,
+     "failing": false,
+     "failureDetails": [],
+     "failureMessages": [],
+     "fullName": "sum template 2",
+     "invocations": 1,
+     "location": {
+      "column": 3,
+      "line": 21
+     },
+     "numPassingAsserts": 1,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "passed",
+     "title": "template 2"
+    },
+    {
+     "ancestorTitles": [],
+     "duration": 6,
+     "failing": false,
+     "failureDetails": [],
+     "failureMessages": [],
+     "fullName": "top level",
+     "invocations": 1,
+     "location": {
+      "column": 1,
+      "line": 26
+     },
+     "numPassingAsserts": 1,
+     "retryMessages": [],
+     "retryReasons": [],
+     "status": "passed",
+     "title": "top level"
+    }
+   ],
+   "message": "  \u25cf sum \u203a fails\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 3\n    Received: 2\n\n       7 |\n       8 |   test('fails', () => {\n    >  9 |     expect(sum(1, 1)).toBe(3);\n         |                       ^\n      10 |   });\n      11 |\n      12 |   test.each([\n\n      at Object.toBe (src/sum.test.js:9:23)\n",
+   "name": "$PROJECT/src/sum.test.js",
+   "status": "failed",
+   "summary": ""
+  }
+ ],
+ "wasInterrupted": false
+}

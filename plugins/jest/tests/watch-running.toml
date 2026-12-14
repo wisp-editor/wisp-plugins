@@ -1,0 +1,34 @@
+description = "Watch cycles mark tests running: the plugin's reporter names each test file as Jest starts it in a cycle, and the file's known tests are running until the cycle's results. In the first cycle Jest starts both files: the snapshot `first-cycle` shows every known test of sum.test.js and mul.test.js running in the open run, and the cycle then ends with results. In the second, Jest starts mul.test.js: the snapshot `second-cycle` shows its test running and sum.test.js's tests with no state in that run; Stop ends the watcher before any result, so the test reads skipped when the run ends, as Wisp turns tests still running."
+fixture = "tests/fixtures/basic"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--watchAll", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+keep_running = true
+output = [{ stderr = "onRunStart: numTotalTestSuites: 2\nonTestFileStart: $PROJECT/src/sum.test.js\nonTestFileStart: $PROJECT/src/mul.test.js\n" }]
+
+[[steps]]
+activate = "open"
+
+# Jest has started both files of the first cycle and has no results yet.
+[[steps]]
+snapshot = "first-cycle"
+
+# The first cycle's results.
+[[steps]]
+emit = { program = "jest", writes = [{ path_after = "--outputFile", file = "data/run.json" }], output = [{ stderr_file = "data/run.err" }, { stderr = "\n" }] }
+
+# The next cycle: Jest has started mul.test.js and has no results yet.
+[[steps]]
+emit = { program = "jest", output = [{ stderr = "onRunStart: numTotalTestSuites: 1\nonTestFileStart: $PROJECT/src/mul.test.js\n" }] }
+
+[[steps]]
+snapshot = "second-cycle"
+
+[[steps]]
+command = "stop"

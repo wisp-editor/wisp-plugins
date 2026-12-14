@@ -1,0 +1,70 @@
+description = "Open Shell: a row's button opens a terminal titled \"Shell: <name>\" running `docker exec -it <id> sh -c '...'` (bash where the image has it, else sh), with the keyboard; a second Open Shell opens a second terminal, and one ends with its code. A stopped container gets a notice and no terminal, and a group row none. The palette with no row picks among running containers. With the `context` setting, `--context` leads the terminal's args too."
+
+[[processes]]
+program = "docker"
+args = ["...", "version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["...", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["...", "ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-list.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["...", "events", "..."]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "shell", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+# A new terminal each time.
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "shell", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+terminal_exit = { title = "Shell: wisp-kit-web", code = 0 }
+
+# wisp-kit-fail has exited: a notice, no terminal.
+[[steps]]
+command = "shell"
+view_row = { view = "containers", source = "containers", rows = ["a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9"] }
+
+# A group row has no shell.
+[[steps]]
+command = "shell"
+view_row = { view = "containers", source = "containers", rows = ["compose:wisp-kit"] }
+
+# The palette with no row: a pick of the running containers.
+[[steps]]
+command = "shell"
+
+[[steps]]
+answer_pick = [0]
+
+# A context named in the settings leads the terminal's args.
+[[steps]]
+settings = { user = { context = "desktop-linux" } }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "shell", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }

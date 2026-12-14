@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "angular"
+name = "Angular"
+version = "0.1.0"
+description = "Navigate Angular projects and run the owning package's scripts."
+component = "angular.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to Angular Project File"
+
+[[commands]]
+id = "dev"
+title = "Start Angular Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build Angular Package"
+
+[[commands]]
+id = "debug"
+title = "Debug Angular Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find Angular Test Files"
+
+[[commands]]
+id = "test"
+title = "Run Angular Test Script"

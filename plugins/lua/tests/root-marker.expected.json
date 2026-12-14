@@ -1,0 +1,122 @@
+{
+  "log": [],
+  "servers": [
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "packages/game/src/entities/player.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": "packages/game",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 1,
+      "version": "3.19.2"
+    },
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "packages/tools/lib/fmt.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": "packages/tools",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 2,
+      "version": "3.19.2"
+    },
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "scripts/build.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 3,
+      "version": "3.19.2"
+    },
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "vendor/inspect/inspect.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": "vendor/inspect",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 4,
+      "version": "3.19.2"
+    }
+  ],
+  "state": "not started"
+}

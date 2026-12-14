@@ -1,0 +1,1 @@
+{"Type":"container","Action":"die","Actor":{"ID":"d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8","Attributes":{"desktop.docker.io/ports.scheme":"v2","execDuration":"37","exitCode":"137","image":"alpine:3.19","name":"wisp-kit-paused","wisp.kit":"s5"}},"scope":"local","time":1796755242,"timeNano":1796755242192890545}

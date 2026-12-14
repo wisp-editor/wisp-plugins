@@ -1,0 +1,8 @@
+{
+  "name": "@audit/bun-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test sample.test.js"
+  }
+}

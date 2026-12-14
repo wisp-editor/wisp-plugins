@@ -1,0 +1,26 @@
+{
+  "log": [],
+  "picks": [
+    {
+      "answer": null,
+      "id": 1,
+      "items": [
+        ".",
+        "apps/a",
+        "apps/b"
+      ],
+      "title": "Choose a package"
+    },
+    {
+      "answer": null,
+      "id": 2,
+      "items": [
+        ".",
+        "apps/a",
+        "apps/b"
+      ],
+      "title": "Choose a package"
+    }
+  ],
+  "state": "running"
+}

@@ -1,0 +1,36 @@
+FAIL src/sum.test.js
+  ● Console
+
+    console.log
+      hello from top level
+
+      at Object.log (src/sum.test.js:27:11)
+
+  ● sum › fails
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 2
+
+       7 |
+       8 |   test('fails', () => {
+    >  9 |     expect(sum(1, 1)).toBe(3);
+         |                       ^
+      10 |   });
+      11 |
+      12 |   test.each([
+
+      at Object.toBe (src/sum.test.js:9:23)
+
+ › 1 snapshot written.
+
+Snapshot Summary
+ › 1 snapshot written from 1 test suite.
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 1 skipped, 6 passed, 8 total
+Snapshots:   1 written, 1 total
+Time:        0.201 s
+Ran all test suites.
+Test results written to: ../scratch/jest-run-2.json

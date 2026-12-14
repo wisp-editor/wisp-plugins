@@ -1,0 +1,38 @@
+/// Debug sessions in Wisp's debugger, started from a launch configuration.
+///
+/// Needs `debug = true` under `[capabilities]` in `wisp-plugin.toml`.
+package wisp:debug@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error, json};
+
+  /// A debug session the plugin started.
+  type session-id = u64;
+
+  /// Starts a debug session as if the user had run a launch configuration
+  /// named `name` of the adapter type `debug-type` (the `type` of a
+  /// launch configuration, such as `pwa-node`). `configuration` is the
+  /// rest of the configuration as JSON, such as
+  /// `{"request": "launch", "program": "${workspaceFolder}/node_modules/.bin/jest", "args": ["--runInBand"]}`.
+  /// `"console": "integratedTerminal"` opens a Wisp terminal.
+  ///
+  /// Returns once the session starts. Fails with:
+  /// - `missing-capability` without `debug = true`;
+  /// - `invalid-argument` for an empty `debug-type`, or a `configuration`
+  ///   that isn't JSON or isn't a JSON object;
+  /// - `unavailable` when Wisp has no adapter for the type or the adapter
+  ///   isn't installed (the message says how to install it).
+  start: func(name: string, debug-type: string, configuration: json) -> result<session-id, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// A session from `host.start`.
+  type session-id = u64;
+
+  /// The session ended, however it ended: the program exited, the user
+  /// stopped it, or the adapter failed.
+  ended: func(session: session-id);
+}

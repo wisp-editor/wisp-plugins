@@ -1,0 +1,201 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "jest"
+name = "Jest"
+version = "0.2.0"
+description = "Runs Jest tests in the Testing tool, as vscode-jest does: discovery, run modes, inline failures, coverage and debugging."
+component = "jest.wasm"
+
+[capabilities]
+workspace = ["read"]
+# Jest itself, and the programs a jestCommandLine usually starts it with.
+process = ["jest", "npx", "npm", "yarn", "pnpm", "node"]
+debug = true
+
+# vscode-jest's activationEvents.
+[activation]
+workspace_contains = [
+    "**/jest.config.{js,ts,mjs,cjs,json}",
+    "**/jest.json",
+    "node_modules/.bin/jest",
+    "node_modules/react-scripts/node_modules/.bin/jest",
+    "node_modules/react-native-scripts",
+    "**/.vscode-jest",
+]
+
+# vscode-jest's `jest-snapshot` language: the files Jest writes snapshots
+# to, which are JavaScript.
+[[languages]]
+id = "jest-snapshot"
+name = "Jest Snapshot"
+grammar = "javascript"
+suffixes = [".js.snap", ".jsx.snap", ".ts.snap", ".tsx.snap"]
+
+[testing]
+label = "Jest"
+profiles = ["run", "debug", "coverage"]
+# `workspace-root`: a workspace's root row, with Change RunMode and Reveal
+# Test Output. `snapshot`: a test that calls a snapshot matcher.
+tags = ["workspace-root", "snapshot"]
+
+[context.multi-root]
+type = "bool"
+description = "Virtual folders make more than one Jest workspace."
+
+[context.disabled]
+type = "bool"
+description = "No Jest workspace has `enable` on. Every command needs it false, as it is before the plugin starts."
+
+[[commands]]
+id = "start"
+title = "Start All Runners"
+when = "!disabled"
+
+[[commands]]
+id = "stop"
+title = "Stop All Runners"
+when = "!disabled"
+
+[[commands]]
+id = "toggle-coverage"
+title = "Toggle Coverage"
+when = "!disabled"
+
+[[commands]]
+id = "workspace-start"
+title = "Start Runner (Select Workspace)"
+when = "!disabled && multi-root"
+
+[[commands]]
+id = "workspace-stop"
+title = "Stop Runner (Select Workspace)"
+when = "!disabled && multi-root"
+
+[[commands]]
+id = "workspace-toggle-coverage"
+title = "Toggle Coverage (Select Workspace)"
+when = "!disabled && multi-root"
+
+[[commands]]
+id = "workspace-run-all-tests"
+title = "Run All Tests (Select Workspace)"
+when = "!disabled && multi-root"
+
+[[commands]]
+id = "save-run-mode"
+title = "Save Current RunMode"
+when = "!disabled"
+
+[[commands]]
+id = "run-all-tests"
+title = "Run All Tests"
+when = "!disabled"
+
+[[commands]]
+id = "editor-workspace-run-all-tests"
+title = "Run All Tests in Current Workspace"
+when = "!disabled && multi-root"
+
+[[commands]]
+id = "editor-workspace-toggle-coverage"
+title = "Toggle Coverage for Current Workspace"
+when = "!disabled && multi-root"
+
+[[commands]]
+id = "run-related"
+title = "Run Related Tests"
+when = "!disabled && Editor && (language == javascript || language == typescript || language == tsx)"
+palette = false
+keys.vscode = { macos = "ctrl-alt-t", other = "ctrl-alt-t" }
+
+[[commands]]
+id = "change-run-mode"
+title = "Change RunMode"
+when = "!disabled"
+icon = "settings"
+palette = false
+
+[[commands]]
+id = "reveal-output"
+title = "Reveal Test Output"
+when = "!disabled"
+icon = "terminal"
+palette = false
+
+[[commands]]
+id = "update-snapshot"
+title = "Update Snapshot"
+when = "!disabled"
+icon = "camera"
+palette = false
+
+[[menus.editor_context]]
+command = "run-related"
+group = "jest"
+
+[[menus.testing_item_inline]]
+command = "change-run-mode"
+when = "workspace-root"
+
+[[menus.testing_item_inline]]
+command = "reveal-output"
+when = "workspace-root"
+
+[[menus.testing_item]]
+command = "update-snapshot"
+
+[[menus.testing_gutter]]
+command = "update-snapshot"
+when = "snapshot"
+
+[settings.enable]
+type = "bool"
+default = true
+title = "Enable"
+description = "Runs Jest in this project. Off removes its tests and status."
+
+[settings.jest_command_line]
+type = "string"
+default = ""
+title = "Jest command line"
+description = "How to start Jest, as typed in a terminal, such as `npm test --`. Empty runs node_modules/.bin/jest, or npx jest."
+
+[settings.root_path]
+type = "string"
+default = ""
+title = "Root path"
+description = "The folder Jest runs in, relative to the project, such as `packages/app`. Empty is the project's root."
+
+[settings.node_env]
+type = "map"
+title = "Node environment"
+description = "Variables added to Jest's environment."
+
+[settings.run_mode]
+type = "json"
+default = "watch"
+title = "Run mode"
+description = "When tests run: \"watch\", \"on-save\", \"on-demand\" or \"deferred\", or an object such as {\"type\": \"on-save\", \"testFileOnly\": true, \"coverage\": true}."
+
+[settings.monitor_long_run]
+type = "json"
+default = 60000
+title = "Monitor long run"
+description = "Warns when a run takes longer than this many milliseconds, or \"off\"."
+
+[settings.use_dashed_args]
+type = "bool"
+default = false
+title = "Use dashed args"
+description = "Passes Jest's options dashed, such as --test-name-pattern."
+
+[settings.use_jest30]
+type = "bool"
+default = false
+title = "Use Jest 30"
+description = "Uses Jest 30's options, such as --testPathPatterns."
+
+[settings.virtual_folders]
+type = "json"
+title = "Virtual folders"
+description = "Several Jest setups in one project, such as [{\"name\": \"unit\"}, {\"name\": \"app\", \"rootPath\": \"packages/app\", \"runMode\": \"on-demand\"}]. Each takes jestCommandLine, rootPath, nodeEnv, runMode, enable, monitorLongRun, useDashedArgs and useJest30."

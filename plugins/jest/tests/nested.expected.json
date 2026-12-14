@@ -1,0 +1,38 @@
+{
+  "activation": "workspace-contains:**/jest.config.{js,ts,mjs,cjs,json}",
+  "context": {
+    "disabled": true,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `**/jest.config.{js,ts,mjs,cjs,json}`",
+    "info: settings changed: enable, run_mode"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "$PROJECT/node_modules/jest/bin/jest.js",
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": "api",
+      "program": "node"
+    },
+    {
+      "args": [
+        "$PROJECT/node_modules/jest/bin/jest.js",
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-2.json",
+        "--watchAll=false"
+      ],
+      "cwd": "app",
+      "program": "node"
+    }
+  ],
+  "state": "running"
+}

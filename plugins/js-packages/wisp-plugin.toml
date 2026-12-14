@@ -1,0 +1,32 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "js-packages"
+name = "JavaScript Packages"
+version = "0.1.0"
+description = "Run workspace scripts and review dependency changes with npm, pnpm, Yarn or Bun."
+component = "js-packages.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+
+[[commands]]
+id = "run"
+title = "Run Package Script"
+
+[[commands]]
+id = "stop"
+title = "Stop Package Command"
+
+[[commands]]
+id = "dependencies"
+title = "Inspect Package Dependencies"
+
+[[commands]]
+id = "add"
+title = "Preview Adding a Package Dependency"
+
+[[commands]]
+id = "remove"
+title = "Preview Removing a Package Dependency"

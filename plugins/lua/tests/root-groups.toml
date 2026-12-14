@@ -1,0 +1,45 @@
+description = "Marker groups: a nested .git under a .luarc.json project resolves to the .luarc.json folder, since the LuaLS config group matches first; a stylua.toml below it doesn't win either."
+
+[[setup]]
+path = ".git/HEAD"
+text = "ref: refs/heads/main\n"
+
+[[setup]]
+path = "game/.luarc.json"
+text = "{}\n"
+
+[[setup]]
+path = "game/vendor/lib/.git/HEAD"
+text = "ref: refs/heads/master\n"
+
+[[setup]]
+path = "game/vendor/lib/init.lua"
+text = "return {}\n"
+
+[[setup]]
+path = "game/tools/stylua.toml"
+text = "indent_type = \"Spaces\"\n"
+
+[[setup]]
+path = "game/tools/fmt.lua"
+text = "return {}\n"
+
+[[setup]]
+path = "other/vendor/dep/.git/HEAD"
+text = "ref: refs/heads/master\n"
+
+[[setup]]
+path = "other/vendor/dep/dep.lua"
+text = "return {}\n"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "game/vendor/lib/init.lua" }
+
+[[steps]]
+server = { file = "game/tools/fmt.lua" }
+
+[[steps]]
+server = { file = "other/vendor/dep/dep.lua" }

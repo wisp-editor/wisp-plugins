@@ -1,0 +1,96 @@
+description = "The daemon check: Docker down shows its empty state with the CLI's line and retries by itself after 2, 5, 10 and 30 s while the tool is in sight; the check that finds it up reads the contexts for the header, lists the containers and follows events. An unknown context shows the CLI's message with Switch Context… and Retry, and doesn't retry by itself. Recordings: version-daemon-down, version-up, context-ls, ps-empty (no output) and version-unknown-context."
+
+# Down five times: when the tool opens, then at 2, 5, 10 and 30 s.
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+once = true
+exit_code = 1
+output = [{ stdout_file = "data/version-daemon-down.stdout" }, { stderr_file = "data/version-daemon-down.stderr" }]
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+once = true
+exit_code = 1
+output = [{ stdout_file = "data/version-daemon-down.stdout" }, { stderr_file = "data/version-daemon-down.stderr" }]
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+once = true
+exit_code = 1
+output = [{ stdout_file = "data/version-daemon-down.stdout" }, { stderr_file = "data/version-daemon-down.stderr" }]
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+once = true
+exit_code = 1
+output = [{ stdout_file = "data/version-daemon-down.stdout" }, { stderr_file = "data/version-daemon-down.stderr" }]
+
+# Docker Desktop has started.
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+# No containers: `ps` prints nothing and exits 0 (ps-empty).
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["--context", "wisp-no-such", "version", "--format", "json"]
+exit_code = 1
+output = [{ stderr_file = "data/version-unknown-context.stderr" }]
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+snapshot = "down"
+
+# One millisecond short of the first retry: nothing runs.
+[[steps]]
+advance_ms = 1999
+
+[[steps]]
+advance_ms = 1
+
+[[steps]]
+advance_ms = 5000
+
+[[steps]]
+advance_ms = 10000
+
+# The fifth check, 30 s later, finds Docker up.
+[[steps]]
+advance_ms = 30000
+
+[[steps]]
+snapshot = "up"
+
+[[steps]]
+settings = { user = { context = "wisp-no-such" } }
+
+# An unknown context doesn't retry by itself.
+[[steps]]
+advance_ms = 60000

@@ -1,0 +1,558 @@
+{
+  "confirms": [
+    {
+      "answer": false,
+      "confirm": "Remove",
+      "destructive": true,
+      "id": 11,
+      "message": "It is running and will be stopped first.",
+      "title": "Remove the container wisp-kit-cpu?"
+    }
+  ],
+  "keys": [
+    {
+      "bound": "remove",
+      "keys": "cmd-backspace",
+      "passed_on": "its `when` doesn't hold",
+      "platform": "macos",
+      "profile": "vscode",
+      "runs": null,
+      "step": 9
+    },
+    {
+      "bound": "remove",
+      "keys": "delete",
+      "platform": "linux",
+      "profile": "vscode",
+      "runs": "remove",
+      "step": 10
+    }
+  ],
+  "log": [
+    "info: docker activated by view `containers`",
+    "info: watching containers",
+    "info: following docker events",
+    "info: following docker stats",
+    "info: Remove… needs a container row",
+    "info: ending docker events: the tool is out of sight",
+    "info: ending docker stats: the tool is out of sight"
+  ],
+  "menus": [
+    {
+      "groups": [
+        [
+          {
+            "command": "remove",
+            "title": "Remove…"
+          }
+        ]
+      ],
+      "slot": "view_item",
+      "step": 4
+    },
+    {
+      "groups": [
+        [
+          {
+            "command": "down",
+            "title": "Down…"
+          }
+        ]
+      ],
+      "slot": "view_item",
+      "step": 5
+    }
+  ],
+  "opened": [
+    {
+      "path": "$SCRATCH/inspect/wisp-kit-web.json"
+    },
+    {
+      "path": "$SCRATCH/inspect/wisp-kit-web-1.json"
+    }
+  ],
+  "palettes": [
+    {
+      "commands": [
+        {
+          "command": "run",
+          "title": "Run Docker Configuration…"
+        },
+        {
+          "command": "images",
+          "title": "Images and Create Container"
+        },
+        {
+          "command": "refresh",
+          "title": "Refresh"
+        },
+        {
+          "command": "start",
+          "title": "Start"
+        },
+        {
+          "command": "stop",
+          "title": "Stop"
+        },
+        {
+          "command": "restart",
+          "title": "Restart"
+        },
+        {
+          "command": "remove",
+          "keys": "cmd-backspace",
+          "title": "Remove…"
+        },
+        {
+          "command": "logs",
+          "title": "Show Logs"
+        },
+        {
+          "command": "shell",
+          "title": "Open Shell"
+        },
+        {
+          "command": "inspect-json",
+          "title": "Inspect as JSON"
+        },
+        {
+          "command": "down",
+          "title": "Down…"
+        },
+        {
+          "command": "switch-context",
+          "title": "Switch Context…"
+        },
+        {
+          "command": "toggle-stopped",
+          "title": "Show or Hide Stopped Containers"
+        },
+        {
+          "command": "files",
+          "title": "Browse Container Files…"
+        }
+      ],
+      "platform": "macos",
+      "profile": "vscode",
+      "step": 6
+    },
+    {
+      "commands": [
+        {
+          "command": "run",
+          "title": "Run Docker Configuration…"
+        },
+        {
+          "command": "images",
+          "title": "Images and Create Container"
+        },
+        {
+          "command": "refresh",
+          "title": "Refresh"
+        },
+        {
+          "command": "start",
+          "title": "Start"
+        },
+        {
+          "command": "stop",
+          "title": "Stop"
+        },
+        {
+          "command": "restart",
+          "title": "Restart"
+        },
+        {
+          "command": "remove",
+          "keys": "delete",
+          "title": "Remove…"
+        },
+        {
+          "command": "logs",
+          "title": "Show Logs"
+        },
+        {
+          "command": "shell",
+          "title": "Open Shell"
+        },
+        {
+          "command": "inspect-json",
+          "title": "Inspect as JSON"
+        },
+        {
+          "command": "down",
+          "title": "Down…"
+        },
+        {
+          "command": "switch-context",
+          "title": "Switch Context…"
+        },
+        {
+          "command": "toggle-stopped",
+          "title": "Show or Hide Stopped Containers"
+        },
+        {
+          "command": "files",
+          "title": "Browse Container Files…"
+        }
+      ],
+      "platform": "linux",
+      "profile": "intellij-idea",
+      "step": 7
+    },
+    {
+      "commands": [
+        {
+          "command": "run",
+          "title": "Run Docker Configuration…"
+        },
+        {
+          "command": "images",
+          "title": "Images and Create Container"
+        },
+        {
+          "command": "refresh",
+          "title": "Refresh"
+        },
+        {
+          "command": "start",
+          "title": "Start"
+        },
+        {
+          "command": "stop",
+          "title": "Stop"
+        },
+        {
+          "command": "restart",
+          "title": "Restart"
+        },
+        {
+          "command": "logs",
+          "title": "Show Logs"
+        },
+        {
+          "command": "shell",
+          "title": "Open Shell"
+        },
+        {
+          "command": "inspect-json",
+          "title": "Inspect as JSON"
+        },
+        {
+          "command": "down",
+          "title": "Down…"
+        },
+        {
+          "command": "switch-context",
+          "title": "Switch Context…"
+        },
+        {
+          "command": "toggle-stopped",
+          "title": "Show or Hide Stopped Containers"
+        },
+        {
+          "command": "files",
+          "title": "Browse Container Files…"
+        }
+      ],
+      "platform": "macos",
+      "profile": "vscode",
+      "step": 8
+    }
+  ],
+  "picks": [
+    {
+      "answer": [
+        1
+      ],
+      "id": 6,
+      "items": [
+        "wisp-kit-cpu (running · alpine:3.19)",
+        "wisp-kit-loop (running · alpine:3.19)",
+        "wisp-kit-paused (paused · alpine:3.19)",
+        "wisp-kit-starting (running (starting) · alpine:3.19)",
+        "wisp-kit-unhealthy (running (unhealthy) · alpine:3.19)",
+        "wisp-kit-web (running (healthy) · nginx:1.27-alpine)",
+        "wisp-kit-web-1 (running · nginx:1.27-alpine)",
+        "wisp-kit-worker-1 (running · alpine:3.19)"
+      ],
+      "placeholder": "Container",
+      "title": "Stop"
+    },
+    {
+      "answer": null,
+      "id": 9,
+      "items": [
+        "wisp-kit (2 of 2 running)"
+      ],
+      "placeholder": "Compose project",
+      "title": "Down"
+    },
+    {
+      "answer": [
+        0
+      ],
+      "id": 10,
+      "items": [
+        "wisp-kit-cpu (running · alpine:3.19)",
+        "wisp-kit-created (created · alpine:3.19)",
+        "wisp-kit-fail (exited (3) · alpine:3.19)",
+        "wisp-kit-loop (running · alpine:3.19)",
+        "wisp-kit-paused (paused · alpine:3.19)",
+        "wisp-kit-starting (running (starting) · alpine:3.19)",
+        "wisp-kit-unhealthy (running (unhealthy) · alpine:3.19)",
+        "wisp-kit-web (running (healthy) · nginx:1.27-alpine)",
+        "wisp-kit-web-1 (running · nginx:1.27-alpine)",
+        "wisp-kit-worker-1 (running · alpine:3.19)"
+      ],
+      "placeholder": "Container",
+      "title": "Remove"
+    },
+    {
+      "answer": [
+        0
+      ],
+      "id": 18,
+      "items": [
+        "wisp-kit-created (created · alpine:3.19)",
+        "wisp-kit-fail (exited (3) · alpine:3.19)"
+      ],
+      "placeholder": "Container",
+      "title": "Start"
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stats",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stop",
+        "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stop",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "inspect",
+        "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "start",
+        "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"desktop-linux · unix:///Users/me/.docker/run/docker.sock\" muted",
+        "  toolbar",
+        "    button #refresh \"Refresh\" icon=refresh-cw tooltip=\"List the containers again\"",
+        "    toggle #show-stopped \"Show Stopped\" icon=eye on",
+        "    button #switch-context \"Switch Context…\" icon=network tooltip=\"Choose the Docker context to use\"",
+        "    separator",
+        "    text-field #filter \"Filter containers\" value=\"\"",
+        "  split #main",
+        "    tree #containers source=containers columns=[\"Name\", \"State\" 140px, \"Image\" 170px, \"Ports\" 150px, \"Status\" 200px, \"CPU\" 120px end, \"Memory\" 90px end] selection=one actions=[start \"Start\" icon=play inline group=state, stop \"Stop\" icon=square inline group=state, restart \"Restart\" icon=rotate-ccw inline group=state, logs \"Show Logs\" icon=scroll-text inline group=open, shell \"Open Shell\" icon=square-terminal inline group=open, inspect-json \"Inspect as JSON\" icon=braces group=inspect] empty=\"No containers match the filter.\"",
+        "    text \"Select a container or a Compose project to see its details.\" muted"
+      ],
+      "rows": {
+        "containers": {
+          "rows": [
+            "compose:wisp-kit: wisp-kit {icon=boxes} |  |  |  | 2 of 2 running (group, children, expanded, actions: stop restart)",
+            "  4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103: web {icon=container tooltip=\"wisp-kit-web-1\"} | [running] {success} | nginx:1.27-alpine | 18081→80/tcp | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+            "  e8a031af2833bf67176360a6e29b7160fae90580836efb3ffb7d63ec5ae8d864: worker {icon=container tooltip=\"wisp-kit-worker-1\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+            "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d: wisp-kit-cpu {icon=container tooltip=\"wisp-kit-cpu\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+            "763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415: wisp-kit-created {icon=container tooltip=\"wisp-kit-created\"} | [created] | alpine:3.19 |  | Created |  |  (container, actions: start logs inspect-json)",
+            "a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9: wisp-kit-fail {icon=container tooltip=\"wisp-kit-fail\"} | [exited (3)] {danger} | alpine:3.19 |  | Exited (3) 16 seconds ago |  |  (container, actions: start restart logs inspect-json)",
+            "f85f05103c6c5cd2dca1bdda53eb7cf93a1ed5409b25388878dc46e39a474ae9: wisp-kit-loop {icon=container tooltip=\"wisp-kit-loop\"} | [running] {success} | alpine:3.19 |  | Up 16 seconds |  |  (container, actions: stop restart logs shell inspect-json)",
+            "d71749c8c7336523ef457f3f504f1b22eaf50b00ef5ef1f29f818193ba20c5f8: wisp-kit-paused {icon=container tooltip=\"wisp-kit-paused\"} | [paused] {warning} | alpine:3.19 |  | Up 16 seconds (Paused) |  |  (container, actions: stop restart logs inspect-json)",
+            "98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25: wisp-kit-starting {icon=container tooltip=\"wisp-kit-starting\"} | [running (starting)] | alpine:3.19 |  | Up Less than a second (health: starting) |  |  (container, actions: stop restart logs shell inspect-json)",
+            "41c6f2ecaf328f8fdd8fc32a5039f96f7a78d495ea10f51a5f8b4a4408e18fe2: wisp-kit-unhealthy {icon=container tooltip=\"wisp-kit-unhealthy\"} | [running (unhealthy)] {danger} | alpine:3.19 |  | Up 16 seconds (unhealthy) |  |  (container, actions: stop restart logs shell inspect-json)",
+            "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1: wisp-kit-web {icon=container tooltip=\"wisp-kit-web\"} | [running (healthy)] {success} | nginx:1.27-alpine | 18080→80/tcp | Up 16 seconds (healthy) |  |  (container, actions: stop restart logs shell inspect-json)"
+          ],
+          "total": 9
+        }
+      },
+      "title": "Docker",
+      "view": "containers",
+      "visible": false
+    }
+  ]
+}

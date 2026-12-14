@@ -1,0 +1,578 @@
+{
+  "confirms": [
+    {
+      "answer": false,
+      "confirm": "Remove",
+      "destructive": true,
+      "id": 15,
+      "message": "Context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nsha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nsha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Remove 2 images?"
+    },
+    {
+      "answer": true,
+      "confirm": "Remove",
+      "destructive": true,
+      "id": 16,
+      "message": "Context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nsha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nsha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Remove 2 images?"
+    },
+    {
+      "answer": true,
+      "confirm": "Remove",
+      "destructive": true,
+      "id": 23,
+      "message": "Context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nsha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Remove 1 images?"
+    }
+  ],
+  "context": {
+    "pulling": false
+  },
+  "inputs": [
+    {
+      "answer": "slow:latest",
+      "id": 3,
+      "title": "Pull image into desktop-linux",
+      "value": ""
+    },
+    {
+      "answer": "redis:latest",
+      "id": 6,
+      "title": "Pull image into desktop-linux",
+      "value": ""
+    },
+    {
+      "answer": null,
+      "id": 11,
+      "picker": "folder"
+    },
+    {
+      "answer": "/data",
+      "id": 12,
+      "picker": "folder"
+    }
+  ],
+  "log": [
+    "info: docker activated by startup",
+    "info: context is now `default`"
+  ],
+  "snapshots": [
+    {
+      "name": "cancelled pull",
+      "runs": [],
+      "step": 5,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  text \"Pull cancelled. Refresh to check daemon state.\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  table #images-1 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "runs": [],
+      "step": 10,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  text \"Pulled redis:latest\"",
+            "  table #images-2 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "rows": {
+            "images": {
+              "rows": [
+                "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: redis:latest | sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: alpine:latest, other:latest | sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              ],
+              "total": 2
+            }
+          },
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "duplicate host port",
+      "runs": [],
+      "step": 19,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  form #create submit=\"Run detached\" cancel=\"Cancel\" busy=false",
+            "    field #name \"Container name\" enabled=true value=\"cache\"",
+            "    field #image \"Local image\" enabled=true choices=[(\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"alpine:latest, other:latest · aaaaaaaaaaaa\"), (\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"redis:latest · bbbbbbbbbbbb\")] selected=Some(\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\")",
+            "    field #auto-remove \"Remove automatically on exit\" enabled=true checked=true",
+            "    tabs #section choices=[(\"ports\", \"Ports\"), (\"mounts\", \"Mounts\"), (\"env\", \"Environment\")] selected=Some(\"ports\")",
+            "    text \"TCP ports bind to the daemon host’s loopback address.\"",
+            "    row",
+            "      field #ports-0-key \"Host port 1\" enabled=true value=\"6380\"",
+            "      field #ports-0-value \"Container port 1\" enabled=true value=\"6379\"",
+            "    row",
+            "      field #ports-1-key \"Host port 2\" enabled=true value=\"06380\" problem=\"Duplicate host port\"",
+            "      field #ports-1-value \"Container port 2\" enabled=true value=\"\"",
+            "    row",
+            "      field #ports-2-key \"Host port 3\" enabled=true value=\"\"",
+            "      field #ports-2-value \"Container port 3\" enabled=true value=\"\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "cancelled folder picker",
+      "runs": [],
+      "step": 24,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #pick-mount \"Choose mount folder…\"",
+            "  form #create submit=\"Run detached\" cancel=\"Cancel\" busy=false",
+            "    field #name \"Container name\" enabled=true value=\"cache\"",
+            "    field #image \"Local image\" enabled=true choices=[(\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"alpine:latest, other:latest · aaaaaaaaaaaa\"), (\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"redis:latest · bbbbbbbbbbbb\")] selected=Some(\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\")",
+            "    field #auto-remove \"Remove automatically on exit\" enabled=true checked=true",
+            "    tabs #section choices=[(\"ports\", \"Ports\"), (\"mounts\", \"Mounts\"), (\"env\", \"Environment\")] selected=Some(\"mounts\")",
+            "    text \"Read-only bind mounts use paths on the daemon host.\"",
+            "    row",
+            "      field #mounts-0-key \"Absolute path on daemon 1\" enabled=true value=\"\"",
+            "      field #mounts-0-value \"Container path 1\" enabled=true value=\"\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "missing mount destination",
+      "runs": [],
+      "step": 31,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #pick-mount \"Choose mount folder…\"",
+            "  form #create submit=\"Run detached\" cancel=\"Cancel\" busy=false",
+            "    field #name \"Container name\" enabled=true value=\"cache\"",
+            "    field #image \"Local image\" enabled=true choices=[(\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"alpine:latest, other:latest · aaaaaaaaaaaa\"), (\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"redis:latest · bbbbbbbbbbbb\")] selected=Some(\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\")",
+            "    field #auto-remove \"Remove automatically on exit\" enabled=true checked=true",
+            "    tabs #section choices=[(\"ports\", \"Ports\"), (\"mounts\", \"Mounts\"), (\"env\", \"Environment\")] selected=Some(\"mounts\")",
+            "    text \"Read-only bind mounts use paths on the daemon host.\"",
+            "    row",
+            "      field #mounts-0-key \"Absolute path on daemon 1\" enabled=true value=\"/data\"",
+            "      field #mounts-0-value \"Container path 1\" enabled=true value=\"\" problem=\"Enter an absolute Unix path without commas or quotes\"",
+            "    row",
+            "      field #mounts-1-key \"Absolute path on daemon 2\" enabled=true value=\"\"",
+            "      field #mounts-1-value \"Container path 2\" enabled=true value=\"\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "started",
+      "runs": [],
+      "step": 34,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  text \"Started container cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  text \"Pulled redis:latest\"",
+            "  table #images-2 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    },
+    {
+      "name": "partial removal",
+      "runs": [],
+      "step": 42,
+      "views": [
+        {
+          "focus": true,
+          "render": [
+            "stack",
+            "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+            "  toolbar",
+            "    button #reload \"Refresh\"",
+            "    button #pull \"Pull…\"",
+            "    button #new \"Create Container\"",
+            "    button #delete \"Remove Selected (0)…\" disabled",
+            "    text-field #filter-images \"Filter images\" value=\"\"",
+            "  toolbar",
+            "    button #build-project \"Build Dockerfile…\"",
+            "    button #compose-up \"Compose Up…\"",
+            "  text \"Removed sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+            "  text \"Failed to remove sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"",
+            "  table #images-3 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+          ],
+          "rows": {
+            "images": {
+              "rows": [
+                "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: alpine:latest, other:latest | sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: redis:latest | sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              ],
+              "total": 2
+            }
+          },
+          "title": "Docker Images",
+          "view": "images"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "pull",
+        "slow:latest"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "pull",
+        "redis:latest"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "run",
+        "--detach",
+        "--pull=never",
+        "--name",
+        "cache",
+        "--rm",
+        "--publish",
+        "127.0.0.1:6380:6379",
+        "--mount",
+        "type=bind,src=/data,dst=/store,readonly",
+        "--env",
+        "MODE=test",
+        "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "rm",
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "rm",
+        "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "default",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "default",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"Docker context default · unix:///var/run/docker.sock\"",
+        "  toolbar",
+        "    button #reload \"Refresh\"",
+        "    button #pull \"Pull…\"",
+        "    button #new \"Create Container\" disabled",
+        "    button #delete \"Remove Selected (0)…\" disabled",
+        "    text-field #filter-images \"Filter images\" value=\"\"",
+        "  toolbar",
+        "    button #build-project \"Build Dockerfile…\"",
+        "    button #compose-up \"Compose Up…\"",
+        "  table #images-4 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+      ],
+      "rows": {
+        "images": {
+          "rows": [],
+          "total": 0
+        }
+      },
+      "title": "Docker Images",
+      "view": "images"
+    }
+  ]
+}

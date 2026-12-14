@@ -1,0 +1,97 @@
+{
+  "activation": "workspace-contains:node_modules/.bin/jest",
+  "context": {
+    "disabled": false,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `node_modules/.bin/jest`",
+    "error: project: listing tests failed with exit code 1: error Command \"jest\" not found."
+  ],
+  "notices": [
+    {
+      "id": 3,
+      "level": "error",
+      "message": "Jest couldn't list the tests in project (exit code 1). Check jestCommandLine and rootPath; the plugin's log has Jest's output."
+    },
+    {
+      "actions": [
+        "Show Output"
+      ],
+      "id": 6,
+      "level": "error",
+      "message": "Jest failed to run in project (exit code 1). Check jestCommandLine and rootPath."
+    }
+  ],
+  "revealed": [
+    "."
+  ],
+  "spawns": [
+    {
+      "args": [
+        "jest",
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "yarn"
+    },
+    {
+      "args": [
+        "jest",
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-2.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "yarn"
+    }
+  ],
+  "state": "running",
+  "status": {
+    "jest": {
+      "command": "reveal-output",
+      "text": "Jest: on-demand | ✓ 0 ✗ 0 ? 0",
+      "tooltip": "Jest in project: run mode on-demand, coverage off. Test files: 0 passed, 0 failed, 0 not run. Click to show the output."
+    }
+  },
+  "testing": {
+    "items": [
+      {
+        "id": ".",
+        "kind": "folder",
+        "label": "project",
+        "path": ".",
+        "tags": [
+          "workspace-root"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Jest",
+        "output": "error Command \"jest\" not found.\n",
+        "profile": "run",
+        "request": 1,
+        "run": 4,
+        "states": {
+          ".": {
+            "messages": [
+              {
+                "text": "Jest ended with exit code 1 before reporting results. The run's output says why."
+              }
+            ],
+            "state": "errored"
+          }
+        }
+      }
+    ]
+  }
+}

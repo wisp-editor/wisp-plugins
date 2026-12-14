@@ -1,0 +1,52 @@
+onRunStart: numTotalTestSuites: 2
+onTestFileStart: $PROJECT/src/sum.test.js
+FAIL src/sum.test.js
+  ● Console
+
+    console.log
+      hello from top level
+
+      at Object.log (src/sum.test.js:27:11)
+
+  ● sum › fails
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 2
+
+       7 |
+       8 |   test('fails', () => {
+    >  9 |     expect(sum(1, 1)).toBe(3);
+         |                       ^
+      10 |   });
+      11 |
+      12 |   test.each([
+
+      at Object.toBe (src/sum.test.js:9:23)
+
+onTestFileStart: $PROJECT/src/mul.test.js
+FAIL src/mul.test.js
+  ● multiplies
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      1 | test('multiplies', () => {
+    > 2 |   expect(2 * 3).toBe(7);
+        |                 ^
+      3 | });
+      4 |
+
+      at Object.toBe (src/mul.test.js:2:17)
+
+onRunComplete
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 1 skipped, 5 passed, 8 total
+Snapshots:   1 passed, 1 total
+Time:        0.034 s, estimated 1 s
+Ran all test suites.
+Test results written to: ../scratch/jest-watch-2.json
+

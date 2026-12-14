@@ -1,0 +1,343 @@
+{
+  "activation": "workspace-contains:node_modules/.bin/jest",
+  "context": {
+    "disabled": false,
+    "multi-root": false
+  },
+  "log": [
+    "info: Jest started by workspace contains `node_modules/.bin/jest`",
+    "info: project: 2 test files"
+  ],
+  "snapshots": [
+    {
+      "name": "first-cycle",
+      "runs": [
+        {
+          "ended": false,
+          "name": "Jest (watch)",
+          "run": 4,
+          "states": {
+            "src/mul.test.js#multiplies": {
+              "state": "running"
+            },
+            "src/sum.test.js#sum adds": {
+              "state": "running"
+            },
+            "src/sum.test.js#sum fails": {
+              "state": "running"
+            },
+            "src/sum.test.js#sum skipped": {
+              "state": "running"
+            },
+            "src/sum.test.js#top level": {
+              "state": "running"
+            }
+          }
+        }
+      ],
+      "step": 2
+    },
+    {
+      "name": "second-cycle",
+      "runs": [
+        {
+          "ended": true,
+          "name": "Jest (watch)",
+          "output": "FAIL src/sum.test.js\n  ● Console\n\n    console.log\n      hello from top level\n\n      at Object.log (src/sum.test.js:27:11)\n\n  ● sum › fails\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 3\n    Received: 2\n\n       7 |\n       8 |   test('fails', () => {\n    >  9 |     expect(sum(1, 1)).toBe(3);\n         |                       ^\n      10 |   });\n      11 |\n      12 |   test.each([\n\n      at Object.toBe (src/sum.test.js:9:23)\n\n › 1 snapshot written.\n\nSnapshot Summary\n › 1 snapshot written from 1 test suite.\n\nTest Suites: 1 failed, 1 passed, 2 total\nTests:       1 failed, 1 skipped, 6 passed, 8 total\nSnapshots:   1 written, 1 total\nTime:        0.19 s, estimated 1 s\nRan all test suites.\nTest results written to: run.json\n",
+          "run": 4,
+          "states": {
+            "src/mul.test.js#multiplies": {
+              "duration_ms": 0,
+              "state": "passed"
+            },
+            "src/sum.test.js#sum adds": {
+              "duration_ms": 1,
+              "state": "passed"
+            },
+            "src/sum.test.js#sum adds 1 + 1": {
+              "duration_ms": 0,
+              "state": "passed"
+            },
+            "src/sum.test.js#sum adds 2 + 2": {
+              "duration_ms": 0,
+              "state": "passed"
+            },
+            "src/sum.test.js#sum fails": {
+              "duration_ms": 0,
+              "messages": [
+                {
+                  "actual": "2",
+                  "expected": "3",
+                  "location": {
+                    "path": "src/sum.test.js",
+                    "range": "8:22-8:22"
+                  },
+                  "stack": [
+                    {
+                      "path": "src/sum.test.js",
+                      "range": "8:22-8:22"
+                    }
+                  ],
+                  "text": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 2"
+                }
+              ],
+              "state": "failed"
+            },
+            "src/sum.test.js#sum skipped": {
+              "state": "skipped"
+            },
+            "src/sum.test.js#sum template 2": {
+              "duration_ms": 0,
+              "state": "passed"
+            },
+            "src/sum.test.js#top level": {
+              "duration_ms": 2,
+              "state": "passed"
+            }
+          }
+        },
+        {
+          "ended": false,
+          "name": "Jest (watch)",
+          "run": 5,
+          "states": {
+            "src/mul.test.js#multiplies": {
+              "state": "running"
+            }
+          }
+        }
+      ],
+      "step": 5
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-watch-2.json",
+        "--watchAll",
+        "--reporters",
+        "default",
+        "--reporters",
+        "$SCRATCH/wisp-jest-reporter.cjs"
+      ],
+      "cwd": ".",
+      "program": "node_modules/.bin/jest"
+    }
+  ],
+  "state": "running",
+  "status": {
+    "jest": {
+      "command": "reveal-output",
+      "text": "Jest: watch (stopped) | ✓ 1 ✗ 1 ? 0",
+      "tooltip": "Jest in project: run mode watch, stopped, coverage off. Test files: 1 passed, 1 failed, 0 not run. Click to show the output."
+    }
+  },
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "src/mul.test.js#multiplies",
+                    "kind": "test",
+                    "label": "multiplies",
+                    "path": "src/mul.test.js",
+                    "range": "0:0-2:2"
+                  }
+                ],
+                "id": "src/mul.test.js",
+                "kind": "file",
+                "label": "mul.test.js",
+                "path": "src/mul.test.js"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "src/sum.test.js#sum adds",
+                        "kind": "test",
+                        "label": "adds",
+                        "path": "src/sum.test.js",
+                        "range": "3:2-5:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum fails",
+                        "kind": "test",
+                        "label": "fails",
+                        "path": "src/sum.test.js",
+                        "range": "7:2-9:4"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "src/sum.test.js#sum adds 1 + 1",
+                            "kind": "test",
+                            "label": "adds 1 + 1",
+                            "path": "src/sum.test.js",
+                            "range": "14:0-15:0"
+                          },
+                          {
+                            "id": "src/sum.test.js#sum adds 2 + 2",
+                            "kind": "test",
+                            "label": "adds 2 + 2",
+                            "path": "src/sum.test.js",
+                            "range": "14:0-15:0"
+                          }
+                        ],
+                        "id": "src/sum.test.js#sum adds %i + %i",
+                        "kind": "test",
+                        "label": "adds %i + %i",
+                        "path": "src/sum.test.js",
+                        "range": "11:2-16:4"
+                      },
+                      {
+                        "id": "src/sum.test.js#sum skipped",
+                        "kind": "test",
+                        "label": "skipped",
+                        "path": "src/sum.test.js",
+                        "range": "18:2-18:32"
+                      },
+                      {
+                        "children": [
+                          {
+                            "id": "src/sum.test.js#sum template 2",
+                            "kind": "test",
+                            "label": "template 2",
+                            "path": "src/sum.test.js",
+                            "range": "20:0-21:0"
+                          }
+                        ],
+                        "id": "src/sum.test.js#sum template ${1 + 1}",
+                        "kind": "test",
+                        "label": "template ${1 + 1}",
+                        "path": "src/sum.test.js",
+                        "range": "20:2-22:4"
+                      }
+                    ],
+                    "id": "src/sum.test.js#sum",
+                    "kind": "suite",
+                    "label": "sum",
+                    "path": "src/sum.test.js",
+                    "range": "2:0-23:2"
+                  },
+                  {
+                    "id": "src/sum.test.js#top level",
+                    "kind": "test",
+                    "label": "top level",
+                    "path": "src/sum.test.js",
+                    "range": "25:0-28:2",
+                    "tags": [
+                      "snapshot"
+                    ]
+                  }
+                ],
+                "id": "src/sum.test.js",
+                "kind": "file",
+                "label": "sum.test.js",
+                "path": "src/sum.test.js"
+              }
+            ],
+            "id": "src",
+            "kind": "folder",
+            "label": "src",
+            "path": "src"
+          }
+        ],
+        "id": ".",
+        "kind": "folder",
+        "label": "project",
+        "path": ".",
+        "tags": [
+          "workspace-root"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Jest (watch)",
+        "output": "FAIL src/sum.test.js\n  ● Console\n\n    console.log\n      hello from top level\n\n      at Object.log (src/sum.test.js:27:11)\n\n  ● sum › fails\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 3\n    Received: 2\n\n       7 |\n       8 |   test('fails', () => {\n    >  9 |     expect(sum(1, 1)).toBe(3);\n         |                       ^\n      10 |   });\n      11 |\n      12 |   test.each([\n\n      at Object.toBe (src/sum.test.js:9:23)\n\n › 1 snapshot written.\n\nSnapshot Summary\n › 1 snapshot written from 1 test suite.\n\nTest Suites: 1 failed, 1 passed, 2 total\nTests:       1 failed, 1 skipped, 6 passed, 8 total\nSnapshots:   1 written, 1 total\nTime:        0.19 s, estimated 1 s\nRan all test suites.\nTest results written to: run.json\n",
+        "run": 4,
+        "states": {
+          "src/mul.test.js#multiplies": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum adds": {
+            "duration_ms": 1,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum adds 1 + 1": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum adds 2 + 2": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#sum fails": {
+            "duration_ms": 0,
+            "messages": [
+              {
+                "actual": "2",
+                "expected": "3",
+                "location": {
+                  "path": "src/sum.test.js",
+                  "range": "8:22-8:22"
+                },
+                "stack": [
+                  {
+                    "path": "src/sum.test.js",
+                    "range": "8:22-8:22"
+                  }
+                ],
+                "text": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 3\nReceived: 2"
+              }
+            ],
+            "state": "failed"
+          },
+          "src/sum.test.js#sum skipped": {
+            "state": "skipped"
+          },
+          "src/sum.test.js#sum template 2": {
+            "duration_ms": 0,
+            "state": "passed"
+          },
+          "src/sum.test.js#top level": {
+            "duration_ms": 2,
+            "state": "passed"
+          }
+        }
+      },
+      {
+        "ended": true,
+        "name": "Jest (watch)",
+        "run": 5,
+        "states": {
+          "src/mul.test.js#multiplies": {
+            "state": "skipped"
+          }
+        }
+      }
+    ]
+  }
+}

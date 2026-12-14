@@ -1,0 +1,175 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "docker"
+name = "Docker"
+version = "0.1.0"
+description = "Lists Docker containers with their live state, starts, stops, restarts and removes them, follows their logs and opens shells in them."
+component = "docker.wasm"
+# Independent container operations use fixed arguments. Build and Compose
+# Up use the host's revision-bound project launcher after confirmation.
+untrusted = "limited"
+
+[capabilities]
+inlay-hints = ["compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"]
+process = ["docker"]
+terminal = true
+
+# The tool. Opening it starts the plugin, so the plugin needs no
+# [activation]; its commands start it too.
+[[views]]
+id = "containers"
+title = "Docker"
+icon = "container"
+place = "bottom"
+
+# One tab per container's logs, opened by the plugin with the container's
+# full id as the key.
+[[views]]
+id = "logs"
+title = "Logs"
+icon = "scroll-text"
+place = "stage"
+many = true
+
+[[views]]
+id = "images"
+title = "Docker Images"
+icon = "boxes"
+place = "stage"
+
+[[views]]
+id = "runs"
+title = "Docker Run Configurations"
+icon = "play"
+place = "stage"
+
+[[commands]]
+id = "run"
+title = "Run Docker Configuration…"
+icon = "play"
+
+[[menus.run]]
+command = "run"
+
+[context.pulling]
+type = "bool"
+description = "An image pull is running in this window."
+
+[[commands]]
+id = "cancel-pull"
+title = "Cancel Image Pull"
+when = "pulling"
+
+[[commands]]
+id = "images"
+title = "Images and Create Container"
+icon = "boxes"
+
+[[commands]]
+id = "refresh"
+title = "Refresh"
+icon = "refresh-cw"
+
+[[commands]]
+id = "start"
+title = "Start"
+icon = "play"
+
+[[commands]]
+id = "stop"
+title = "Stop"
+icon = "square"
+
+[[commands]]
+id = "restart"
+title = "Restart"
+icon = "rotate-ccw"
+
+[[commands]]
+id = "remove"
+title = "Remove…"
+icon = "trash"
+when = "PluginView && view == containers"
+keys.vscode = { macos = "cmd-backspace", other = "delete" }
+keys.intellij-idea = { macos = "cmd-backspace", other = "delete" }
+
+[[commands]]
+id = "logs"
+title = "Show Logs"
+icon = "scroll-text"
+
+[[commands]]
+id = "shell"
+title = "Open Shell"
+icon = "square-terminal"
+
+[[commands]]
+id = "inspect-json"
+title = "Inspect as JSON"
+icon = "braces"
+
+[[commands]]
+id = "down"
+title = "Down…"
+icon = "circle-stop"
+
+[[commands]]
+id = "switch-context"
+title = "Switch Context…"
+icon = "network"
+
+[[commands]]
+id = "toggle-stopped"
+title = "Show or Hide Stopped Containers"
+icon = "eye"
+
+[[menus.view_item]]
+command = "remove"
+when = "view == containers && view_item == container"
+group = "danger"
+
+[[menus.view_item]]
+command = "down"
+when = "view == containers && view_item == group"
+group = "danger"
+
+[[menus.app]]
+command = "refresh"
+
+[[menus.app]]
+command = "switch-context"
+
+[settings.context]
+scope = "user"
+type = "string"
+default = ""
+title = "Docker context"
+description = "The Docker context to use. Empty uses the CLI's current context."
+
+[settings.show_stopped]
+type = "bool"
+default = true
+title = "Show stopped containers"
+description = "Show containers that aren't running, paused or restarting."
+
+[settings.stats]
+type = "bool"
+default = true
+title = "CPU and memory"
+description = "Show CPU and memory for running containers."
+
+[settings.log_tail]
+type = "int"
+default = 1000
+title = "Log history"
+description = "How many earlier lines a logs tab starts with."
+
+[settings.log_timestamps]
+type = "bool"
+default = false
+title = "Log timestamps"
+description = "Show the time Docker recorded for each log line."
+
+[[commands]]
+id = "files"
+title = "Browse Container Files…"

@@ -1,0 +1,75 @@
+{
+  "log": [
+    "info: docker activated by startup"
+  ],
+  "picks": [
+    {
+      "answer": [
+        0
+      ],
+      "id": 2,
+      "items": [
+        "wisp-kit-cpu (running · alpine:3.19)",
+        "wisp-kit-here-web-1 (running · nginx:1.27-alpine)",
+        "wisp-kit-here-worker-1 (running · alpine:3.19)",
+        "wisp-kit-loop (running · alpine:3.19)",
+        "wisp-kit-starting (running (starting) · alpine:3.19)",
+        "wisp-kit-unhealthy (running (unhealthy) · alpine:3.19)",
+        "wisp-kit-web (running (healthy) · nginx:1.27-alpine)",
+        "wisp-kit-web-1 (running · nginx:1.27-alpine)",
+        "wisp-kit-worker-1 (running · alpine:3.19)"
+      ],
+      "placeholder": "Container",
+      "title": "Open Shell"
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "terminals": [
+    {
+      "args": [
+        "exec",
+        "-it",
+        "0dd330b09ef89a4da72cbebc5872b31c623a2fcc7bfbd0505abf53f0d0b7942d",
+        "cmd"
+      ],
+      "cwd": ".",
+      "end": "running",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "focus": true,
+      "id": 4,
+      "input": true,
+      "program": "docker",
+      "title": "Shell: wisp-kit-cpu"
+    }
+  ]
+}

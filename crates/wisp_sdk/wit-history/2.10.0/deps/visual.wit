@@ -1,0 +1,34 @@
+/// Bounded graphics attached to accessible text nodes during one render.
+package wisp:visual@1.0.0;
+
+interface host {
+  use wisp:types/types@1.0.0.{error};
+  use wisp:view/types@2.0.0.{tone};
+
+  record chart {
+    x-label: string,
+    y-label: string,
+    maximum: f64,
+    values: list<f64>,
+    tone: tone,
+  }
+  /// Logical columns and rows, numbered from zero.
+  record vertex {
+    column: u8,
+    row: u8,
+    label: string,
+    tone: tone,
+  }
+  record edge { source: u8, target: u8 }
+  record topology { vertices: list<vertex>, edges: list<edge> }
+  /// Uncompressed RGBA8, row major, starting at the upper left.
+  record raster { width: u16, height: u16, rgba: list<u8> }
+  variant graphic {
+    line(chart),
+    bars(chart),
+    graph(topology),
+    diagram(topology),
+    image(raster),
+  }
+  attach: func(index: u32, graphic: graphic) -> result<_, error>;
+}

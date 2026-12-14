@@ -1,0 +1,32 @@
+description = "A new test file relists the tests; one that doesn't compile turns errored with Jest's message, and the status counts it failed."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+once = true
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list-broken.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*broken*"]
+exit_code = 1
+output = [{ stderr_file = "data/run-broken.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run-broken.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+change = [{ path = "src/broken.test.js", text = "test('broken', () => {\n  expect(1).toBe(1)\n" }]
+
+[[steps]]
+run = { include = ["src/broken.test.js"] }

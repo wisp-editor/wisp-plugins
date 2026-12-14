@@ -1,0 +1,9 @@
+# Matches the toolchain Zed pins at the GPUI snapshot we depend on
+# (gpui-pre 0.3.16 = zed@344bcda). Upstream GPUI adopts new std APIs quickly,
+# so bump this together with gpui-kit.
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["rustfmt", "clippy", "rust-analyzer", "rust-src"]
+# Code plugins are components built for this target.
+targets = ["wasm32-wasip2"]

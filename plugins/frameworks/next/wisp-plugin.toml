@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "next"
+name = "Next.js"
+version = "0.1.0"
+description = "Navigate Next.js projects and run the owning package's scripts."
+component = "next.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to Next.js Project File"
+
+[[commands]]
+id = "dev"
+title = "Start Next.js Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build Next.js Package"
+
+[[commands]]
+id = "debug"
+title = "Debug Next.js Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find Next.js Test Files"
+
+[[commands]]
+id = "test"
+title = "Run Next.js Test Script"

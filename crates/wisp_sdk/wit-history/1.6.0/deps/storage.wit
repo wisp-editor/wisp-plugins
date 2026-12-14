@@ -1,0 +1,32 @@
+/// Data the plugin keeps between runs: a small key-value store per plugin
+/// and project, and a scratch folder for files. Needs no capability.
+package wisp:storage@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error};
+
+  /// The value stored under `key` for this plugin and project, or none.
+  /// Fails with `unavailable` when the window keeps no storage for
+  /// plugins, and `io` when the store can't be read.
+  get: func(key: string) -> result<option<string>, error>;
+
+  /// Stores `value` under `key` for this plugin and project. Values are
+  /// text, often JSON. Meant for small state such as a chosen mode, not
+  /// for files: write those to `scratch-dir`. Fails with
+  /// `invalid-argument` for an empty key or when the keys and values
+  /// would pass 1 MiB, `unavailable` when the window keeps no storage,
+  /// and `io` when the store can't be written.
+  set: func(key: string, value: string) -> result<_, error>;
+
+  /// Removes `key`. Removing a key that isn't there does nothing. Fails
+  /// as `set` does.
+  delete: func(key: string) -> result<_, error>;
+
+  /// The absolute path of a folder this plugin may read and write through
+  /// `std::fs` in this project, whatever its capabilities, such as a place
+  /// for `--outputFile`. It exists and outlives restarts. Other programs
+  /// the plugin runs can reach it at the same path. Returns an empty
+  /// string, and logs a warning, in a window that gave the plugin none.
+  scratch-dir: func() -> string;
+}

@@ -1,0 +1,5 @@
+target/
+*.wasm
+*.wisp
+crates/wisp_sdk/Cargo.lock
+node_modules/

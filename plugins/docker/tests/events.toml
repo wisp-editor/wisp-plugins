@@ -1,0 +1,124 @@
+description = "Live state from `docker events`: each event re-lists 250 ms later, a burst (the Compose project going down: die, destroy, die, destroy) costs one `ps`, health_status counts, and a slow re-list runs every 30 s. When the stream ends by itself the daemon check runs: down shows its empty state and retries, up re-lists and reopens the stream, at most once per 5 s. Event lines are verbatim from events-design-filters; the lists after them are ps-all-states with the changes the events describe."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+once = true
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+# The daemon went away when the stream ended.
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+once = true
+exit_code = 1
+output = [{ stdout_file = "data/version-daemon-down.stdout" }, { stderr_file = "data/version-daemon-down.stderr" }]
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-after-die.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+once = true
+output = [{ stdout_file = "data/ps-after-compose-down.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-after-health.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "--format", "json", "--filter", "type=container", "--filter", "event=create", "--filter", "event=start", "--filter", "event=die", "--filter", "event=destroy", "--filter", "event=pause", "--filter", "event=unpause", "--filter", "event=rename", "--filter", "event=update", "--filter", "event=health_status"]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+# wisp-kit-paused dies (137).
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-die-paused.jsonl" }] }
+
+# Not re-listed yet.
+[[steps]]
+advance_ms = 249
+
+[[steps]]
+snapshot = "before-relist"
+
+[[steps]]
+advance_ms = 1
+
+[[steps]]
+snapshot = "after-die"
+
+# `docker compose down`: four events, one re-list.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-compose-down.jsonl" }] }
+
+[[steps]]
+advance_ms = 250
+
+[[steps]]
+snapshot = "after-compose-down"
+
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-health-starting.jsonl" }] }
+
+[[steps]]
+advance_ms = 250
+
+# The slow re-list, 30 s after the first list.
+[[steps]]
+advance_ms = 29250
+
+# The daemon stops: the stream ends, the check finds it down.
+[[steps]]
+end = { program = "docker", args = ["events", "..."], exit_code = 1 }
+
+[[steps]]
+snapshot = "down"
+
+# The retry 2 s later finds it up: a re-list, then a new stream.
+[[steps]]
+advance_ms = 2000
+
+# That stream ends at once: the check finds Docker up, but the stream
+# opened less than 5 s ago, so the re-list and the new stream wait.
+[[steps]]
+end = { program = "docker", args = ["events", "..."], exit_code = 1 }
+
+[[steps]]
+advance_ms = 4999
+
+[[steps]]
+advance_ms = 1

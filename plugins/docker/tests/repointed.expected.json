@@ -1,0 +1,94 @@
+{
+  "confirms": [
+    {
+      "answer": true,
+      "confirm": "Remove",
+      "destructive": true,
+      "id": 3,
+      "message": "Context desktop-linux · unix:///Users/me/.docker/run/docker.sock\nsha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Remove 1 images?"
+    }
+  ],
+  "log": [
+    "info: docker activated by startup"
+  ],
+  "spawns": [
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--context",
+        "desktop-linux",
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "render": [
+        "stack",
+        "  text \"Docker context desktop-linux · unix:///Users/me/.docker/run/docker.sock\"",
+        "  text \"Docker destination changed or is unavailable. Refresh before retrying.\"",
+        "  toolbar",
+        "    button #reload \"Refresh\"",
+        "    button #pull \"Pull…\"",
+        "    button #new \"Create Container\"",
+        "    button #delete \"Remove Selected (1)…\"",
+        "    text-field #filter-images \"Filter images\" value=\"\"",
+        "  toolbar",
+        "    button #build-project \"Build Dockerfile…\"",
+        "    button #compose-up \"Compose Up…\"",
+        "  text \"Skipped sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+        "  table #images-1 source=images columns=[\"Tags\" sortable, \"Image ID\" sortable] selection=many empty=\"No matching images.\""
+      ],
+      "rows": {
+        "images": {
+          "rows": [
+            "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: alpine:latest, other:latest | sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: redis:latest | sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ],
+          "total": 2
+        }
+      },
+      "title": "Docker Images",
+      "view": "images"
+    }
+  ]
+}

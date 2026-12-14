@@ -1,0 +1,61 @@
+description = "Runs whose files Jest picks: Run Related Tests on a source file runs --findRelatedTests with the plugin's reporter, which names each test file as Jest starts it, and the file's known tests are running until its results come. The first run ends with results. In the second, Jest starts sum.test.js and then ends without results: its tests were running, so they read skipped when the run ends, as Wisp turns tests still running, and the root has the error; mul.test.js's tests have no state in that run. In the third, Jest starts sum.test.js and keeps going: the snapshot `third-run` shows every known test of sum.test.js running in the open run and mul.test.js's with no state; Stop then ends it, with no report, so they read skipped and there is no error."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--findRelatedTests", "$PROJECT/src/sum.js", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+once = true
+exit_code = 1
+output = [{ stderr = "onRunStart: numTotalTestSuites: 1\nonTestFileStart: $PROJECT/src/sum.test.js\n" }, { stderr_file = "data/run-sum.err" }, { stderr = "onRunComplete\n" }]
+writes = [{ path_after = "--outputFile", file = "data/run-sum.json" }]
+
+# Jest starts sum.test.js, then ends without results.
+[[processes]]
+program = "jest"
+args = ["...", "--findRelatedTests", "$PROJECT/src/sum.js", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+once = true
+exit_code = 1
+output = [{ stderr = "onRunStart: numTotalTestSuites: 1\nonTestFileStart: $PROJECT/src/sum.test.js\n" }]
+
+# Jest starts sum.test.js and is still running it.
+[[processes]]
+program = "jest"
+args = ["...", "--findRelatedTests", "$PROJECT/src/sum.js", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+keep_running = true
+output = [{ stderr = "onRunStart: numTotalTestSuites: 1\nonTestFileStart: $PROJECT/src/sum.test.js\n" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+command = "run-related"
+path = "src/sum.js"
+line = 0
+column = 0
+
+[[steps]]
+command = "run-related"
+path = "src/sum.js"
+line = 0
+column = 0
+
+[[steps]]
+command = "run-related"
+path = "src/sum.js"
+line = 0
+column = 0
+
+# Jest has started sum.test.js and has no results yet.
+[[steps]]
+snapshot = "third-run"
+
+[[steps]]
+cancel_run = true

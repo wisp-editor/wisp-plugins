@@ -1,0 +1,26 @@
+description = "A named context moved to a different endpoint while the confirmation was open."
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "image", "ls", "--no-trunc", "--format", "json"]
+output = [{ stdout = "{\"ID\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"Repository\": \"alpine\", \"Tag\": \"latest\"}\n{\"ID\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"Repository\": \"other\", \"Tag\": \"latest\"}\n{\"ID\": \"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"Repository\": \"redis\", \"Tag\": \"latest\"}\n" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "context", "ls", "--format", "json"]
+output = [{ stdout = '{"Name":"desktop-linux","Current":true,"DockerEndpoint":"ssh://other.example"}' }]
+
+[[steps]]
+command = "images"
+[[steps]]
+rows = { view = "images", source = "images" }
+[[steps]]
+select = { view = "images", source = "images", rows = ["sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] }
+[[steps]]
+click = { view = "images", id = "delete" }
+[[steps]]
+confirm = true

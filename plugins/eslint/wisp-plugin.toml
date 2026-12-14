@@ -1,0 +1,16 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "eslint"
+name = "ESLint"
+version = "0.1.0"
+description = "Run ESLint alongside the language server in configured projects."
+
+[language_servers.eslint]
+languages = ["javascript", "typescript", "tsx"]
+language_ids = { tsx = "typescriptreact" }
+commands = ["vscode-eslint-language-server"]
+args = ["--stdio"]
+root_markers = ["eslint.config.js", "eslint.config.cjs", "eslint.config.mjs", "eslint.config.ts", "eslint.config.cts", "eslint.config.mts"]
+alongside = true
+features = ["diagnostics", "code-actions"]
+settings = "settings.json"

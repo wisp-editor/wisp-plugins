@@ -1,0 +1,74 @@
+/// The plugin's own runtime: its log, timers and facts about where it runs.
+/// Needs no capability.
+package wisp:runtime@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  /// How bad a log line is. The log shows each line with its level.
+  enum level {
+    trace,
+    debug,
+    info,
+    warn,
+    error,
+  }
+
+  /// Adds a line to the plugin's log, which the plugin's entry in Wisp
+  /// shows with Show Log and `wisp-plugin test` prints when a scenario
+  /// fails. The log keeps the newest 2,000 lines, from `log`, from stdout
+  /// (at `info`) and stderr (at `warn`), from host calls that failed, and
+  /// from traps. Never fails.
+  log: func(level: level, message: string);
+
+  /// A timer the plugin set, unique within the running instance.
+  type timer-id = u64;
+
+  /// Sets a timer that delivers `fired` to `wisp:runtime/events` after
+  /// `delay-ms` milliseconds, and again every `delay-ms` if `repeat` is
+  /// true. A repeating timer fires at most every 10 ms. Timers end with
+  /// the instance: after a restart none are set.
+  set-timer: func(delay-ms: u32, repeat: bool) -> timer-id;
+
+  /// Cancels a timer. Once this returns, `fired` never arrives for it,
+  /// even if it was already due. Cancelling a timer that ended or never
+  /// existed does nothing.
+  cancel-timer: func(timer: timer-id);
+
+  /// The operating system Wisp runs on.
+  variant os {
+    macos,
+    linux,
+    windows,
+    /// A system a later Wisp added, by name, such as `freebsd`.
+    other(string),
+  }
+
+  /// Facts about the plugin and where it runs, fixed for the instance.
+  record about {
+    /// The plugin's `id` from its `wisp-plugin.toml`.
+    plugin-id: string,
+    /// The plugin's `version` from its `wisp-plugin.toml`.
+    plugin-version: string,
+    /// Wisp's version, such as `0.1.0`.
+    wisp-version: string,
+    /// The absolute path of the folder the window has open, or none for a
+    /// window without one. Files under it are readable through `std::fs`
+    /// with the `workspace` capability, at this same path.
+    project-root: option<string>,
+    os: os,
+  }
+
+  /// Facts about the plugin and where it runs.
+  info: func() -> about;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// A timer from `host.set-timer`.
+  type timer-id = u64;
+
+  /// The timer is due. A repeating timer that falls behind fires once,
+  /// not once per missed period.
+  fired: func(timer: timer-id);
+}

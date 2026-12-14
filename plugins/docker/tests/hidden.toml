@@ -1,0 +1,91 @@
+description = "Hidden means nothing runs (the events half): hiding the tool ends `docker events` and `docker stats` and cancels the 250 ms and 30 s re-lists, so a minute passes with no `docker` run and an event emitted before the hide brings no re-list; showing it again checks the daemon, reads the contexts, lists, and follows events and stats again. Closing the tool does the same. The log-tab half: with a log tab open, hiding the tool ends stats but keeps `docker events`, an event brings no re-list while the tool is hidden, showing the tool again lists and follows stats but opens no second event stream, and closing the last log tab with the tool hidden ends its `docker logs` and the event stream."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+# An event schedules a re-list in 250 ms, and the tool goes out of sight
+# before it.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-die-paused.jsonl" }] }
+
+[[steps]]
+visible = { view = "containers", visible = false }
+
+# No re-list, no slow re-list, no events.
+[[steps]]
+advance_ms = 60000
+
+[[steps]]
+visible = { view = "containers", visible = true }
+
+[[steps]]
+close_view = { view = "containers" }
+
+[[steps]]
+advance_ms = 60000
+
+# The log-tab half.
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+row_action = { view = "containers", source = "containers", action = "logs", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+# Stats end; events stay for the log tab.
+[[steps]]
+visible = { view = "containers", visible = false }
+
+# An event while hidden: no re-list.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-die-paused.jsonl" }] }
+
+[[steps]]
+advance_ms = 60000
+
+# Showing the tool lists and follows stats; the event stream runs already.
+[[steps]]
+visible = { view = "containers", visible = true }
+
+[[steps]]
+visible = { view = "containers", visible = false }
+
+# The last log tab closes with the tool hidden: its follow and events end.
+[[steps]]
+close_view = { view = "logs", key = "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1" }
+
+[[steps]]
+advance_ms = 60000

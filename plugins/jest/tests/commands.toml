@@ -1,0 +1,62 @@
+description = "The commands: Change RunMode picks a mode for the session, Save Current RunMode writes it without restarting, Reveal Test Output and the status item reveal the root, Run All Tests, Run Related Tests on a source file, and Update Snapshot on a test."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--updateSnapshot", "--testPathPattern", "*", "--testNamePattern", "^top level$"]
+output = [{ stderr = " › 1 snapshot updated.\n" }]
+writes = [{ path_after = "--outputFile", text = '{"testResults":[{"name":"$PROJECT/src/sum.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"top level","status":"passed","duration":3,"failureMessages":[],"location":{"line":26,"column":1}}]}]}' }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--findRelatedTests", "$PROJECT/src/sum.js", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+exit_code = 1
+writes = [{ path_after = "--outputFile", file = "data/run-sum.json" }]
+
+[[processes]]
+program = "jest"
+args = ["--testLocationInResults", "--json", "--useStderr", "--outputFile", "*", "--watchAll=false"]
+exit_code = 1
+output = [{ stderr_file = "data/run.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+command = "change-run-mode"
+test_item = "."
+
+[[steps]]
+answer_pick = [2]
+
+[[steps]]
+command = "save-run-mode"
+
+[[steps]]
+command = "reveal-output"
+test_item = "."
+
+[[steps]]
+command = "run-all-tests"
+
+[[steps]]
+command = "run-related"
+path = "src/sum.js"
+line = 1
+column = 2
+
+[[steps]]
+command = "update-snapshot"
+test_item = "src/sum.test.js#top level"
+
+[[steps]]
+click = "status:jest"

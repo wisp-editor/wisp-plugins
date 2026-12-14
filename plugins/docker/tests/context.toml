@@ -1,0 +1,93 @@
+description = "Contexts: the header names the context in use and its endpoint. Switch Context… (the toolbar button, the palette command, and the unknown-context empty state's button) lists `docker context ls` in a quick pick with the context in use picked and contexts with an error left out, and writes `context` for all projects; then every `docker` run starts with `--context <name>`. Dismissing the pick changes nothing. Fixtures: context-ls, version-up and version-unknown-context, with the current context moved as `--context` moves it."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "default", "version", "--format", "json"]
+output = [{ stdout_file = "data/version-up-default.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "default", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls-default.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "wisp-no-such", "version", "--format", "json"]
+exit_code = 1
+output = [{ stderr_file = "data/version-unknown-context.stderr" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "wisp-no-such", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls-unknown.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["...", "ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["...", "events", "..."]
+keep_running = true
+
+# Stats follow the list while the tool is in sight.
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+click = { view = "containers", id = "switch-context" }
+
+[[steps]]
+answer_pick = [0]
+
+[[steps]]
+snapshot = "default"
+
+# From the palette, dismissed: nothing changes.
+[[steps]]
+command = "switch-context"
+
+[[steps]]
+answer_pick = false
+
+# The user types a context that doesn't exist in the Settings tab.
+[[steps]]
+settings = { user = { context = "wisp-no-such" } }
+
+[[steps]]
+snapshot = "unknown"
+
+[[steps]]
+click = { view = "containers", id = "switch-context-empty" }
+
+[[steps]]
+answer_pick = [1]
+
+[[steps]]
+rows = { view = "containers", source = "containers" }

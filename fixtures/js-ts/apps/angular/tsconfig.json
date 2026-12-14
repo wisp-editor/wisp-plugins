@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { "strict": true, "target": "ES2022", "module": "preserve", "experimentalDecorators": true, "skipLibCheck": true },
+  "angularCompilerOptions": { "strictTemplates": true },
+  "files": ["src/main.ts", "../../packages/shared/index.ts"]
+}

@@ -1,0 +1,33 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "playwright"
+name = "Playwright"
+version = "0.1.0"
+description = "Find and run Playwright tests in the Testing tool."
+component = "playwright.wasm"
+
+[capabilities]
+workspace = ["read"]
+process = ["node", "open", "xdg-open"]
+support-files = ["support/runner.mjs"]
+
+[activation]
+workspace_contains = ["**/playwright.config.{js,ts,mjs,cjs}"]
+
+[testing]
+label = "Playwright"
+profiles = ["run"]
+tags = ["case"]
+
+[[commands]]
+id = "refresh"
+title = "Refresh Playwright Tests"
+
+[[commands]]
+id = "artifacts"
+title = "Open Playwright Result Artifact"
+palette = false
+
+[[menus.testing_item]]
+command = "artifacts"
+when = "case"

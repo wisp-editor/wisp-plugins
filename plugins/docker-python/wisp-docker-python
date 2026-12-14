@@ -1,0 +1,94 @@
+#!/usr/bin/env -S python3 -I
+"""POSIX stdio adapter for the Python in Docker pack."""
+
+import array
+import fcntl
+import os
+import re
+import select
+import subprocess
+import sys
+import termios
+import time
+import uuid
+
+DOCKER = ["docker", "--host", "unix:///var/run/docker.sock"]
+TARGET = "wisp.target=docker-python"
+
+
+def docker(*args, timeout=5):
+    return subprocess.run(
+        DOCKER + list(args), check=True, timeout=timeout,
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, text=True,
+    ).stdout.strip()
+
+
+def release(run, container):
+    # A timed-out create may have succeeded without returning its ID.
+    # In that case only accept a unique match for BOTH labels.
+    for attempt in range(5):
+        try:
+            ids = docker("ps", "--all", "--quiet", "--no-trunc",
+                         "--filter", "label=" + TARGET, "--filter", "label=" + run)
+            if not ids and (container or attempt == 4):
+                return
+            if ids:
+                if not re.fullmatch("[a-f0-9]{64}", ids) or (container and ids != container):
+                    break
+                docker("rm", "--force", ids)
+                return
+        except (subprocess.SubprocessError, OSError):
+            pass
+        time.sleep(0.25 * (attempt + 1))
+    raise RuntimeError(f"Verify Docker cleanup for {run}, container {container or 'unknown'}")
+
+
+def own(root, image):
+    # This process owns create through cleanup, even when Wisp kills the
+    # adapter group while the daemon is still processing create.
+    run = "wisp.run=" + uuid.uuid4().hex
+    container = None
+    try:
+        result = docker(
+            "create", "--rm", "--interactive", "--pull=never", "--network=none",
+            "--read-only", "--tmpfs", "/tmp", "--label", TARGET, "--label", run,
+            "--mount", f"type=bind,src={root},dst={root},readonly",
+            "--workdir", root, image, timeout=30,
+        )
+        if not re.fullmatch("[a-f0-9]{64}", result):
+            raise RuntimeError("Docker did not return a container ID")
+        container = result
+        print(container, flush=True)
+        sys.stdin.buffer.read(1)  # EOF when the sole owner of the write end exits.
+    finally:
+        release(run, container)
+
+
+def serve(root, image):
+    with subprocess.Popen(
+        [sys.executable, "-I", os.path.abspath(__file__), "--own", root, image],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, start_new_session=True,
+    ) as owner:
+        try:
+            container = owner.stdout.readline().strip()
+            if not container:
+                return 1
+            # Leave the first packet on stdin for Docker. EOF or an idle
+            # client during preparation should never start the container.
+            pending = array.array("i", [0])
+            if not select.select([0], [], [], 60)[0]:
+                return 1
+            fcntl.ioctl(0, termios.FIONREAD, pending)
+            if not pending[0]:
+                return 1
+            status = subprocess.call(DOCKER + ["start", "-ai", container])
+        finally:
+            owner.stdin.close()
+        return owner.wait() or status
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == "--own":
+        own(*sys.argv[2:])
+    else:
+        sys.exit(serve(*sys.argv[1:]))

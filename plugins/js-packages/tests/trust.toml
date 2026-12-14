@@ -1,0 +1,3 @@
+description = "Wait for trust before allowing package commands."
+fixture = "tests/projects"
+trusted = false

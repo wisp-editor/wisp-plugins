@@ -1,0 +1,13 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "svelte-language"
+name = "Svelte Language Server"
+version = "0.1.0"
+description = "Check, navigate, rename and format Svelte components with svelteserver."
+
+[language_servers.svelte]
+name = "Svelte"
+languages = ["svelte"]
+commands = ["svelteserver"]
+args = ["--stdio"]
+root_markers = ["svelte.config.js", "svelte.config.ts", "package.json"]

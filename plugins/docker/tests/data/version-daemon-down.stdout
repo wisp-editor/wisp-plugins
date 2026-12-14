@@ -1,0 +1,1 @@
+{"Client":{"Platform":{"Name":"Docker Engine - Community"},"Version":"29.10.1","ApiVersion":"1.57","DefaultAPIVersion":"1.57","GitCommit":"c48360f","GoVersion":"go1.27.4","Os":"darwin","Arch":"arm64","BuildTime":"Tue Nov 24 19:50:07 2026","Context":"default"},"Server":null}

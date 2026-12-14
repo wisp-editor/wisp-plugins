@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["**", "!ignored.js"] },
+  "formatter": { "indentStyle": "space" },
+  "linter": { "rules": { "suspicious": { "noDebugger": "error" } } },
+  "javascript": { "formatter": { "quoteStyle": "double", "semicolons": "always" } }
+}

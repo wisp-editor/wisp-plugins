@@ -1,0 +1,22 @@
+{
+  "name": "@audit/react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@audit/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "prettier": "3.9.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "vite": "8.4.2",
+    "@vitejs/plugin-react": "6.3.1"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "activation": "workspace-contains:**/vitest.config.{ts,js,mjs,cjs,mts,cts}",
+  "log": [],
+  "notices": [
+    {
+      "id": 3,
+      "level": "info",
+      "message": "Vitest watch on"
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "$SUPPORT/support/collect.mjs"
+      ],
+      "cwd": "pkg",
+      "program": "node"
+    },
+    {
+      "args": [
+        "$SUPPORT/support/collect.mjs"
+      ],
+      "cwd": "pkg",
+      "program": "node"
+    },
+    {
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "$PROJECT/pkg/math.test.ts",
+        "--testNamePattern",
+        "^one \\(a\\)$",
+        "--no-file-parallelism",
+        "--reporter=json"
+      ],
+      "cwd": "pkg",
+      "program": "node"
+    },
+    {
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "$PROJECT/pkg/math.test.ts",
+        "--testNamePattern",
+        "^one \\(a\\)$",
+        "--no-file-parallelism",
+        "--reporter=json",
+        "--coverage",
+        "--coverage.reporter=json",
+        "--coverage.reportOnFailure",
+        "--coverage.reportsDirectory=$SCRATCH/test-0/coverage"
+      ],
+      "cwd": "pkg",
+      "program": "node"
+    }
+  ],
+  "state": "running",
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "id": "test:pkg/math.test.ts#one (a)",
+            "kind": "test",
+            "label": "one (a)",
+            "path": "pkg/math.test.ts",
+            "range": "1:0-1:0",
+            "tags": [
+              "case"
+            ]
+          }
+        ],
+        "id": "file:pkg/math.test.ts",
+        "kind": "file",
+        "label": "pkg/math.test.ts",
+        "path": "pkg/math.test.ts"
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Vitest watch",
+        "run": 5,
+        "states": {
+          "test:pkg/math.test.ts#one (a)": {
+            "state": "passed"
+          }
+        }
+      },
+      {
+        "ended": true,
+        "name": "Vitest",
+        "profile": "coverage",
+        "request": 1,
+        "run": 7,
+        "states": {
+          "test:pkg/math.test.ts#one (a)": {
+            "state": "skipped"
+          }
+        }
+      }
+    ]
+  }
+}

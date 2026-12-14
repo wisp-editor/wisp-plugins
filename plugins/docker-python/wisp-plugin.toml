@@ -1,0 +1,13 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "docker-python"
+name = "Python in Docker"
+version = "0.1.0"
+description = "Run an existing debugpy launch configuration in a local disposable container."
+
+[debug_adapters.container-python]
+name = "Python in Docker"
+target_for = "debugpy"
+command = "wisp-docker-python"
+transport = "stdio"
+args = ["{workspace}", "wisp-debugpy:1.8.22"]

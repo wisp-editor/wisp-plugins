@@ -1,0 +1,23 @@
+description = "Run All runs Jest once for the project: states by test, the failure at the expect with its diff and stack, test.each and template rows added under their source blocks, the output, and the status counts."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["--testLocationInResults", "--json", "--useStderr", "--outputFile", "*", "--watchAll=false"]
+exit_code = 1
+output = [{ stderr_file = "data/run.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = "all"

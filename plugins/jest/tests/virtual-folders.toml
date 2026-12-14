@@ -1,0 +1,60 @@
+description = "virtualFolders: one Jest workspace per folder, each a root with its own settings over the plugin's; the (Select Workspace) commands ask which; the editor's workspace drives the status and the Current Workspace commands; Save Current RunMode writes each folder's runMode back into virtualFolders.  With two workspaces the palette offers the multi-root commands."
+fixture = "tests/fixtures/mono"
+setup = [
+    { path = "packages/app/jest.config.js", text = "module.exports = {};" },
+    { path = "packages/lib/jest.config.js", text = "module.exports = {};" },
+]
+
+[settings.user]
+run_mode = "on-demand"
+virtual_folders = [
+    { name = "app", rootPath = "packages/app" },
+    { name = "lib", rootPath = "packages/lib", jestCommandLine = "npx jest", nodeEnv = { LIB = "1" } },
+]
+
+[[processes]]
+program = "jest"
+cwd = "packages/app"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list-app.json" }]
+
+[[processes]]
+program = "npx"
+cwd = "packages/lib"
+env = { LIB = "1" }
+args = ["jest", "--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list-lib.json" }]
+
+[[processes]]
+program = "npx"
+cwd = "packages/lib"
+args = ["jest", "--testLocationInResults", "..."]
+output = [{ stderr = "PASS ./lib.test.js\n" }]
+writes = [{ path_after = "--outputFile", text = '{"testResults":[{"name":"$PROJECT/packages/lib/lib.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"lib works","status":"passed","duration":2,"failureMessages":[],"location":{"line":1,"column":1}}]}]}' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+command = "workspace-run-all-tests"
+
+[[steps]]
+answer_pick = [1]
+
+[[steps]]
+editor = { path = "packages/app/src/mul.test.js", line = 0, column = 0 }
+
+[[steps]]
+command = "editor-workspace-toggle-coverage"
+path = "packages/app/src/mul.test.js"
+
+[[steps]]
+command = "save-run-mode"
+
+[[steps]]
+menu = { slot = "testing_item_inline", places = ["Testing"], test_kind = "folder", tags = ["workspace-root"] }
+
+# With two workspaces the plugin sets `multi-root`, so the palette offers
+# the (Select Workspace) and Current Workspace commands.
+[[steps]]
+palette = { places = ["Editor"], language = "javascript" }

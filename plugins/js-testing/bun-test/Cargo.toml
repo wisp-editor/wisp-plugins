@@ -1,0 +1,12 @@
+[package]
+name = "bun-test"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+js-testing.workspace = true
+wisp_sdk.workspace = true

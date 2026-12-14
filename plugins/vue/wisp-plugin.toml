@@ -1,0 +1,42 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "vue"
+name = "Vue"
+version = "0.1.0"
+description = "Vue component support with the workspace's Vue and TypeScript servers."
+component = "vue.wasm"
+
+[[languages]]
+id = "vue"
+name = "Vue"
+grammar = "html"
+suffixes = [".vue"]
+
+[language_servers.vue-typescript]
+languages = ["vue"]
+commands = ["typescript-language-server"]
+args = ["--stdio"]
+root_markers = ["tsconfig.json", "jsconfig.json", "package.json"]
+hooks = ["initialization-options"]
+
+[language_servers.vue-language-server]
+languages = ["vue"]
+commands = ["vue-language-server"]
+args = ["--stdio"]
+root_markers = ["tsconfig.json", "jsconfig.json", "package.json"]
+alongside = true
+features = ["completion", "definition", "references", "hover", "inlay-hints", "diagnostics", "formatting", "code-actions", "signature-help"]
+
+[language_servers.vue-language-server.relay]
+target = "vue-typescript"
+request = "tsserver/request"
+response = "tsserver/response"
+command = "typescript.tsserverRequest"
+operations = [
+  "_vue:projectInfo", "_vue:quickinfo", "_vue:collectExtractProps",
+  "_vue:getImportPathForFile", "_vue:getAutoImportSuggestions",
+  "_vue:resolveAutoImportCompletionEntry", "_vue:isRefAtPosition",
+  "_vue:getComponentDirectives", "_vue:getComponentEvents",
+  "_vue:getComponentNames", "_vue:getComponentProps", "_vue:getComponentSlots",
+  "_vue:getElementAttrs", "_vue:getElementNames", "_vue:resolveModuleName",
+]

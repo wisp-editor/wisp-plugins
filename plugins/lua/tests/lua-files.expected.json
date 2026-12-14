@@ -1,0 +1,93 @@
+{
+  "log": [],
+  "servers": [
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "hello-1.0-1.rockspec",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 1,
+      "version": "3.19.2"
+    },
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": ".luacheckrc",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 2,
+      "version": "3.19.2"
+    },
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "file": "src/HELLO.ROCKSPEC",
+      "found": "$INSTALL/bin/lua-language-server",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 3,
+      "version": "3.19.2"
+    }
+  ],
+  "state": "not started"
+}

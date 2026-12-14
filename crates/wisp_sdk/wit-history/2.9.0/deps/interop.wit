@@ -1,0 +1,14 @@
+/// Versioned, per-window data queries between approved plugins.
+package wisp:interop@1.0.0;
+
+interface host {
+  use wisp:types/types@1.0.0.{error};
+  start: func(service: string, json: string) -> result<u64, error>;
+  cancel: func(id: u64);
+}
+
+interface events {
+  /// No gesture or command authority is forwarded.
+  query: func(caller: string, service: string, major: u16, minor: u16, json: string) -> result<string, string>;
+  finished: func(id: u64, response: result<string, string>);
+}

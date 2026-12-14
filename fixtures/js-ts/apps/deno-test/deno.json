@@ -1,0 +1,6 @@
+{
+  "nodeModulesDir": "none",
+  "tasks": {
+    "test": "deno test sample.test.js"
+  }
+}

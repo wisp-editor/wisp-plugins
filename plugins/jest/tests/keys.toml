@@ -1,0 +1,45 @@
+description = "The palette and the key with one workspace: the multi-root commands and the palette = false ones stay out of the palette; ctrl-alt-t runs Run Related Tests (the editor's test file) in JavaScript, TypeScript and TSX editors on macOS and Linux, and nothing in a Rust editor, outside an editor or in the IntelliJ IDEA profile, which has no default for it."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[editor]
+path = "src/mul.test.js"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*"]
+writes = [{ path_after = "--outputFile", text = '{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"passed","duration":1,"failureMessages":[],"location":{"line":1,"column":1}}]}]}' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+palette = { places = ["Editor"], language = "javascript" }
+
+[[steps]]
+palette = {}
+
+[[steps]]
+key = { keys = "ctrl-alt-t", places = ["Editor"], language = "javascript" }
+
+[[steps]]
+key = { keys = "alt-ctrl-t", places = ["Editor"], language = "typescript" }
+
+[[steps]]
+key = { keys = "ctrl-alt-t", places = ["Editor"], language = "tsx", platform = "linux" }
+
+[[steps]]
+key = { keys = "ctrl-alt-t", places = ["Editor"], language = "rust" }
+
+[[steps]]
+key = { keys = "ctrl-alt-t" }
+
+[[steps]]
+key = { keys = "ctrl-alt-t", places = ["Editor"], language = "javascript", profile = "intellij-idea" }

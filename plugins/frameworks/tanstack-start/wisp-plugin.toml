@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "tanstack-start"
+name = "TanStack Start"
+version = "0.1.0"
+description = "Navigate TanStack Start projects and run the owning package's scripts."
+component = "tanstack-start.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to TanStack Start Project File"
+
+[[commands]]
+id = "dev"
+title = "Start TanStack Start Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build TanStack Start Package"
+
+[[commands]]
+id = "debug"
+title = "Debug TanStack Start Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find TanStack Start Test Files"
+
+[[commands]]
+id = "test"
+title = "Run TanStack Start Test Script"

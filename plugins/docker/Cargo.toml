@@ -1,0 +1,26 @@
+[package]
+name = "docker"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# A wasm component, which `wisp-plugin build` makes.
+crate-type = ["cdylib"]
+
+[dependencies]
+wisp_sdk = { path = "../../crates/wisp_sdk" }
+# The derives for typed settings, such as `#[derive(Deserialize)]`.
+serde = { version = "1", features = ["derive"] }
+# Reading what `docker` prints as JSON.
+serde_json = "1"
+
+# Small components that keep their function names, so a trap's backtrace
+# in the plugin's log reads.
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "debuginfo"
+
+# A workspace of its own, so it builds wherever it is.
+[workspace]

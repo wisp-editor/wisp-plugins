@@ -1,0 +1,15 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "oxlint"
+name = "Oxlint"
+version = "0.1.0"
+description = "Run Oxlint alongside the language server in configured projects."
+
+[language_servers.oxlint]
+languages = ["javascript", "typescript", "tsx"]
+language_ids = { tsx = "typescriptreact" }
+commands = ["oxlint"]
+args = ["--lsp"]
+root_markers = [".oxlintrc.json", "oxlint.config.ts"]
+alongside = true
+features = ["diagnostics", "code-actions"]

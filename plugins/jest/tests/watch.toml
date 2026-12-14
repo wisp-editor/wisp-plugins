@@ -1,0 +1,33 @@
+description = "The default run mode, watch: after listing, Jest runs with --watchAll (no git here) and the plugin's reporter, each cycle the reporter announces a run of the plugin's own; Toggle Coverage restarts it with --coverage; Stop All Runners ends it."
+fixture = "tests/fixtures/basic"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--watchAll", "--coverage", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+keep_running = true
+output = [{ stderr = "onRunStart: numTotalTestSuites: 2\n" }, { stdout_file = "data/cov.out" }, { stderr = "\n" }]
+writes = [{ path_after = "--outputFile", file = "data/cov.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--watchAll", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+keep_running = true
+output = [{ stderr = "onRunStart: numTotalTestSuites: 2\n" }, { stderr_file = "data/run.err" }, { stderr = "\n" }]
+writes = [{ path_after = "--outputFile", file = "data/run.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+emit = { program = "jest", writes = [{ path_after = "--outputFile", file = "data/run-each.json" }], output = [{ stderr = "onRunStart: numTotalTestSuites: 1\n" }, { stderr_file = "data/run-each.err" }, { stderr = "\n" }] }
+
+[[steps]]
+command = "toggle-coverage"
+
+[[steps]]
+command = "stop"

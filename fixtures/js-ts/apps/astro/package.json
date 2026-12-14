@@ -1,0 +1,21 @@
+{
+  "name": "@audit/astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "astro build",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "7.5.1",
+    "@astrojs/node": "11.2.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "prettier": "3.9.6",
+    "@astrojs/language-server": "2.17.4",
+    "@astrojs/check": "0.9.12",
+    "prettier-plugin-astro": "1.1.2"
+  }
+}

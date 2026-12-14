@@ -1,0 +1,70 @@
+/// Types every other `wisp:*` package shares: the error a host call
+/// returns, and places in files.
+package wisp:types@1.0.0;
+
+/// Shared types. This interface has no functions.
+interface types {
+  /// A JSON document as text, such as `{"a": 1}`. Wisp checks it parses
+  /// where it reads one, and a call that gets text that doesn't parse
+  /// fails with `invalid-argument`.
+  type json = string;
+
+  /// Why a host call failed. Every variant carries text meant to be read
+  /// as it is, by a person or an agent: log it or show it, don't parse it.
+  variant error {
+    /// The plugin didn't declare the capability the call needs in its
+    /// `wisp-plugin.toml`. The host logs the refusal too.
+    missing-capability(missing-capability),
+    /// An argument was out of range, malformed or not allowed, such as a
+    /// relative path that leaves the project or a tag that isn't declared.
+    invalid-argument(string),
+    /// What the call names doesn't exist: a file, a test item, a process
+    /// id that already exited.
+    not-found(string),
+    /// The operating system refused a file or process operation.
+    io(string),
+    /// Wisp can't do it now, such as asking for the active editor in a
+    /// window without one, or a feature this window has turned off.
+    unavailable(string),
+    /// The operation was cancelled before it finished, usually because the
+    /// user stopped it or the plugin is stopping.
+    cancelled(string),
+    /// A kind of failure a later Wisp added, with its text. Handle it as
+    /// any failure the plugin doesn't expect.
+    other(string),
+  }
+
+  /// A capability the plugin needs and didn't declare.
+  record missing-capability {
+    /// The capability as Wisp names it, such as `process:yarn`,
+    /// `workspace:write` or `debug`.
+    capability: string,
+    /// What to add to `wisp-plugin.toml`, such as
+    /// ``add "yarn" to `process` under `[capabilities]` in wisp-plugin.toml``.
+    hint: string,
+  }
+
+  /// A place in a text file. Both numbers start at 0. `column` counts
+  /// UTF-8 bytes from the start of the line, as tree-sitter does, so in
+  /// ASCII text it counts characters. Jest and most tools print lines and
+  /// columns starting at 1: subtract 1 from each.
+  record position {
+    line: u32,
+    column: u32,
+  }
+
+  /// A stretch of text from `start` up to, not including, `end`. An empty
+  /// range (`start == end`) is a caret.
+  record range {
+    start: position,
+    end: position,
+  }
+
+  /// A file, or a range in it.
+  record location {
+    /// An absolute path, as the operating system spells it.
+    path: string,
+    /// The range in the file, or none for the whole file.
+    range: option<range>,
+  }
+}

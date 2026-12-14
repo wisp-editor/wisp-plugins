@@ -1,0 +1,29 @@
+description = "The user's language_servers settings change the command, the args and the settings, and can turn LuaLS off."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "src/main.lua" }
+
+[[steps]]
+settings = { user = { language_servers = { lua-language-server = { command = "/opt/luals/bin/lua-language-server", args = ["--logpath=/opt/luals/log"] } } } }
+
+[[steps]]
+server = { file = "src/main.lua" }
+
+[[steps]]
+settings = { user = { language_servers = { lua-language-server = { settings = { Lua = { runtime = { version = "LuaJIT" }, hint = { enable = false } } } } } } }
+
+[[steps]]
+server = { file = "src/main.lua" }
+
+[[steps]]
+settings = { user = { language_servers = { lua-language-server = { enabled = false } } } }
+
+[[steps]]
+server = { file = "src/main.lua" }

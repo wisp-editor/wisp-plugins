@@ -1,0 +1,15 @@
+description = "Stop terminates the selected Bun Test process and ends the run."
+fixture = "tests/fixture"
+
+[[processes]]
+program = "bun"
+keep_running = true
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = {include = ["test:sample.test.js#long [case]"]}
+
+[[steps]]
+cancel_run = true

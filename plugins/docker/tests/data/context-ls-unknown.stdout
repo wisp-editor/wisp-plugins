@@ -1,0 +1,3 @@
+{"Current":false,"Description":"Current DOCKER_HOST based configuration","DockerEndpoint":"unix:///var/run/docker.sock","Error":"","Name":"default"}
+{"Current":false,"Description":"Docker Desktop","DockerEndpoint":"unix:///Users/me/.docker/run/docker.sock","Error":"","Name":"desktop-linux"}
+{"Current":true,"Description":"","DockerEndpoint":"","Error":"context \"wisp-no-such\": context not found: o\u2026","Name":"wisp-no-such"}

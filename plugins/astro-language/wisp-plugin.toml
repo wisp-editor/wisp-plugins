@@ -1,0 +1,20 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "astro-language"
+name = "Astro Language Server"
+version = "0.1.0"
+description = "Check, navigate, rename and format Astro components with the project's Astro and TypeScript installations."
+
+[[languages]]
+id = "astro"
+name = "Astro"
+grammar = "html"
+suffixes = [".astro"]
+
+[language_servers.astro-ls]
+name = "Astro"
+languages = ["astro"]
+commands = ["astro-ls"]
+args = ["--stdio"]
+root_markers = ["astro.config.mjs", "astro.config.ts", "astro.config.js", "package.json"]
+initialization_options = { typescript = { tsdk = "node_modules/typescript/lib" } }

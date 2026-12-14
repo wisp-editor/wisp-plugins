@@ -1,0 +1,13 @@
+description = "LuaLS 3.19.2 on the PATH runs for a Lua file, with the pack's settings."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[found]]
+command = "lua-language-server"
+version = "3.19.2"
+place = "machine"
+
+[[steps]]
+server = { file = "src/main.lua" }

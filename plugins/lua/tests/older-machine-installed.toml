@@ -1,0 +1,16 @@
+description = "Once Wisp's own install of 3.19.2 is there, it runs instead of an older LuaLS on the PATH."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[found]]
+command = "lua-language-server"
+version = "3.9.0"
+place = "machine"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "src/main.lua" }

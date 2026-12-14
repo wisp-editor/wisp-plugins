@@ -1,0 +1,38 @@
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |      80 |       50 |     100 |      80 |                   
+ sum.js   |      80 |       50 |     100 |      80 | 6                 
+----------|---------|----------|---------|---------|-------------------
+FAIL src/sum.test.js
+  ● Console
+
+    console.log
+      hello from top level
+
+      at Object.log (src/sum.test.js:27:11)
+
+  ● sum › fails
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 2
+
+       7 |
+       8 |   test('fails', () => {
+    >  9 |     expect(sum(1, 1)).toBe(3);
+         |                       ^
+      10 |   });
+      11 |
+      12 |   test.each([
+
+      at Object.toBe (src/sum.test.js:9:23)
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 1 skipped, 6 passed, 8 total
+Snapshots:   1 passed, 1 total
+Time:        0.119 s, estimated 1 s
+Ran all test suites.
+Test results written to: cov.json

@@ -1,0 +1,1 @@
+{"Type":"container","Action":"health_status: healthy","Actor":{"ID":"98d9ba32dfa8e734c70613ce3a10e320c9d98303a05bc73797e5a48a9a1c9d25","Attributes":{"desktop.docker.io/ports.scheme":"v2","image":"alpine:3.19","name":"wisp-kit-starting","wisp.kit":"s5"}},"scope":"local","time":1796755226,"timeNano":1796755226452623010}

@@ -1,0 +1,70 @@
+/// The plugin's commands and the context values its `when` conditions read.
+///
+/// Commands are declared under `[[commands]]` in `wisp-plugin.toml`, with
+/// their titles, conditions, menus and default keys. Wisp shows them in the
+/// palette, menus and keys, and delivers `invoked` when one runs. Running a
+/// command of a plugin that hasn't started starts it first. Needs no
+/// capability.
+package wisp:commands@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error};
+
+  /// A context value, of the type its `[context.<name>]` table declares.
+  variant context-value {
+    /// For `type = "bool"`. A condition reads it as a bare name, true
+    /// while the value is true: `when = "multi-root"`.
+    flag(bool),
+    /// For `type = "string"`. A condition compares it:
+    /// `when = "run-mode == watch"`. With `values` declared, it must be
+    /// one of them.
+    text(string),
+  }
+
+  /// Sets a context value declared under `[context.<name>]`, which menu
+  /// and key conditions read from then on in this window. A value starts
+  /// unset: a `bool` reads as false and a `string` equals nothing until
+  /// the plugin sets it. Fails with `invalid-argument` for an undeclared
+  /// name, a value of the wrong type, or a string not among the declared
+  /// `values`.
+  set-context: func(name: string, value: context-value) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  use wisp:types/types@1.0.0.{location, json};
+  use wisp:view/types@2.0.0.{view};
+
+  /// The rows of one of the plugin's own views that a `view_item` menu
+  /// entry acted on.
+  record view-row {
+    /// The view the rows are in.
+    view: view,
+    /// The rows' source, as the rows node names it.
+    source: string,
+    /// The row the menu opened on, or the selected rows: at least one.
+    rows: list<string>,
+  }
+
+  /// What the command acted on, as far as Wisp knows.
+  record invocation {
+    /// The file, and the caret or line, the menu or key acted on: the
+    /// editor's caret for `editor_context` and keys in an editor, the
+    /// file for `project_context` and `tab_context`, the test's line for
+    /// `testing_gutter`. None from the palette without an editor.
+    location: option<location>,
+    /// The test item for `testing_item`, `testing_item_inline` and
+    /// `testing_gutter`, or none.
+    test-item: option<string>,
+    /// Arguments a key binding gave the command, as JSON, or none.
+    args: option<json>,
+    /// The rows for `view_item`, or none.
+    view-row: option<view-row>,
+  }
+
+  /// The user ran `command`, an `id` from `[[commands]]`: from the
+  /// palette, a menu, a key, or a status item's click.
+  invoked: func(command: string, invocation: invocation);
+}

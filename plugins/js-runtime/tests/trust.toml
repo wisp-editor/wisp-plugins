@@ -1,0 +1,3 @@
+description = "The package debugger waits for trust in Restricted Mode."
+fixture = "tests/fixtures/app"
+trusted = false

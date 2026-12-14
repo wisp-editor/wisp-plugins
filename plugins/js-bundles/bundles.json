@@ -1,0 +1,14 @@
+{
+  "mixed": ["js-project", "js-packages", "js-runtime", "js-browser", "frameworks/angular", "frameworks/next", "eslint", "prettier", "jest", "js-testing/vitest"],
+  "tools": ["eslint", "prettier", "biome", "oxlint", "oxfmt"],
+  "runtime": ["js-project", "js-packages", "js-runtime", "js-browser"],
+  "angular": ["js-project", "js-browser", "frameworks/angular", "frameworks/analog", "prettier"],
+  "react": ["js-project", "js-browser", "frameworks/react", "frameworks/next", "frameworks/react-router", "frameworks/tanstack-start"],
+  "vue": ["js-project", "js-browser", "vue", "frameworks/vue-project", "frameworks/nuxt"],
+  "svelte": ["js-project", "js-browser", "svelte-language", "frameworks/svelte", "frameworks/sveltekit"],
+  "qwik": ["js-project", "js-browser", "frameworks/qwik", "frameworks/qwik-city"],
+  "astro": ["js-project", "js-browser", "astro-language", "frameworks/astro"],
+  "solid": ["js-project", "js-browser", "frameworks/solid", "frameworks/solidstart"],
+  "unit-tests": ["js-project", "js-runtime", "jest", "js-testing/vitest", "js-testing/mocha", "js-testing/node-test", "js-testing/bun-test", "js-testing/deno-test"],
+  "browser-tests": ["js-testing/playwright", "js-testing/cypress"]
+}

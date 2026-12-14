@@ -1,0 +1,11 @@
+description = "Dismissing package selection runs nothing. Generated folders stay out of the list."
+fixture = "tests/projects"
+
+[[steps]]
+command = "run"
+[[steps]]
+answer_pick = false
+[[steps]]
+command = "add"
+[[steps]]
+answer_pick = false

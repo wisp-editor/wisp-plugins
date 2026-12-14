@@ -1,0 +1,20 @@
+{
+  "validate": "on",
+  "useFlatConfig": true,
+  "useESLintClass": true,
+  "experimental": { "useFlatConfig": false },
+  "packageManager": "npm",
+  "nodePath": null,
+  "run": "onType",
+  "format": false,
+  "quiet": false,
+  "onIgnoredFiles": "off",
+  "options": {},
+  "rulesCustomizations": [],
+  "problems": { "shortenToSingleLine": false },
+  "codeActionOnSave": { "mode": "all" },
+  "codeAction": {
+    "disableRuleComment": { "enable": false },
+    "showDocumentation": { "enable": false }
+  }
+}

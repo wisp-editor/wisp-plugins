@@ -1,0 +1,17 @@
+{
+  "log": [],
+  "servers": [
+    {
+      "file": "src/main.lua",
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "source": "missing",
+      "step": 1
+    }
+  ],
+  "state": "not started"
+}

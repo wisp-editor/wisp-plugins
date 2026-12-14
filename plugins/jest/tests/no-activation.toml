@@ -1,0 +1,31 @@
+description = "A project no activation entry matches (Jest tests, no node_modules, no Jest config): the plugin stays off, the palette still offers the Jest commands, since `disabled` is unset until the plugin knows `enable` is off, and running Run All Tests starts the plugin with `command:run-all-tests` and runs Jest through `npx --no-install jest`."
+setup = [
+    { path = "package.json", file = "fixtures/basic/package.json" },
+    { path = "src/sum.js", file = "fixtures/basic/src/sum.js" },
+    { path = "src/sum.test.js", file = "fixtures/basic/src/sum.test.js" },
+    { path = "src/mul.test.js", file = "fixtures/basic/src/mul.test.js" },
+]
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--testLocationInResults", "--json", "--useStderr", "--outputFile", "*", "--watchAll=false"]
+exit_code = 1
+output = [{ stderr_file = "data/run.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+palette = {}
+
+[[steps]]
+command = "run-all-tests"

@@ -1,0 +1,114 @@
+description = "The details beside the tree, drawn from the selection. Selecting wisp-kit-web reads `docker inspect` and shows the Inspect as JSON button, the CPU and Memory charts from the stats stream, and the Markdown sections (Overview, Ports, Networks, Labels, Environment). Inspect as JSON in the pane writes the JSON and opens it. A health_status event on the selected container reads `docker inspect` again, besides the re-list 250 ms later. A Compose project's row shows the project's Markdown with no read; a Compose container (Name `web`, with wisp-kit-web-1 as tooltip) shows its own, with a Compose section. Clearing the selection brings back the hint. A key in the tree acts on the selected row: Cmd+Backspace asks to remove wisp-kit-web."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "-a", "--no-trunc", "--format", "*"]
+output = [{ stdout_file = "data/ps-all-states.jsonl" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["...", "stats", "--no-trunc", "--format", "json"]
+keep_running = true
+output = [{ stdout_file = "data/stats-frame-1.out" }]
+
+[[processes]]
+program = "docker"
+args = ["inspect", "0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"]
+output = [{ stdout_file = "data/inspect-nginx.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["inspect", "4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103"]
+output = [{ stdout_file = "data/inspect-compose.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["rm", "..."]
+exit_code = 1
+output = [{ stderr = "this rm must not run\n" }]
+
+[[steps]]
+open_view = { view = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers" }
+
+[[steps]]
+rows = { view = "containers", source = "containers", parent = "compose:wisp-kit" }
+
+# Nothing selected: the hint.
+[[steps]]
+snapshot = "nothing-selected"
+
+[[steps]]
+select = { view = "containers", source = "containers", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+snapshot = "web-selected"
+
+[[steps]]
+click = { view = "containers", id = "copy-id-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1" }
+
+[[steps]]
+click = { view = "containers", id = "browse-0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1-18080" }
+
+[[steps]]
+confirm = true
+
+[[steps]]
+click = { view = "containers", id = "inspect-json-details" }
+
+# wisp-kit-web turns healthy: its details are read again, and the list
+# 250 ms later.
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-web-healthy.jsonl" }] }
+
+[[steps]]
+advance_ms = 300
+
+[[steps]]
+snapshot = "web-after-event"
+
+[[steps]]
+select = { view = "containers", source = "containers", rows = ["compose:wisp-kit"] }
+
+[[steps]]
+snapshot = "project-selected"
+
+[[steps]]
+select = { view = "containers", source = "containers", rows = ["4364f66b27a2a103727012da48b783abdf6d062e102aa51e015114d74f65e103"] }
+
+[[steps]]
+snapshot = "compose-container-selected"
+
+[[steps]]
+select = { view = "containers", source = "containers", rows = [] }
+
+[[steps]]
+snapshot = "selection-cleared"
+
+# A key in the tree gets the selected row: Remove… asks about
+# wisp-kit-web, and No leaves it.
+[[steps]]
+select = { view = "containers", source = "containers", rows = ["0c6326fa788f9e191ead505009b0eb0f1ae5c1ec8f746e273a55f5feb21db0e1"] }
+
+[[steps]]
+key = { keys = "cmd-backspace", platform = "macos", view = "containers", view_item = "container" }
+
+[[steps]]
+confirm = false

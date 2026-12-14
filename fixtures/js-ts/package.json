@@ -1,0 +1,11 @@
+{
+  "name": "wisp-js-audit",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "typescript-language-server": "6.1.0",
+    "ts7": "npm:typescript@7.0.2",
+    "@types/node": "24.10.1"
+  }
+}

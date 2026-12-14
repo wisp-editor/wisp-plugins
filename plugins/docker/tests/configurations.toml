@@ -1,0 +1,140 @@
+description = "Reload saved Dockerfile, image and Compose entries. Stop a build, fail and rerun. Run from picker and editor. Reject stale consent."
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+once = true
+exit_code = 1
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{stdout_file = "data/context-ls.stdout"}]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "context", "ls", "--format", "json"]
+output = [{stdout_file = "data/context-ls.stdout"}]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "build", "--file", "./Dockerfile", "--tag", "local/app:dev", "."]
+once = true
+keep_running = true
+output = [{stdout = "Building image\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "build", "--file", "./Dockerfile", "--tag", "local/app:dev", "."]
+once = true
+exit_code = 1
+output = [{stderr = "Build failed\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "build", "--file", "./Dockerfile", "--tag", "local/app:dev", "."]
+output = [{stdout = "Built image\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "run", "--detach", "--pull=never", "local/app:dev"]
+output = [{stdout = "container-id\n"}]
+
+[[processes]]
+program = "docker"
+args = ["--context", "desktop-linux", "compose", "--project-directory", ".", "--file", "./compose.yaml", "up", "--detach", "--no-deps", "--scale", "web=2", "web"]
+output = [{stdout = "Scaled web\n"}]
+
+[[steps]]
+menu = {slot = "run"}
+[[steps]]
+command = "run"
+[[steps]]
+type = {view="runs", id="name", text="Build"}
+[[steps]]
+submit_form = {view="runs", id="configuration"}
+[[steps]]
+choose = {view="runs", id="recipe", choice="Image"}
+[[steps]]
+type = {view="runs", id="name", text="Image"}
+[[steps]]
+type = {view="runs", id="image", text="--privileged"}
+[[steps]]
+submit_form = {view="runs", id="configuration"}
+[[steps]]
+snapshot = "refuse an option"
+[[steps]]
+type = {view="runs", id="image", text="local/app:dev"}
+[[steps]]
+submit_form = {view="runs", id="configuration"}
+[[steps]]
+choose = {view="runs", id="recipe", choice="Compose"}
+[[steps]]
+type = {view="runs", id="name", text="Scale"}
+[[steps]]
+type = {view="runs", id="scale", text="2"}
+[[steps]]
+submit_form = {view="runs", id="configuration"}
+[[steps]]
+close_view = {view="runs"}
+
+[[steps]]
+command = "run"
+[[steps]]
+answer_pick = [0]
+[[steps]]
+snapshot = "failed before spawn"
+[[steps]]
+click = {view="runs", id="rerun"}
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "attached build"
+[[steps]]
+click = {view="runs", id="stop"}
+[[steps]]
+snapshot = "stop only the build"
+[[steps]]
+click = {view="runs", id="rerun"}
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "failed"
+[[steps]]
+click = {view="runs", id="rerun"}
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "succeeded"
+[[steps]]
+click = {view="runs", id="choose"}
+[[steps]]
+answer_pick = [1]
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "detached"
+[[steps]]
+close_view = {view="runs"}
+
+[[steps]]
+hints = { id=9, revision=1, path="compose.yaml", language="yaml", text="services:\n  web: {}\n" }
+[[steps]]
+editor_action = { id=9, revision=1, command="run", item="compose.yaml" }
+[[steps]]
+answer_pick = [0]
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "compose from gutter"
+[[steps]]
+close_hints = 9
+[[steps]]
+click = {view="runs", id="rerun"}
+[[steps]]
+trust = false
+[[steps]]
+trust = true
+[[steps]]
+confirm = true
+[[steps]]
+snapshot = "stale confirmation"

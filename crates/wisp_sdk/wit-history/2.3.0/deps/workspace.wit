@@ -1,0 +1,179 @@
+/// The project the window has open: finding and watching files, the active
+/// editor, saves, and syntax queries. Reading file contents goes through
+/// `std::fs`, not this package.
+///
+/// Needs `workspace = ["read"]` under `[capabilities]` (or `"write"`, which
+/// implies read). The same capability opens the project folder to `std::fs`
+/// at its real absolute path, read-only with `read` and read-write with
+/// `write`. Trust and project launch have separate checks.
+package wisp:workspace@1.2.0;
+
+/// Types both directions use. This interface has no functions.
+interface types {
+  use wisp:types/types@1.0.0.{range};
+
+  /// A watch from `host.watch`.
+  type watch-id = u64;
+
+  /// A code editor in the window.
+  record editor {
+    /// The file's absolute path.
+    path: string,
+    /// Wisp's language id for the file, such as `javascript`,
+    /// `typescript`, `tsx`, `rust` or `python`, or none for plain text.
+    /// `.jsx` files are `javascript`.
+    language: option<string>,
+    /// The main selection. An empty range is the caret.
+    selection: range,
+  }
+}
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error, range};
+  use types.{watch-id, editor};
+
+  use wisp:process/host@1.1.0.{command, process-id};
+
+  /// Request another snapshot for one subscribed document, or all.
+  invalidate-hints: func(document: option<u64>);
+
+  /// Current trust and revision for the window, including at activation.
+  /// Does not grant access to files.
+  trust-state: func() -> tuple<bool, u64>;
+
+  /// Start project work only in the same trusted revision. Requires
+  /// limited mode and the normal process grant. Revocation ends the group.
+  spawn-project: func(cmd: command, revision: u64) -> result<process-id, error>;
+
+  /// Finds files in the project whose paths, relative to the project
+  /// root, match any of `globs` (such as `**/*.test.{js,ts}`), skipping
+  /// what `.gitignore` ignores (even outside a git repository) and `.git`
+  /// itself. Hidden files count. `*` matches within one folder and `**`
+  /// across folders. Returns absolute paths, at most `limit` of them, in a
+  /// walk sorted by name, so the order is stable from call to call.
+  ///
+  /// Fails with `invalid-argument` for an empty `globs`, an absolute glob
+  /// or one that doesn't parse, and `unavailable` in a window with no
+  /// project folder open.
+  find-files: func(globs: list<string>, limit: u32) -> result<list<string>, error>;
+
+  /// Watches the project for files created, changed or removed whose
+  /// relative paths match any of `globs`, honoring `.gitignore` and
+  /// skipping `.git`. Changes arrive as `files-changed` with the returned
+  /// id, batched: one event per batch Wisp's own watcher reports, which
+  /// covers changes by any program. A watch ends with the instance.
+  /// Fails as `find-files` does.
+  watch: func(globs: list<string>) -> result<watch-id, error>;
+
+  /// Stops a watch. Stopping one that doesn't exist does nothing.
+  unwatch: func(watch: watch-id);
+
+  /// The code editor that has, or last had, the keyboard in this window,
+  /// or none if no code editor is open. Fails with `missing-capability`
+  /// without `workspace`, and `unavailable` once the window has closed.
+  active-editor: func() -> result<option<editor>, error>;
+
+  /// One capture of a query match.
+  record capture {
+    /// The capture's name without its `@`, such as `name` for `@name`.
+    name: string,
+    range: range,
+    /// The captured text.
+    text: string,
+  }
+
+  /// One match of a query.
+  record query-match {
+    /// Which pattern of the query matched, starting at 0, in the order
+    /// the patterns appear in the query.
+    pattern: u32,
+    captures: list<capture>,
+  }
+
+  /// Runs a tree-sitter query over the file at `path` (absolute, in the
+  /// project) with the grammar Wisp uses for that file, and returns the
+  /// matches in document order. Predicates `#eq?`, `#not-eq?`, `#match?`
+  /// and `#not-match?` work. The file is read from disk, or from the
+  /// editor if it's open with unsaved changes. Matches are sorted by where
+  /// their first capture starts.
+  ///
+  /// Fails with:
+  /// - `invalid-argument` for a relative path or one outside the project,
+  ///   a query that doesn't parse (the message says where), a file over
+  ///   2 MiB, or more than 10,000 matches;
+  /// - `not-found` when the file doesn't exist;
+  /// - `unavailable` when Wisp has no grammar for the file, or the window
+  ///   has no project folder open;
+  /// - `io` when the file can't be read.
+  query: func(path: string, query: string) -> result<list<query-match>, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  use types.{watch-id, editor};
+
+  /// What happened to a file.
+  variant change-kind {
+    created,
+    changed,
+    removed,
+    /// A kind of change a later Wisp added, by name. Read the file again
+    /// to see where it stands.
+    other(string),
+  }
+
+  /// A change to one file.
+  record file-change {
+    /// The file's absolute path.
+    path: string,
+    kind: change-kind,
+  }
+
+  /// Files matching a watch changed on disk, by anyone. A file the plugin
+  /// writes itself arrives too.
+  files-changed: func(watch: watch-id, changes: list<file-change>);
+
+  /// The user saved a file in Wisp, at this absolute path. Arrives for
+  /// every file in the project, without a watch.
+  document-saved: func(path: string);
+
+  /// An editor's unsaved text for the file at this absolute path changed:
+  /// `host.query` now reads that text instead of the file. Arrives for
+  /// every file in the project, without a watch, 300 ms after the last
+  /// edit, and when an editor closes with its edits discarded. A save
+  /// sends only `document-saved`.
+  document-changed: func(path: string);
+
+  /// The keyboard moved to another code editor, or the last one closed.
+  active-editor-changed: func(editor: option<editor>);
+}
+
+/// A limited plugin should refresh its cached state and invalidate
+/// pending project actions. A new instance reads trust-state directly.
+interface trust-events {
+  changed: func(trusted: bool, revision: u64);
+}
+
+/// Optional, stateful annotations for approved, trusted documents.
+interface annotations {
+  record snapshot {
+    id: u64,
+    revision: u64,
+    path: string,
+    language: string,
+    text: string,
+  }
+
+  /// Zero-based line and Unicode scalar column.
+  record hint {
+    line: u32,
+    character: u32,
+    label: string,
+  }
+
+  /// Start watching on the first snapshot. Stop on close.
+  hints: func(document: snapshot) -> result<list<hint>, string>;
+  closed: func(id: u64);
+}

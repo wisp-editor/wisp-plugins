@@ -1,0 +1,33 @@
+description = "Against real Jest 30 with --real (the fixture's node_modules links to scratch/node_modules, where Jest 30.5.2 is installed, as AGENTS.md says): Run Related Tests on src/sum.js runs --findRelatedTests in band with the plugin's reporter, which names sum.test.js as Jest starts it; the reporter's lines stay out of the run's output, and the results replace the running marks. Scripted, it replays what that Jest printed in this fixture."
+fixture = "tests/fixtures/real"
+setup = [{ path = "jest.config.js", text = "module.exports = {};" }]
+
+[settings.user]
+run_mode = "on-demand"
+jest_command_line = "npx --no-install jest --runInBand"
+
+[real]
+# One test file makes Jest's default reporter verbose: a line for each test
+# that ran, with its time when it took a millisecond or more.
+scrub = ['Time:\S*\s+[\d.]+ m?s(, estimated \d+ m?s)?', '[✓✕] .*']
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--runInBand", "--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--runInBand", "--testLocationInResults", "--json", "--useStderr", "--outputFile", "*", "--watchAll=false", "--findRelatedTests", "$PROJECT/src/sum.js", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+exit_code = 1
+output = [{ stderr_file = "data/real-related.err" }]
+writes = [{ path_after = "--outputFile", file = "data/real-related.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+command = "run-related"
+path = "src/sum.js"
+line = 0
+column = 0

@@ -1,0 +1,25 @@
+{
+  "name": "@audit/react-router",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@audit/ui": "workspace:*",
+    "react-router": "8.5.4",
+    "@react-router/node": "8.5.4",
+    "isbot": "5.2.5"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "prettier": "3.9.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "vite": "8.4.2",
+    "@react-router/dev": "8.5.4"
+  }
+}

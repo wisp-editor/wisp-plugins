@@ -1,0 +1,5 @@
+description = "Opening a parent of the Jest fixtures must not activate Jest. Create config files in each scenario's setup so only the temporary project sees them."
+fixture = "tests/fixtures"
+
+[[steps]]
+activate = "open"

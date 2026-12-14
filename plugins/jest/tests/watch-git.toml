@@ -1,0 +1,57 @@
+description = "Watch mode in a git project with a clean tree, as Jest 30.5.2 prints it: `setup` writes .git before the plugin starts, so the runner starts with --watch; the first cycle finds no tests, so no run opens and monitorLongRun stays quiet; a change starts a cycle that the reporter announces, which is a run, timed, until Jest writes its results. The snapshot `cycle-open` shows that run open before its results."
+fixture = "tests/fixtures/basic"
+# A fixture can't hold .git (git won't commit one); the plugin looks for the folder.
+setup = [{ path = ".git/HEAD", text = "ref: refs/heads/main\n" }]
+
+[settings.user]
+run_mode = "watch"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--watch", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+keep_running = true
+output = [
+    { stderr = "No tests found related to files changed since last commit.\n" },
+    { stderr = "onRunStart: numTotalTestSuites: 0\n" },
+    { stderr = "onRunComplete\n" },
+    { stderr = "Test results written to: ../scratch/jest-watch-2.json\n" },
+    { stderr = "\n" },
+]
+
+[[steps]]
+activate = "open"
+
+# Jest waits for changes: nothing runs, so no long-run notice.
+[[steps]]
+advance_ms = 61000
+
+# A change: the reporter announces a cycle with tests, and its run opens.
+[[steps]]
+emit = { program = "jest", output = [{ stderr = "onRunStart: numTotalTestSuites: 2\n" }] }
+
+[[steps]]
+snapshot = "cycle-open"
+
+[[steps]]
+advance_ms = 61000
+
+[[steps]]
+emit = { program = "jest", writes = [{ path_after = "--outputFile", file = "data/run.json" }], output = [{ stderr_file = "data/run.err" }, { stderr = "\n" }] }
+
+# The next cycle finds no tests again: no run.
+[[steps]]
+emit = { program = "jest", output = [
+    { stderr = "No tests found related to files changed since last commit.\n" },
+    { stderr = "onRunStart: numTotalTestSuites: 0\n" },
+    { stderr = "onRunComplete\n" },
+    { stderr = "Test results written to: ../scratch/jest-watch-2.json\n" },
+    { stderr = "\n" },
+] }
+
+[[steps]]
+advance_ms = 61000

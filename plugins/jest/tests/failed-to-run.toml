@@ -1,0 +1,20 @@
+description = "A jestCommandLine that can't run Jest: listing fails with a notice, a run errors on the workspace's root with a notice whose Show Output reveals the root's output."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+jest_command_line = "yarn jest"
+
+[[processes]]
+program = "yarn"
+exit_code = 1
+output = [{ stderr = "error Command \"jest\" not found.\n" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = "all"
+
+[[steps]]
+click = "Show Output"

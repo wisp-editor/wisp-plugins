@@ -1,0 +1,8 @@
+description = "With no LuaLS found anywhere, the server is missing and Wisp offers its install of 3.19.2."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[steps]]
+server = { file = "src/main.lua" }

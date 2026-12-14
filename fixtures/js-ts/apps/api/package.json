@@ -1,0 +1,8 @@
+{
+  "name": "@audit/api",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node server.ts", "test": "jest --runInBand" },
+  "dependencies": { "@audit/shared": "workspace:*" },
+  "devDependencies": { "jest": "30.5.2", "prettier": "3.9.6" }
+}

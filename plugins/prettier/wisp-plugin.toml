@@ -1,0 +1,13 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "prettier"
+name = "Prettier"
+version = "0.1.1"
+description = "Format with the Prettier installed in the file's package."
+
+[formatters.prettier]
+command = "prettier"
+languages = ["javascript", "typescript", "tsx", "json", "css", "html", "angular", "markdown", "yaml"]
+args = ["--stdin-filepath", "${file}"]
+root_marker = "package.json"
+project_local = "node_modules/.bin"

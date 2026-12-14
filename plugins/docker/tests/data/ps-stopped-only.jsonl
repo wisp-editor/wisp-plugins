@@ -1,0 +1,2 @@
+{"ID":"763e77beb62b1d8ad02ad8deea78c2b59f7fca54d2171ed2fa1cd99c062b0415","Names":"wisp-kit-created","Image":"alpine:3.19","State":"created","Status":"Created","Ports":"","HealthStatus":"none","Project":"","Service":"","Number":"","WorkingDir":"","ConfigFiles":""}
+{"ID":"a6596814508aebaec1caff4b7d35c8482a2be46c6fbcdd50cb876879c8e394d9","Names":"wisp-kit-fail","Image":"alpine:3.19","State":"exited","Status":"Exited (3) 16 seconds ago","Ports":"","HealthStatus":"none","Project":"","Service":"","Number":"","WorkingDir":"","ConfigFiles":""}

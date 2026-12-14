@@ -1,0 +1,7 @@
+/// A fresh instance for each request. Imported functions are unavailable.
+/// Return the JSON for the corresponding manifest section.
+package wisp:editor-provider@1.0.0;
+
+world editor-provider {
+  export provide: func(section: string, id: string, language: string, line: u32, character: u32, text: string) -> string;
+}

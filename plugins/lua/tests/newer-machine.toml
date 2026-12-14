@@ -1,0 +1,16 @@
+description = "A newer LuaLS on the PATH wins over Wisp's own install of the pin: newest wins."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[found]]
+command = "lua-language-server"
+version = "3.20.1"
+place = "machine"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "src/main.lua" }

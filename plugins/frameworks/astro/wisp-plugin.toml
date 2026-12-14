@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "astro"
+name = "Astro"
+version = "0.1.0"
+description = "Navigate Astro projects and run the owning package's scripts."
+component = "astro.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to Astro Project File"
+
+[[commands]]
+id = "dev"
+title = "Start Astro Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build Astro Package"
+
+[[commands]]
+id = "debug"
+title = "Debug Astro Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find Astro Test Files"
+
+[[commands]]
+id = "test"
+title = "Run Astro Test Script"

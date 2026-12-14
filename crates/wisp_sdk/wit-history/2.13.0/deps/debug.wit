@@ -1,0 +1,61 @@
+/// Debug sessions in Wisp's debugger, started from a launch configuration.
+///
+/// Needs `debug = true` under `[capabilities]` in `wisp-plugin.toml`.
+package wisp:debug@1.1.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error, json};
+
+  use wisp:process/host@1.1.0.{cargo-scope, cargo-build, cargo-generation, cargo-handle, support-prepend};
+
+  /// Starts a fresh scoped metadata/build generation for an active user Debug run.
+  /// Requires debug, workspace read, cargo and cargo-test-artifacts. Compile and
+  /// inspect this generation through the process host. Finishing or cancelling
+  /// its run invalidates its artifacts.
+  prepare-cargo-test: func(run: u64, scope: cargo-scope) -> result<cargo-build, error>;
+
+  /// Launches one exact libtest case with the project's preferred native adapter.
+  /// The executable and working directory come from the validated artifact.
+  /// A runner or environment that cannot be reproduced fails before launch.
+  start-cargo-test: func(generation: cargo-generation, artifact: cargo-handle, test: string, ignored: bool) -> result<session-id, error>;
+
+  /// Starts a configuration owned by an active user-requested Debug test run.
+  /// Testing Stop closes this run's pending launch or connected session.
+  /// Requires debug access. A run can start one session.
+  start-test: func(run: u64, name: string, debug-type: string, configuration: json) -> result<session-id, error>;
+
+  /// Starts debugpy with the selected Python and its cwd for this active Debug
+  /// run. The guest supplies the launch configuration and optional support
+  /// directory to prepend to the debuggee's search path.
+  start-python-test: func(run: u64, handle: u64, name: string, configuration: json, prepend: option<support-prepend>) -> result<session-id, error>;
+
+  /// A debug session the plugin started.
+  type session-id = u64;
+
+  /// Starts a debug session as if the user had run a launch configuration
+  /// named `name` of the adapter type `debug-type` (the `type` of a
+  /// launch configuration, such as `pwa-node`). `configuration` is the
+  /// rest of the configuration as JSON, such as
+  /// `{"request": "launch", "program": "${workspaceFolder}/node_modules/.bin/jest", "args": ["--runInBand"]}`.
+  /// `"console": "integratedTerminal"` opens a Wisp terminal.
+  ///
+  /// Returns once the session starts. Fails with:
+  /// - `missing-capability` without `debug = true`;
+  /// - `invalid-argument` for an empty `debug-type`, or a `configuration`
+  ///   that isn't JSON or isn't a JSON object;
+  /// - `unavailable` when Wisp has no adapter for the type or the adapter
+  ///   isn't installed (the message says how to install it).
+  start: func(name: string, debug-type: string, configuration: json) -> result<session-id, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// A session from `host.start`.
+  type session-id = u64;
+
+  /// The session ended, however it ended: the program exited, the user
+  /// stopped it, or the adapter failed.
+  ended: func(session: session-id);
+}

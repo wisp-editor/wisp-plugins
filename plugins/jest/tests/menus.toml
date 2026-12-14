@@ -1,0 +1,48 @@
+description = "The menus: Run Related Tests in a JavaScript, TypeScript or TSX editor's context menu only; Change RunMode and Reveal Test Output as buttons on a workspace root only; Update Snapshot in every Testing row's menu, and in a test mark's menu when the test calls a snapshot matcher. Run Related Tests from the menu runs the editor's file."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*"]
+writes = [{ path_after = "--outputFile", text = '{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"passed","duration":1,"failureMessages":[],"location":{"line":1,"column":1}}]}]}' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+menu = { slot = "editor_context", places = ["Editor"], language = "javascript" }
+
+[[steps]]
+menu = { slot = "editor_context", places = ["Editor"], language = "tsx" }
+
+[[steps]]
+menu = { slot = "editor_context", places = ["Editor"], language = "rust" }
+
+[[steps]]
+menu = { slot = "testing_item_inline", places = ["Testing"], test_kind = "folder", tags = ["workspace-root"] }
+
+[[steps]]
+menu = { slot = "testing_item_inline", places = ["Testing"], test_kind = "file" }
+
+[[steps]]
+menu = { slot = "testing_item", places = ["Testing"], test_kind = "test", test_state = "failed" }
+
+[[steps]]
+menu = { slot = "testing_gutter", places = ["Editor"], language = "javascript", test_kind = "test", tags = ["snapshot"] }
+
+[[steps]]
+menu = { slot = "testing_gutter", places = ["Editor"], language = "javascript", test_kind = "test" }
+
+[[steps]]
+command = "run-related"
+path = "src/mul.test.js"
+line = 1
+column = 4

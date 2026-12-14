@@ -1,0 +1,25 @@
+description = "A .rockspec file and a .luacheckrc file are Lua, so LuaLS takes them."
+
+[[setup]]
+path = "hello-1.0-1.rockspec"
+text = "package = \"hello\"\nversion = \"1.0-1\"\n"
+
+[[setup]]
+path = ".luacheckrc"
+text = "std = \"lua54\"\n"
+
+[[setup]]
+path = "src/HELLO.ROCKSPEC"
+text = "package = \"shout\"\n"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "hello-1.0-1.rockspec" }
+
+[[steps]]
+server = { file = ".luacheckrc" }
+
+[[steps]]
+server = { file = "src/HELLO.ROCKSPEC" }

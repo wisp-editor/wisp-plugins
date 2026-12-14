@@ -1,0 +1,232 @@
+{
+  "confirms": [
+    {
+      "answer": true,
+      "confirm": "Browse",
+      "destructive": false,
+      "id": 4,
+      "message": "[\"desktop-linux\",\"unix:///Users/me/.docker/run/docker.sock\"]\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nRun the container’s Python 3 to browse and edit files. Writes can affect mounted host files. Only proceed with a trusted container.",
+      "title": "Use Python in this container?"
+    }
+  ],
+  "log": [
+    "info: docker activated by startup"
+  ],
+  "picks": [
+    {
+      "answer": [
+        0
+      ],
+      "id": 3,
+      "items": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "title": "Browse · desktop-linux"
+    },
+    {
+      "answer": [
+        0
+      ],
+      "id": 7,
+      "items": [
+        "app.txt (5 bytes)"
+      ],
+      "title": "/"
+    },
+    {
+      "answer": [
+        0
+      ],
+      "id": 8,
+      "items": [
+        "Open",
+        "Rename…",
+        "Delete…"
+      ],
+      "title": "/app.txt"
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--host",
+        "unix:///Users/me/.docker/run/docker.sock",
+        "ps",
+        "--no-trunc",
+        "--format",
+        "{{.ID}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--host",
+        "unix:///Users/me/.docker/run/docker.sock",
+        "exec",
+        "-i",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "python3",
+        "-I",
+        "-S",
+        "-c",
+        "\"\"\"Runs inside the selected Linux container. One JSON request on stdin.\"\"\"\n\nimport fcntl\nimport hashlib\nimport json\nimport os\nimport stat\nimport sys\nimport uuid\n\nMAX = 65536\nDIRECTORY = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY\n\n\ndef component(name):\n    if not name or name in (\".\", \"..\") or \"/\" in name or not name.isprintable():\n        raise ValueError\n    return name\n\n\ndef snapshot(name, limit):\n    before = os.lstat(name)\n    if not stat.S_ISREG(before.st_mode) or before.st_size > limit:\n        raise ValueError\n    fd = os.open(name, os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK)\n    with os.fdopen(fd, \"rb\") as stream:\n        info = os.fstat(fd)\n        if not stat.S_ISREG(info.st_mode) or not os.path.samestat(before, info):\n            raise ValueError\n        data = stream.read(limit + 1)\n        if len(data) > limit or b\"\\0\" in data or info.st_size != len(data):\n            raise ValueError\n        text = data.decode(\"utf-8\")\n        digest = hashlib.sha256(data).hexdigest()\n        revision = f\"{info.st_dev}-{info.st_ino}-{info.st_ctime_ns}-{digest}\"\n        return info, revision, text\n\n\ndef perform(request):\n    action, path, revision, value, limit = request\n    if not path.startswith(\"/\") or not 0 <= limit <= MAX:\n        raise ValueError\n    parts = path[1:].split(\"/\") if path != \"/\" else []\n    name = None if action == \"list\" else component(parts.pop())\n    os.chdir(\"/\")\n    for part in parts:\n        fd = os.open(component(part), DIRECTORY)\n        try:\n            os.fchdir(fd)\n        finally:\n            os.close(fd)\n    if action == \"list\":\n        entries = []\n        with os.scandir() as listing:\n            for index, entry in enumerate(listing):\n                if index >= min(512, limit):\n                    raise ValueError\n                if not entry.name.isprintable():\n                    continue\n                folder = entry.is_dir(follow_symlinks=False)\n                if folder or entry.is_file(follow_symlinks=False):\n                    entries.append([entry.name, folder, entry.stat(follow_symlinks=False).st_size])\n        return sorted(entries)\n\n    # Serialize cooperating writers across inode replacement. A busy\n    # directory fails immediately so a disconnected caller cannot queue writes.\n    lock = os.open(\".\", DIRECTORY)\n    try:\n        if action not in (\"read\", \"stat\"):\n            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        info, current, text = snapshot(name, limit)\n        if action in (\"stat\", \"read\"):\n            return [current, info.st_size, text if action == \"read\" else \"\"]\n        if revision != current:\n            return None\n        if action == \"delete\":\n            os.unlink(name)\n        elif action == \"rename\":\n            # A destination that already exists must never be overwritten.\n            os.link(name, component(value), follow_symlinks=False)\n            os.unlink(name)\n        elif action == \"save\":\n            data = value.encode(\"utf-8\")\n            if (len(data) > limit or b\"\\0\" in data or info.st_nlink != 1\n                    or info.st_mode & 0o7000 or os.listxattr(name, follow_symlinks=False)):\n                raise ValueError\n            temp = \".wisp-\" + uuid.uuid4().hex\n            fd = os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)\n            try:\n                with os.fdopen(fd, \"wb\") as stream:\n                    stream.write(data)\n                    stream.flush()\n                    os.fchown(fd, info.st_uid, info.st_gid)\n                    os.fchmod(fd, stat.S_IMODE(info.st_mode))\n                    os.fsync(fd)\n                if snapshot(name, limit)[1] != current:\n                    return None\n                os.replace(temp, name)\n                temp = None\n                _, committed, content = snapshot(name, limit)\n                if content != value:\n                    return None\n                return committed\n            finally:\n                if temp is not None:\n                    os.unlink(temp)\n        else:\n            raise ValueError\n        return True\n    finally:\n        os.close(lock)\n\n\nif __name__ == \"__main__\":\n    try:\n        print(json.dumps(perform(json.load(sys.stdin))))\n    except (OSError, ValueError, IndexError):\n        sys.exit(1)\n"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--host",
+        "unix:///Users/me/.docker/run/docker.sock",
+        "exec",
+        "-i",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "python3",
+        "-I",
+        "-S",
+        "-c",
+        "\"\"\"Runs inside the selected Linux container. One JSON request on stdin.\"\"\"\n\nimport fcntl\nimport hashlib\nimport json\nimport os\nimport stat\nimport sys\nimport uuid\n\nMAX = 65536\nDIRECTORY = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY\n\n\ndef component(name):\n    if not name or name in (\".\", \"..\") or \"/\" in name or not name.isprintable():\n        raise ValueError\n    return name\n\n\ndef snapshot(name, limit):\n    before = os.lstat(name)\n    if not stat.S_ISREG(before.st_mode) or before.st_size > limit:\n        raise ValueError\n    fd = os.open(name, os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK)\n    with os.fdopen(fd, \"rb\") as stream:\n        info = os.fstat(fd)\n        if not stat.S_ISREG(info.st_mode) or not os.path.samestat(before, info):\n            raise ValueError\n        data = stream.read(limit + 1)\n        if len(data) > limit or b\"\\0\" in data or info.st_size != len(data):\n            raise ValueError\n        text = data.decode(\"utf-8\")\n        digest = hashlib.sha256(data).hexdigest()\n        revision = f\"{info.st_dev}-{info.st_ino}-{info.st_ctime_ns}-{digest}\"\n        return info, revision, text\n\n\ndef perform(request):\n    action, path, revision, value, limit = request\n    if not path.startswith(\"/\") or not 0 <= limit <= MAX:\n        raise ValueError\n    parts = path[1:].split(\"/\") if path != \"/\" else []\n    name = None if action == \"list\" else component(parts.pop())\n    os.chdir(\"/\")\n    for part in parts:\n        fd = os.open(component(part), DIRECTORY)\n        try:\n            os.fchdir(fd)\n        finally:\n            os.close(fd)\n    if action == \"list\":\n        entries = []\n        with os.scandir() as listing:\n            for index, entry in enumerate(listing):\n                if index >= min(512, limit):\n                    raise ValueError\n                if not entry.name.isprintable():\n                    continue\n                folder = entry.is_dir(follow_symlinks=False)\n                if folder or entry.is_file(follow_symlinks=False):\n                    entries.append([entry.name, folder, entry.stat(follow_symlinks=False).st_size])\n        return sorted(entries)\n\n    # Serialize cooperating writers across inode replacement. A busy\n    # directory fails immediately so a disconnected caller cannot queue writes.\n    lock = os.open(\".\", DIRECTORY)\n    try:\n        if action not in (\"read\", \"stat\"):\n            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        info, current, text = snapshot(name, limit)\n        if action in (\"stat\", \"read\"):\n            return [current, info.st_size, text if action == \"read\" else \"\"]\n        if revision != current:\n            return None\n        if action == \"delete\":\n            os.unlink(name)\n        elif action == \"rename\":\n            # A destination that already exists must never be overwritten.\n            os.link(name, component(value), follow_symlinks=False)\n            os.unlink(name)\n        elif action == \"save\":\n            data = value.encode(\"utf-8\")\n            if (len(data) > limit or b\"\\0\" in data or info.st_nlink != 1\n                    or info.st_mode & 0o7000 or os.listxattr(name, follow_symlinks=False)):\n                raise ValueError\n            temp = \".wisp-\" + uuid.uuid4().hex\n            fd = os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)\n            try:\n                with os.fdopen(fd, \"wb\") as stream:\n                    stream.write(data)\n                    stream.flush()\n                    os.fchown(fd, info.st_uid, info.st_gid)\n                    os.fchmod(fd, stat.S_IMODE(info.st_mode))\n                    os.fsync(fd)\n                if snapshot(name, limit)[1] != current:\n                    return None\n                os.replace(temp, name)\n                temp = None\n                _, committed, content = snapshot(name, limit)\n                if content != value:\n                    return None\n                return committed\n            finally:\n                if temp is not None:\n                    os.unlink(temp)\n        else:\n            raise ValueError\n        return True\n    finally:\n        os.close(lock)\n\n\nif __name__ == \"__main__\":\n    try:\n        print(json.dumps(perform(json.load(sys.stdin))))\n    except (OSError, ValueError, IndexError):\n        sys.exit(1)\n"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--host",
+        "unix:///Users/me/.docker/run/docker.sock",
+        "exec",
+        "-i",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "python3",
+        "-I",
+        "-S",
+        "-c",
+        "\"\"\"Runs inside the selected Linux container. One JSON request on stdin.\"\"\"\n\nimport fcntl\nimport hashlib\nimport json\nimport os\nimport stat\nimport sys\nimport uuid\n\nMAX = 65536\nDIRECTORY = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY\n\n\ndef component(name):\n    if not name or name in (\".\", \"..\") or \"/\" in name or not name.isprintable():\n        raise ValueError\n    return name\n\n\ndef snapshot(name, limit):\n    before = os.lstat(name)\n    if not stat.S_ISREG(before.st_mode) or before.st_size > limit:\n        raise ValueError\n    fd = os.open(name, os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK)\n    with os.fdopen(fd, \"rb\") as stream:\n        info = os.fstat(fd)\n        if not stat.S_ISREG(info.st_mode) or not os.path.samestat(before, info):\n            raise ValueError\n        data = stream.read(limit + 1)\n        if len(data) > limit or b\"\\0\" in data or info.st_size != len(data):\n            raise ValueError\n        text = data.decode(\"utf-8\")\n        digest = hashlib.sha256(data).hexdigest()\n        revision = f\"{info.st_dev}-{info.st_ino}-{info.st_ctime_ns}-{digest}\"\n        return info, revision, text\n\n\ndef perform(request):\n    action, path, revision, value, limit = request\n    if not path.startswith(\"/\") or not 0 <= limit <= MAX:\n        raise ValueError\n    parts = path[1:].split(\"/\") if path != \"/\" else []\n    name = None if action == \"list\" else component(parts.pop())\n    os.chdir(\"/\")\n    for part in parts:\n        fd = os.open(component(part), DIRECTORY)\n        try:\n            os.fchdir(fd)\n        finally:\n            os.close(fd)\n    if action == \"list\":\n        entries = []\n        with os.scandir() as listing:\n            for index, entry in enumerate(listing):\n                if index >= min(512, limit):\n                    raise ValueError\n                if not entry.name.isprintable():\n                    continue\n                folder = entry.is_dir(follow_symlinks=False)\n                if folder or entry.is_file(follow_symlinks=False):\n                    entries.append([entry.name, folder, entry.stat(follow_symlinks=False).st_size])\n        return sorted(entries)\n\n    # Serialize cooperating writers across inode replacement. A busy\n    # directory fails immediately so a disconnected caller cannot queue writes.\n    lock = os.open(\".\", DIRECTORY)\n    try:\n        if action not in (\"read\", \"stat\"):\n            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        info, current, text = snapshot(name, limit)\n        if action in (\"stat\", \"read\"):\n            return [current, info.st_size, text if action == \"read\" else \"\"]\n        if revision != current:\n            return None\n        if action == \"delete\":\n            os.unlink(name)\n        elif action == \"rename\":\n            # A destination that already exists must never be overwritten.\n            os.link(name, component(value), follow_symlinks=False)\n            os.unlink(name)\n        elif action == \"save\":\n            data = value.encode(\"utf-8\")\n            if (len(data) > limit or b\"\\0\" in data or info.st_nlink != 1\n                    or info.st_mode & 0o7000 or os.listxattr(name, follow_symlinks=False)):\n                raise ValueError\n            temp = \".wisp-\" + uuid.uuid4().hex\n            fd = os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)\n            try:\n                with os.fdopen(fd, \"wb\") as stream:\n                    stream.write(data)\n                    stream.flush()\n                    os.fchown(fd, info.st_uid, info.st_gid)\n                    os.fchmod(fd, stat.S_IMODE(info.st_mode))\n                    os.fsync(fd)\n                if snapshot(name, limit)[1] != current:\n                    return None\n                os.replace(temp, name)\n                temp = None\n                _, committed, content = snapshot(name, limit)\n                if content != value:\n                    return None\n                return committed\n            finally:\n                if temp is not None:\n                    os.unlink(temp)\n        else:\n            raise ValueError\n        return True\n    finally:\n        os.close(lock)\n\n\nif __name__ == \"__main__\":\n    try:\n        print(json.dumps(perform(json.load(sys.stdin))))\n    except (OSError, ValueError, IndexError):\n        sys.exit(1)\n"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "--host",
+        "unix:///Users/me/.docker/run/docker.sock",
+        "exec",
+        "-i",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "python3",
+        "-I",
+        "-S",
+        "-c",
+        "\"\"\"Runs inside the selected Linux container. One JSON request on stdin.\"\"\"\n\nimport fcntl\nimport hashlib\nimport json\nimport os\nimport stat\nimport sys\nimport uuid\n\nMAX = 65536\nDIRECTORY = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY\n\n\ndef component(name):\n    if not name or name in (\".\", \"..\") or \"/\" in name or not name.isprintable():\n        raise ValueError\n    return name\n\n\ndef snapshot(name, limit):\n    before = os.lstat(name)\n    if not stat.S_ISREG(before.st_mode) or before.st_size > limit:\n        raise ValueError\n    fd = os.open(name, os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK)\n    with os.fdopen(fd, \"rb\") as stream:\n        info = os.fstat(fd)\n        if not stat.S_ISREG(info.st_mode) or not os.path.samestat(before, info):\n            raise ValueError\n        data = stream.read(limit + 1)\n        if len(data) > limit or b\"\\0\" in data or info.st_size != len(data):\n            raise ValueError\n        text = data.decode(\"utf-8\")\n        digest = hashlib.sha256(data).hexdigest()\n        revision = f\"{info.st_dev}-{info.st_ino}-{info.st_ctime_ns}-{digest}\"\n        return info, revision, text\n\n\ndef perform(request):\n    action, path, revision, value, limit = request\n    if not path.startswith(\"/\") or not 0 <= limit <= MAX:\n        raise ValueError\n    parts = path[1:].split(\"/\") if path != \"/\" else []\n    name = None if action == \"list\" else component(parts.pop())\n    os.chdir(\"/\")\n    for part in parts:\n        fd = os.open(component(part), DIRECTORY)\n        try:\n            os.fchdir(fd)\n        finally:\n            os.close(fd)\n    if action == \"list\":\n        entries = []\n        with os.scandir() as listing:\n            for index, entry in enumerate(listing):\n                if index >= min(512, limit):\n                    raise ValueError\n                if not entry.name.isprintable():\n                    continue\n                folder = entry.is_dir(follow_symlinks=False)\n                if folder or entry.is_file(follow_symlinks=False):\n                    entries.append([entry.name, folder, entry.stat(follow_symlinks=False).st_size])\n        return sorted(entries)\n\n    # Serialize cooperating writers across inode replacement. A busy\n    # directory fails immediately so a disconnected caller cannot queue writes.\n    lock = os.open(\".\", DIRECTORY)\n    try:\n        if action not in (\"read\", \"stat\"):\n            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        info, current, text = snapshot(name, limit)\n        if action in (\"stat\", \"read\"):\n            return [current, info.st_size, text if action == \"read\" else \"\"]\n        if revision != current:\n            return None\n        if action == \"delete\":\n            os.unlink(name)\n        elif action == \"rename\":\n            # A destination that already exists must never be overwritten.\n            os.link(name, component(value), follow_symlinks=False)\n            os.unlink(name)\n        elif action == \"save\":\n            data = value.encode(\"utf-8\")\n            if (len(data) > limit or b\"\\0\" in data or info.st_nlink != 1\n                    or info.st_mode & 0o7000 or os.listxattr(name, follow_symlinks=False)):\n                raise ValueError\n            temp = \".wisp-\" + uuid.uuid4().hex\n            fd = os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)\n            try:\n                with os.fdopen(fd, \"wb\") as stream:\n                    stream.write(data)\n                    stream.flush()\n                    os.fchown(fd, info.st_uid, info.st_gid)\n                    os.fchmod(fd, stat.S_IMODE(info.st_mode))\n                    os.fsync(fd)\n                if snapshot(name, limit)[1] != current:\n                    return None\n                os.replace(temp, name)\n                temp = None\n                _, committed, content = snapshot(name, limit)\n                if content != value:\n                    return None\n                return committed\n            finally:\n                if temp is not None:\n                    os.unlink(temp)\n        else:\n            raise ValueError\n        return True\n    finally:\n        os.close(lock)\n\n\nif __name__ == \"__main__\":\n    try:\n        print(json.dumps(perform(json.load(sys.stdin))))\n    except (OSError, ValueError, IndexError):\n        sys.exit(1)\n"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "virtual_files": [
+    {
+      "authority": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 5,
+      "context": "[\"desktop-linux\",\"unix:///Users/me/.docker/run/docker.sock\"]",
+      "key": "/app.txt",
+      "revision": "rev1",
+      "scheme": "docker",
+      "title": "app.txt",
+      "writable": true
+    },
+    {
+      "result": {
+        "Ok": "rev2"
+      },
+      "save": 0
+    },
+    {
+      "result": {
+        "Err": "The file changed. Reopen it and reconcile your edits."
+      },
+      "save": 0
+    }
+  ]
+}

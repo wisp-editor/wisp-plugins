@@ -1,0 +1,38 @@
+/// Private to one approved plugin. Credentials never cross the guest ABI.
+package wisp:network@1.0.0;
+
+interface host {
+  use wisp:types/types@1.0.0.{error};
+
+  /// Public OAuth client. All destinations need explicit origin grants.
+  record account {
+    slot: string,
+    client-id: string,
+    scope: string,
+    device-url: string,
+    token-url: string,
+    api-origin: string,
+  }
+  record post {
+    url: string,
+    json: list<u8>,
+  }
+  record signed {
+    identity: account,
+    url: string,
+  }
+  variant operation {
+    get(string),
+    post-json(post),
+    sign-in(account),
+    sign-out(account),
+    authenticated-get(signed),
+  }
+  start: func(operation: operation) -> result<u64, error>;
+  cancel: func(id: u64);
+}
+
+interface events {
+  /// Status and bounded bytes. Sign-in and sign-out return an empty 204.
+  finished: func(id: u64, response: result<tuple<u16, list<u8>>, string>);
+}

@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "solidstart"
+name = "SolidStart"
+version = "0.1.0"
+description = "Navigate SolidStart projects and run the owning package's scripts."
+component = "solidstart.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+process = ["npm", "pnpm", "yarn", "bun"]
+terminal = true
+debug = true
+
+[[commands]]
+id = "navigate"
+title = "Go to SolidStart Project File"
+
+[[commands]]
+id = "dev"
+title = "Start SolidStart Dev Server"
+
+[[commands]]
+id = "build"
+title = "Build SolidStart Package"
+
+[[commands]]
+id = "debug"
+title = "Debug SolidStart Server and Browser"
+
+[[commands]]
+id = "tests"
+title = "Find SolidStart Test Files"
+
+[[commands]]
+id = "test"
+title = "Run SolidStart Test Script"

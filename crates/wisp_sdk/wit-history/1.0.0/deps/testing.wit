@@ -1,0 +1,218 @@
+/// Feeds Wisp's Testing tool: a tree of test items, runs with their states,
+/// messages and output, and coverage. Wisp draws the tree, the gutter marks,
+/// inline failures and coverage bands from what the plugin sends here.
+///
+/// The plugin's `[testing]` table in `wisp-plugin.toml` names its root's
+/// label, the run profiles it offers and the tags its items may carry.
+/// Needs no capability, but every call fails with `unavailable` for a
+/// plugin without `[testing]`.
+///
+/// Calls here don't wait for Wisp: the host checks them against what this
+/// instance has sent and forwards them, so a run of thousands of tests
+/// costs no round trips. That record lives as long as the instance. After
+/// a restart the Testing tool keeps the last tree and results, marked out
+/// of date, and the plugin sends its tree again with `set-children`
+/// before it names any item.
+package wisp:testing@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error, location, range};
+
+  /// The plugin's id for an item, unique among its items, such as
+  /// `src/sum.test.ts#adds numbers`. Wisp never makes one up.
+  type item-id = string;
+  /// A run, from `begin-run`.
+  type run-id = u64;
+  /// A request the user made, from `run-requested`.
+  type request-id = u64;
+
+  /// What an item is. Conditions in `wisp-plugin.toml` see it as
+  /// `test_kind`.
+  enum item-kind {
+    folder,
+    file,
+    suite,
+    test,
+  }
+
+  /// How an item's children arrive.
+  enum children {
+    /// The plugin sends them with `set-children`, or the item has none.
+    known,
+    /// Wisp asks with `resolve-children` when the user expands the item.
+    lazy,
+  }
+
+  /// A row of the Testing tree.
+  record item {
+    id: item-id,
+    /// What the row shows, such as the test's name.
+    label: string,
+    kind: item-kind,
+    /// The absolute path of the item's file, or none.
+    path: option<string>,
+    /// Where the item is in its file. A test with a range gets a gutter
+    /// mark, and Run Test at Cursor finds it there.
+    range: option<range>,
+    /// Tags from `[testing] tags`, which menu conditions can test. An
+    /// undeclared tag fails the call with `invalid-argument` naming it.
+    tags: list<string>,
+    /// Dimmed text after the label, or none.
+    description: option<string>,
+    children: children,
+  }
+
+  /// Replaces the children of `parent`, or the roots when `parent` is
+  /// none. Items not in `items` are removed with their descendants. An
+  /// item sent again keeps its children and results, and an id sent under
+  /// a new parent moves there.
+  ///
+  /// Fails with `not-found` for an unknown parent, and `invalid-argument`
+  /// for an item with an empty id, an id listed twice, an item listed as
+  /// its own child, a `path` that isn't absolute, or a tag not under
+  /// `[testing] tags`. A failed call changes nothing.
+  set-children: func(parent: option<item-id>, items: list<item>) -> result<_, error>;
+
+  /// Replaces an item's fields, keeping its place and children. Fails with
+  /// `not-found` for an item not sent yet, and `invalid-argument` as
+  /// `set-children` does.
+  update-item: func(item: item) -> result<_, error>;
+
+  /// Removes an item and its descendants. Removing one that doesn't
+  /// exist does nothing.
+  remove-item: func(item: item-id);
+
+  /// Begins a run, answering the user's `request`, or on the plugin's own
+  /// account when `request` is none (as a watch mode does). `name` is
+  /// shown with the run, such as `Jest (watch)`. Until `end-run`, the
+  /// Testing tool shows the run as going. A run the user asked for brings
+  /// the Testing tool forward; one the plugin starts itself doesn't.
+  begin-run: func(request: option<request-id>, name: string) -> result<run-id, error>;
+
+  /// Where a test stands in a run. An item without a state is not run.
+  enum test-state {
+    queued,
+    running,
+    passed,
+    failed,
+    errored,
+    skipped,
+  }
+
+  /// Why a test failed, shown in the details pane and inline at its
+  /// location.
+  record message {
+    /// The message, such as `expect(received).toBe(expected)`.
+    text: string,
+    /// The expected value as text, or none. With `actual`, the details
+    /// pane shows a diff.
+    expected: option<string>,
+    actual: option<string>,
+    /// Where it failed, such as the `expect` call. The editor shows the
+    /// first line of `text` after this line's end.
+    location: option<location>,
+    /// The stack, innermost first, each frame opening its file.
+    stack: list<location>,
+  }
+
+  /// Sets an item's state in a run, with how long it took and why it
+  /// failed. Each call replaces the item's state and messages in the run.
+  /// A parent row shows the most pressing state among its own and its
+  /// children's (running, errored, failed, queued, passed, skipped), so a
+  /// plugin usually sets states on tests alone, and on a file or suite
+  /// only for a failure of its own, such as a file that doesn't compile.
+  /// Fails with `not-found` for an unknown item,
+  /// or a run that has ended or was never begun.
+  set-state: func(run: run-id, item: item-id, state: test-state, duration-ms: option<u64>, messages: list<message>) -> result<_, error>;
+
+  /// Adds output to the run, drawn as a terminal draws it, so ANSI colors
+  /// show and a bare `\n` starts a new line. With `item`, the bytes also
+  /// show in that item's details; with `location`, they belong to that
+  /// place. Wisp keeps up to 8 MiB of output a run, dropping the oldest.
+  /// Fails with `not-found` for an unknown run or item.
+  append-output: func(run: run-id, output: list<u8>, item: option<item-id>, location: option<location>) -> result<_, error>;
+
+  /// How often a line ran.
+  record line-hits {
+    /// Starting at 0.
+    line: u32,
+    hits: u32,
+  }
+
+  /// A branch on a line and whether any run took it.
+  record branch {
+    /// Starting at 0.
+    line: u32,
+    taken: bool,
+  }
+
+  /// Coverage of one file.
+  record file-coverage {
+    /// The file's absolute path.
+    path: string,
+    /// Lines that can run. Lines not listed aren't code.
+    lines: list<line-hits>,
+    branches: list<branch>,
+  }
+
+  /// Sets the run's coverage, replacing what earlier calls set for the
+  /// same files. Shown while the user has Show Coverage on. Fails with
+  /// `not-found` for an unknown run, and `invalid-argument` for a path
+  /// that isn't absolute.
+  set-coverage: func(run: run-id, files: list<file-coverage>) -> result<_, error>;
+
+  /// Ends the run. Items still `queued` or `running` in it turn `skipped`
+  /// in the Testing tool. Fails with `not-found` for a run that has ended
+  /// or was never begun.
+  end-run: func(run: run-id) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// The plugin's id for an item.
+  type item-id = string;
+  /// A run from `host.begin-run`.
+  type run-id = u64;
+  /// A request, answered with `host.begin-run`.
+  type request-id = u64;
+
+  /// How the user asked to run tests: one of the profiles in
+  /// `[testing] profiles`.
+  variant profile {
+    run,
+    debug,
+    coverage,
+    /// A profile a later Wisp added, by name. Only profiles the plugin
+    /// declares arrive, so a plugin sees this only for a name it put under
+    /// `[testing] profiles` that this version doesn't know.
+    other(string),
+  }
+
+  /// A run the user asked for.
+  record run-request {
+    request: request-id,
+    profile: profile,
+    /// The items to run with their descendants. Empty means all. (`%`
+    /// lets the keyword `include` be a name; bindings call it `include`.)
+    %include: list<item-id>,
+    /// Items to leave out of `include`, with their descendants.
+    exclude: list<item-id>,
+  }
+
+  /// The user asked for a run. Answer with `host.begin-run(request, ...)`,
+  /// then states and `end-run`. For the `debug` profile, start a session
+  /// with `wisp:debug/host.start` and end the run when it ends. Only
+  /// profiles under `[testing] profiles` arrive.
+  run-requested: func(request: run-request);
+
+  /// The user pressed Stop on a run. Stop its processes and end it with
+  /// `host.end-run`.
+  run-cancelled: func(run: run-id);
+
+  /// The user expanded an item with `lazy` children. Answer with
+  /// `host.set-children(item, ...)`, even with no children, so the row
+  /// stops showing "Loading tests". Wisp asks once per item.
+  resolve-children: func(item: item-id);
+}

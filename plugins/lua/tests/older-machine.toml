@@ -1,0 +1,13 @@
+description = "An older LuaLS on the PATH runs while Wisp's own install is missing, marked behind the pin."
+
+[[setup]]
+path = "src/main.lua"
+text = "print(\"hello\")\n"
+
+[[found]]
+command = "lua-language-server"
+version = "3.9.0"
+place = "machine"
+
+[[steps]]
+server = { file = "src/main.lua" }

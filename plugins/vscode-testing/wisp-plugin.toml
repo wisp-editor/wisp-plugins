@@ -1,0 +1,7 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "vscode-testing"
+name = "VSCodium for Testing"
+version = "0.1.0"
+description = "A keyboard profile: VSCodium's keys, with Jest's Run Related Tests on Cmd+; F and Rerun on Cmd+R in the Testing tool."
+keymaps = ["keymaps/vscode-testing.toml"]

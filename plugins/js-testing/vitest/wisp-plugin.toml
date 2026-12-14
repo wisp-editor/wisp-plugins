@@ -1,0 +1,38 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "vitest"
+name = "Vitest"
+version = "0.1.0"
+description = "Discover, run, watch, debug, update snapshots and inspect Vitest coverage."
+component = "vitest.wasm"
+
+[capabilities]
+workspace = ["read"]
+process = ["node"]
+debug = true
+support-files = ["support/collect.mjs"]
+
+[activation]
+workspace_contains = ["**/vitest.config.{ts,js,mjs,cjs,mts,cts}", "node_modules/.bin/vitest"]
+
+[testing]
+label = "Vitest"
+profiles = ["run", "debug", "coverage"]
+tags = ["case"]
+
+[[commands]]
+id = "refresh"
+title = "Refresh Vitest Tests"
+
+[[commands]]
+id = "watch"
+title = "Toggle Vitest Watch"
+
+[[commands]]
+id = "update-snapshot"
+title = "Update Vitest Snapshot"
+palette = false
+
+[[menus.testing_item]]
+command = "update-snapshot"
+when = "case"

@@ -1,0 +1,70 @@
+description = "Click Logs, edit before a stale Stop, then stop only the current service in one of two projects."
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "..."]
+once = true
+output = [{ stdout = """{"ID":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","Names":"web-a","Project":"same","Service":"web","ConfigFiles":"$PROJECT/a/compose.yaml","State":"running"}
+{"ID":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","Names":"web-b","Project":"same","Service":"web","ConfigFiles":"$PROJECT/b/compose.yaml","State":"exited"}
+""" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "..."]
+output = [{ stdout = """{"ID":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","Names":"web-a","Project":"same","Service":"web","ConfigFiles":"$PROJECT/a/compose.yaml","State":"exited"}
+{"ID":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","Names":"web-b","Project":"same","Service":"web","ConfigFiles":"$PROJECT/b/compose.yaml","State":"exited"}
+""" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["logs", "--follow", "--tail", "1000", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+keep_running = true
+output = [{stdout = "service a\n"}]
+
+[[processes]]
+program = "docker"
+args = ["stop", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+once = true
+
+[[steps]]
+hints = { id = 7, revision = 1, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+advance_ms = 1
+[[steps]]
+hints = { id = 7, revision = 2, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+# A hidden tool still shares the editor's list. Opening and cancelling
+# a palette picker must not read a second ps or replace the action targets.
+[[steps]]
+command = "stop"
+[[steps]]
+answer_pick = false
+[[steps]]
+editor_action = { id = 7, revision = 2, command = "logs", item = "web" }
+[[steps]]
+hints = { id = 7, revision = 3, path = "a/compose.yaml", language = "yaml", text = "services:\n  renamed: {}\n" }
+[[steps]]
+editor_action = { id = 7, revision = 2, command = "stop", item = "web" }
+[[steps]]
+snapshot = "stale click"
+[[steps]]
+hints = { id = 7, revision = 4, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+editor_action = { id = 7, revision = 4, command = "stop", item = "web" }
+[[steps]]
+hints = { id = 7, revision = 5, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+close_hints = 7

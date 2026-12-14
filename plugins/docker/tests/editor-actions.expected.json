@@ -1,0 +1,289 @@
+{
+  "hints": [
+    {
+      "id": 7,
+      "labels": [],
+      "revision": 1
+    },
+    {
+      "invalidate": 7
+    },
+    {
+      "decorations": [
+        {
+          "gutter": [
+            "stop",
+            "web",
+            "Stop web"
+          ],
+          "lens": [
+            "logs",
+            "web",
+            "Logs for web"
+          ],
+          "range": [
+            1,
+            2,
+            5
+          ],
+          "tone": "Tone::Success"
+        }
+      ],
+      "id": 7,
+      "labels": [
+        [
+          1,
+          9,
+          "running"
+        ]
+      ],
+      "revision": 2
+    },
+    {
+      "id": 7,
+      "labels": [],
+      "revision": 3
+    },
+    {
+      "decorations": [
+        {
+          "gutter": [
+            "stop",
+            "web",
+            "Stop web"
+          ],
+          "lens": [
+            "logs",
+            "web",
+            "Logs for web"
+          ],
+          "range": [
+            1,
+            2,
+            5
+          ],
+          "tone": "Tone::Success"
+        }
+      ],
+      "id": 7,
+      "labels": [
+        [
+          1,
+          9,
+          "running"
+        ]
+      ],
+      "revision": 4
+    },
+    {
+      "invalidate": 7
+    },
+    {
+      "decorations": [
+        {
+          "gutter": [
+            "logs",
+            "web",
+            "Logs for web"
+          ],
+          "lens": [
+            "logs",
+            "web",
+            "Logs for web"
+          ],
+          "range": [
+            1,
+            2,
+            5
+          ],
+          "tone": "Tone::Warning"
+        }
+      ],
+      "id": 7,
+      "labels": [
+        [
+          1,
+          9,
+          "exited"
+        ]
+      ],
+      "revision": 5
+    }
+  ],
+  "log": [
+    "info: docker activated by language `yaml`",
+    "info: watching containers",
+    "info: following docker events",
+    "info: following the logs of web-a",
+    "info: ending docker events: the plugin is stopping",
+    "info: ending docker logs for web-a: the plugin is stopping"
+  ],
+  "logs": [
+    {
+      "ended": false,
+      "lines": [
+        "service a"
+      ],
+      "log": 6
+    }
+  ],
+  "picks": [
+    {
+      "answer": null,
+      "id": 5,
+      "items": [
+        "web-a (running · )"
+      ],
+      "placeholder": "Container",
+      "title": "Stop"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "stale click",
+      "runs": [],
+      "step": 9,
+      "views": [
+        {
+          "focus": true,
+          "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "render": [
+            "stack",
+            "  toolbar",
+            "    toggle #timestamps \"Timestamps\" icon=clock off",
+            "  log #output stream=6"
+          ],
+          "title": "web-a logs",
+          "view": "logs"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "version",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "context",
+        "ls",
+        "--format",
+        "json"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "events",
+        "--format",
+        "json",
+        "--filter",
+        "type=container",
+        "--filter",
+        "event=create",
+        "--filter",
+        "event=start",
+        "--filter",
+        "event=die",
+        "--filter",
+        "event=destroy",
+        "--filter",
+        "event=pause",
+        "--filter",
+        "event=unpause",
+        "--filter",
+        "event=rename",
+        "--filter",
+        "event=update",
+        "--filter",
+        "event=health_status"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "logs",
+        "--follow",
+        "--tail",
+        "1000",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "stop",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    },
+    {
+      "args": [
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--format",
+        "{\"ID\":{{json .ID}},\"Names\":{{json .Names}},\"Image\":{{json .Image}},\"State\":{{json .State}},\"Status\":{{json .Status}},\"Ports\":{{json .Ports}},\"HealthStatus\":{{json .HealthStatus}},\"Project\":{{json (.Label \"com.docker.compose.project\")}},\"Service\":{{json (.Label \"com.docker.compose.service\")}},\"Number\":{{json (.Label \"com.docker.compose.container-number\")}},\"WorkingDir\":{{json (.Label \"com.docker.compose.project.working_dir\")}},\"ConfigFiles\":{{json (.Label \"com.docker.compose.project.config_files\")}}}"
+      ],
+      "cwd": ".",
+      "env": {
+        "DOCKER_CLI_HINTS": "false"
+      },
+      "program": "docker"
+    }
+  ],
+  "state": "running",
+  "views": [
+    {
+      "focus": true,
+      "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "render": [
+        "stack",
+        "  toolbar",
+        "    toggle #timestamps \"Timestamps\" icon=clock off",
+        "  log #output stream=6"
+      ],
+      "title": "web-a logs",
+      "view": "logs"
+    }
+  ]
+}

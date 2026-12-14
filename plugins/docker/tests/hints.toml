@@ -1,0 +1,63 @@
+description = "Two open Compose files share an event stream without opening a tool. A daemon event changes only one document. Edits and context changes withdraw labels."
+
+[[processes]]
+program = "docker"
+args = ["version", "--format", "json"]
+output = [{ stdout_file = "data/version-up.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["context", "ls", "--format", "json"]
+output = [{ stdout_file = "data/context-ls.stdout" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "..."]
+once = true
+output = [{ stdout = """{"ID":"a","Project":"same","Service":"web","ConfigFiles":"$PROJECT/a/compose.yaml","State":"running"}
+{"ID":"b","Project":"same","Service":"web","ConfigFiles":"$PROJECT/b/compose.yaml","State":"exited"}
+""" }]
+
+[[processes]]
+program = "docker"
+args = ["ps", "..."]
+output = [{ stdout = """{"ID":"a","Project":"same","Service":"web","ConfigFiles":"$PROJECT/a/compose.yaml","State":"exited"}
+{"ID":"b","Project":"same","Service":"web","ConfigFiles":"$PROJECT/b/compose.yaml","State":"exited"}
+""" }]
+
+[[processes]]
+program = "docker"
+args = ["events", "..."]
+keep_running = true
+
+[[processes]]
+program = "docker"
+args = ["--context", "other", "version", "--format", "json"]
+keep_running = true
+
+[[steps]]
+hints = { id = 1, revision = 1, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+hints = { id = 2, revision = 2, path = "b/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+advance_ms = 1
+[[steps]]
+hints = { id = 1, revision = 3, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+hints = { id = 2, revision = 4, path = "b/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+emit = { program = "docker", args = ["events", "..."], output = [{ stdout_file = "data/events-die-paused.jsonl" }] }
+[[steps]]
+hints = { id = 1, revision = 5, path = "a/compose.yaml", language = "yaml", text = "services:\n  renamed: {}\n" }
+[[steps]]
+advance_ms = 250
+[[steps]]
+hints = { id = 1, revision = 6, path = "a/compose.yaml", language = "yaml", text = "services:\n  renamed: {}\n  web: {}\n" }
+[[steps]]
+close_hints = 2
+[[steps]]
+settings = { user = { context = "other" } }
+[[steps]]
+hints = { id = 1, revision = 7, path = "a/compose.yaml", language = "yaml", text = "services:\n  web: {}\n" }
+[[steps]]
+close_hints = 1

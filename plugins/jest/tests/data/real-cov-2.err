@@ -1,0 +1,10 @@
+
+Snapshot Summary
+ › 1 snapshot written from 1 test suite.
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 1 skipped, 6 passed, 8 total
+Snapshots:   1 written, 1 total
+Time:        0.2 s
+Ran all test suites.
+Test results written to: ../scratch/jest-run-2.json

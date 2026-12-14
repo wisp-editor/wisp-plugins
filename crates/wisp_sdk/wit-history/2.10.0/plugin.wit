@@ -1,0 +1,131 @@
+/// A Wisp code plugin: a wasm component built for `wasm32-wasip2` against
+/// the `plugin` world below. The SDK (`wisp_sdk`) implements the world, so a
+/// plugin written with it implements only the handlers it needs.
+///
+/// How a plugin runs:
+/// - Each window runs at most one instance of a plugin, from its first
+///   activation event (see `[activation]` in `wisp-plugin.toml`) until the
+///   window closes or the plugin is turned off.
+/// - Wisp calls the plugin's exports one at a time, in order: `activate`,
+///   then events as they happen, then `deactivate`. A call must return
+///   soon. A call that runs about 5 s of wasm is stopped, so long work is a
+///   process or a timer whose progress arrives as events.
+/// - Host calls return at once. Ones that take time (a process, a quick
+///   pick, a timer) return an id, and what follows arrives as events with
+///   that id.
+/// - An instance may hold 256 MiB of linear memory.
+/// - A trap (a panic, a broken limit) is a crash. Wisp restarts the plugin
+///   after 1 s, then after 10 s, and stops it in that window at the third
+///   crash within 3 minutes. Each restart is a fresh instance: nothing in
+///   memory survives it, and `activate` runs again. Events queued for the
+///   crashed instance are dropped, and the plugin's processes, timers,
+///   watches and runs end with it.
+/// - Ids the host hands out for processes, watches, runs, debug sessions,
+///   notices, picks, inputs, confirmations, log streams and terminals come
+///   from one counter that survives restarts, so an id from an earlier
+///   instance never names a new thing.
+///   Timer ids count from 1 again in each instance.
+/// - Every failed host call is logged with its name, such as
+///   "process.spawn: missing capability `process:yarn`: ...", before the
+///   plugin sees the error.
+/// - Files go through `std::fs`. With the `workspace` capability the
+///   project folder is open at its real absolute path, and the folder from
+///   `wisp:storage/host.scratch-dir` always is. There are no environment
+///   variables, arguments or sockets, stdin is empty, stdout goes to the
+///   plugin's log as `info` and stderr as `warn`.
+///
+/// The first public plugin API was 1.0.0. A
+/// later minor version only adds, so a plugin built against 1.0.0 keeps
+/// loading; a component built against a version this Wisp doesn't have
+/// doesn't load, and Wisp says which package differs. Kinds a later Wisp
+/// adds to what it sends (an activation reason, an event, an error)
+/// arrive as `other`. Breaking changes waiting for the next major are
+/// listed in `PENDING.md` beside this file.
+package wisp:plugin@1.8.0;
+
+/// The plugin's start and end.
+interface lifecycle {
+  /// What made Wisp start the plugin, from its `[activation]` table, a
+  /// command or a view.
+  variant activation-reason {
+    /// `startup = true`: the window opened.
+    startup,
+    /// The project has a file matching this `workspace_contains` entry.
+    workspace-contains(string),
+    /// A file of this Wisp language id was opened (`languages`), or Wisp
+    /// asked a hook of a server the plugin declares for a file of it
+    /// (`wisp:language`).
+    language(string),
+    /// The user ran this command (an `id` from `[[commands]]`), which
+    /// arrives as `invoked` right after `activate`.
+    command(string),
+    /// One of the plugin's views (an `id` from `[[views]]`) came into
+    /// sight: the user opened it, or it was restored in front of its
+    /// area. It arrives as `opened` right after `activate`.
+    view(string),
+    /// A reason a later Wisp added, named by the text. Wisp sends it to
+    /// plugins built before that reason existed; treat it as a reason
+    /// this plugin doesn't know and start as usual.
+    other(string),
+  }
+
+  /// Why and how often the plugin started in this window.
+  record activation {
+    reason: activation-reason,
+    /// How many times the plugin restarted after crashes in this window:
+    /// 0 the first time.
+    restarts: u32,
+  }
+
+  /// Starts the plugin. Set up state here: read settings, publish the
+  /// Testing tree, start watches. Return an error to say the plugin can't
+  /// work in this window: Wisp logs it as "lifecycle.activate declined to
+  /// start: <message>" and stops the plugin there, without restarting it.
+  /// A trap here is a crash like any other.
+  activate: func(activation: activation) -> result<_, string>;
+
+  /// Stops the plugin before Wisp ends the instance, with about 1 s of
+  /// wasm to do it. Processes the plugin started get SIGTERM after this
+  /// returns, then SIGKILL 2 s later. Not called after a crash.
+  deactivate: func();
+}
+
+/// The world every plugin targets.
+world plugin {
+  import wisp:runtime/host@1.0.0;
+  import wisp:workspace/host@1.4.0;
+  import wisp:process/host@1.1.0;
+  import wisp:debug/host@1.1.0;
+  import wisp:testing/host@1.1.0;
+  import wisp:commands/host@1.0.0;
+  import wisp:settings/host@1.0.0;
+  import wisp:storage/host@1.0.0;
+  import wisp:ui/host@1.1.0;
+  import wisp:language/host@1.1.0;
+  import wisp:view/host@2.0.0;
+  import wisp:visual/host@1.0.0;
+  import wisp:interop/host@1.0.0;
+  import wisp:network/host@1.0.0;
+  import wisp:terminal/host@1.0.0;
+
+  export lifecycle;
+  export wisp:runtime/events@1.0.0;
+  export wisp:workspace/events@1.4.0;
+  export wisp:workspace/annotations@1.4.0;
+  export wisp:workspace/editor-actions@1.4.0;
+  export wisp:workspace/virtual-files@1.4.0;
+  export wisp:workspace/trust-events@1.4.0;
+  export wisp:process/events@1.1.0;
+  export wisp:debug/events@1.1.0;
+  export wisp:testing/events@1.1.0;
+  export wisp:testing/collection-events@1.1.0;
+  export wisp:commands/events@1.0.0;
+  export wisp:settings/events@1.0.0;
+  export wisp:ui/events@1.1.0;
+  export wisp:language/hooks@1.1.0;
+  export wisp:language/discovery-events@1.1.0;
+  export wisp:view/events@2.0.0;
+  export wisp:interop/events@1.0.0;
+  export wisp:network/events@1.0.0;
+  export wisp:terminal/events@1.0.0;
+}

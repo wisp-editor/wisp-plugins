@@ -1,0 +1,255 @@
+{
+  "activation": "workspace-contains:**/jest.config.{js,ts,mjs,cjs,json}",
+  "context": {
+    "disabled": false,
+    "multi-root": true
+  },
+  "log": [
+    "info: Jest started by workspace contains `**/jest.config.{js,ts,mjs,cjs,json}`",
+    "info: app: 1 test files",
+    "info: lib: 1 test files",
+    "info: app: coverage on",
+    "info: settings changed: virtual_folders"
+  ],
+  "menus": [
+    {
+      "groups": [
+        [
+          {
+            "command": "change-run-mode",
+            "icon": "settings",
+            "title": "Change RunMode"
+          },
+          {
+            "command": "reveal-output",
+            "icon": "terminal",
+            "title": "Reveal Test Output"
+          }
+        ]
+      ],
+      "slot": "testing_item_inline",
+      "step": 7
+    }
+  ],
+  "palettes": [
+    {
+      "commands": [
+        {
+          "command": "start",
+          "title": "Start All Runners"
+        },
+        {
+          "command": "stop",
+          "title": "Stop All Runners"
+        },
+        {
+          "command": "toggle-coverage",
+          "title": "Toggle Coverage"
+        },
+        {
+          "command": "workspace-start",
+          "title": "Start Runner (Select Workspace)"
+        },
+        {
+          "command": "workspace-stop",
+          "title": "Stop Runner (Select Workspace)"
+        },
+        {
+          "command": "workspace-toggle-coverage",
+          "title": "Toggle Coverage (Select Workspace)"
+        },
+        {
+          "command": "workspace-run-all-tests",
+          "title": "Run All Tests (Select Workspace)"
+        },
+        {
+          "command": "save-run-mode",
+          "title": "Save Current RunMode"
+        },
+        {
+          "command": "run-all-tests",
+          "title": "Run All Tests"
+        },
+        {
+          "command": "editor-workspace-run-all-tests",
+          "title": "Run All Tests in Current Workspace"
+        },
+        {
+          "command": "editor-workspace-toggle-coverage",
+          "title": "Toggle Coverage for Current Workspace"
+        }
+      ],
+      "platform": "macos",
+      "profile": "vscode",
+      "step": 8
+    }
+  ],
+  "picks": [
+    {
+      "answer": [
+        1
+      ],
+      "id": 4,
+      "items": [
+        "app",
+        "lib"
+      ],
+      "title": "Jest workspace"
+    }
+  ],
+  "settings_writes": [
+    {
+      "key": "virtual_folders",
+      "scope": "project",
+      "value": [
+        {
+          "name": "app",
+          "rootPath": "packages/app",
+          "runMode": {
+            "coverage": true,
+            "type": "on-demand"
+          }
+        },
+        {
+          "jestCommandLine": "npx jest",
+          "name": "lib",
+          "nodeEnv": {
+            "LIB": "1"
+          },
+          "rootPath": "packages/lib",
+          "runMode": "on-demand"
+        }
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "args": [
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-1.json",
+        "--watchAll=false"
+      ],
+      "cwd": "packages/app",
+      "program": "packages/app/node_modules/.bin/jest"
+    },
+    {
+      "args": [
+        "jest",
+        "--listTests",
+        "--json",
+        "--outputFile",
+        "$SCRATCH/jest-list-2.json",
+        "--watchAll=false"
+      ],
+      "cwd": "packages/lib",
+      "env": {
+        "LIB": "1"
+      },
+      "program": "npx"
+    },
+    {
+      "args": [
+        "jest",
+        "--testLocationInResults",
+        "--json",
+        "--useStderr",
+        "--outputFile",
+        "$SCRATCH/jest-run-3.json",
+        "--watchAll=false"
+      ],
+      "cwd": "packages/lib",
+      "env": {
+        "LIB": "1"
+      },
+      "program": "npx"
+    }
+  ],
+  "state": "running",
+  "status": {
+    "jest": {
+      "command": "reveal-output",
+      "text": "Jest (app): on-demand + coverage | ✓ 0 ✗ 0 ? 1",
+      "tooltip": "Jest in app: run mode on-demand, coverage on. Test files: 0 passed, 0 failed, 1 not run. Click to show the output."
+    }
+  },
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "app:packages/app/src/mul.test.js#multiplies",
+                    "kind": "test",
+                    "label": "multiplies",
+                    "path": "packages/app/src/mul.test.js",
+                    "range": "0:0-2:2"
+                  }
+                ],
+                "id": "app:packages/app/src/mul.test.js",
+                "kind": "file",
+                "label": "mul.test.js",
+                "path": "packages/app/src/mul.test.js"
+              }
+            ],
+            "id": "app:packages/app/src",
+            "kind": "folder",
+            "label": "src",
+            "path": "packages/app/src"
+          }
+        ],
+        "id": "app",
+        "kind": "folder",
+        "label": "app",
+        "path": "packages/app",
+        "tags": [
+          "workspace-root"
+        ]
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "lib:packages/lib/lib.test.js#lib works",
+                "kind": "test",
+                "label": "lib works",
+                "path": "packages/lib/lib.test.js",
+                "range": "0:0-2:2"
+              }
+            ],
+            "id": "lib:packages/lib/lib.test.js",
+            "kind": "file",
+            "label": "lib.test.js",
+            "path": "packages/lib/lib.test.js"
+          }
+        ],
+        "id": "lib",
+        "kind": "folder",
+        "label": "lib",
+        "path": "packages/lib",
+        "tags": [
+          "workspace-root"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Jest",
+        "output": "PASS ./lib.test.js\n",
+        "run": 5,
+        "states": {
+          "lib:packages/lib/lib.test.js#lib works": {
+            "duration_ms": 2,
+            "state": "passed"
+          }
+        }
+      }
+    ]
+  }
+}

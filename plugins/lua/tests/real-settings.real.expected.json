@@ -1,0 +1,53 @@
+{
+  "log": [],
+  "servers": [
+    {
+      "args": [],
+      "command": "$INSTALL/bin/lua-language-server",
+      "diagnostics": [
+        {
+          "column": 7,
+          "line": 1,
+          "message": "Unused local `unused_count`.",
+          "severity": "hint",
+          "source": "Lua Diagnostics."
+        }
+      ],
+      "file": "src/main.lua",
+      "found": "$INSTALL/bin/lua-language-server",
+      "initialize": {
+        "name": "sumneko.lua",
+        "version": "3.19.2"
+      },
+      "install": "LuaLS 3.19.2",
+      "language": "lua",
+      "language_id": "lua",
+      "name": "LuaLS",
+      "root": ".",
+      "server": "lua-language-server",
+      "settings": {
+        "Lua": {
+          "codeLens": {
+            "enable": true
+          },
+          "diagnostics": {
+            "globals": [
+              "undefined_global"
+            ]
+          },
+          "hint": {
+            "enable": true,
+            "semicolon": "Disable"
+          },
+          "workspace": {
+            "checkThirdParty": false
+          }
+        }
+      },
+      "source": "wisp",
+      "step": 2,
+      "version": "3.19.2"
+    }
+  ],
+  "state": "not started"
+}

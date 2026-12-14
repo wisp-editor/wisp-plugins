@@ -1,0 +1,48 @@
+description = "The root is the nearest folder above the file with a marker, a .git folder included; with none nearer, the project folder, which has .git."
+
+[[setup]]
+path = ".git/HEAD"
+text = "ref: refs/heads/main\n"
+
+[[setup]]
+path = "packages/game/.luarc.json"
+text = "{}\n"
+
+[[setup]]
+path = "packages/game/src/entities/player.lua"
+text = "return {}\n"
+
+[[setup]]
+path = "packages/tools/stylua.toml"
+text = "indent_type = \"Spaces\"\n"
+
+[[setup]]
+path = "packages/tools/lib/fmt.lua"
+text = "return {}\n"
+
+[[setup]]
+path = "scripts/build.lua"
+text = "return {}\n"
+
+[[setup]]
+path = "vendor/inspect/.git/HEAD"
+text = "ref: refs/heads/master\n"
+
+[[setup]]
+path = "vendor/inspect/inspect.lua"
+text = "return {}\n"
+
+[[found]]
+place = "wisp"
+
+[[steps]]
+server = { file = "packages/game/src/entities/player.lua" }
+
+[[steps]]
+server = { file = "packages/tools/lib/fmt.lua" }
+
+[[steps]]
+server = { file = "scripts/build.lua" }
+
+[[steps]]
+server = { file = "vendor/inspect/inspect.lua" }

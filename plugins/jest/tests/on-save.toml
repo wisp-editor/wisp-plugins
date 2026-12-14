@@ -1,0 +1,44 @@
+description = "on-save: saving a test file runs it; saving a source file runs --findRelatedTests; with testFileOnly a source file's save runs nothing; other files never do."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = { type = "on-save" }
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--findRelatedTests", "$PROJECT/src/sum.js", "--reporters", "default", "--reporters", "$SCRATCH/wisp-jest-reporter.cjs"]
+exit_code = 1
+output = [{ stderr = "FAIL src/sum.test.js\n" }]
+writes = [{ path_after = "--outputFile", file = "data/run-sum.json" }]
+
+[[processes]]
+program = "jest"
+args = ["...", "--testPathPattern", "*mul*"]
+writes = [{ path_after = "--outputFile", text = '{"testResults":[{"name":"$PROJECT/src/mul.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"passed","duration":1,"failureMessages":[],"location":{"line":1,"column":1}}]}]}' }]
+output = [{ stderr = "PASS src/mul.test.js\n" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+save = "src/mul.test.js"
+
+[[steps]]
+save = "src/sum.js"
+
+[[steps]]
+save = "package.json"
+
+[[steps]]
+settings = { user = { run_mode = { type = "on-save", testFileOnly = true } } }
+
+[[steps]]
+save = "src/sum.js"
+
+[[steps]]
+save = "src/mul.test.js"

@@ -1,0 +1,40 @@
+/// The plugin's settings, declared under `[settings.<key>]` in
+/// `wisp-plugin.toml`. Wisp layers them: the declared default, then the
+/// user's value in `settings.json`, then the project's value. The Settings
+/// tab edits both scopes. Needs no capability.
+package wisp:settings@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error, json};
+
+  /// Where a value is written.
+  enum scope {
+    /// For every project, in the user's `settings.json`.
+    user,
+    /// For the window's project only, overriding the user's value.
+    project,
+  }
+
+  /// The effective value of every declared setting, as one JSON object
+  /// keyed by setting name, such as `{"jest_command_line": "", "run_mode": "on-demand"}`.
+  /// A value that doesn't match its declared type falls back to the layer
+  /// under it, and Wisp reports it to the user. Never fails.
+  get: func() -> json;
+
+  /// Writes a setting at `scope`. `value` is JSON of the declared type:
+  /// `"text"` for a string, `true` for a bool. Fails with
+  /// `invalid-argument` for text that isn't JSON, a value of the wrong
+  /// type (naming the key and the expected type), an undeclared key, and
+  /// `project` on a setting declared with `scope = "user"`. When the
+  /// effective values change, `changed` follows.
+  set: func(key: string, value: json, scope: scope) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// Effective values changed, by the user or by `host.set`. Read them
+  /// again with `host.get`.
+  changed: func(keys: list<string>);
+}

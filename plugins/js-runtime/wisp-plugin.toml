@@ -1,0 +1,36 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "js-runtime"
+name = "JavaScript Runtimes"
+version = "0.1.0"
+description = "Choose a Node, Bun or Deno debug session for the current package."
+component = "js-runtime.wasm"
+
+[capabilities]
+workspace = ["read"]
+services = ["require js-project/project@1.0"]
+debug = true
+
+[[commands]]
+id = "debug"
+title = "Debug JavaScript or TypeScript in This Package"
+
+[debug_adapters.js-inspector]
+name = "Bun and Deno Inspector"
+command = "wisp-js-inspector"
+
+[[debug_adapters.js-inspector.configurations]]
+name = "Debug current file with Bun"
+languages = ["javascript", "typescript", "tsx"]
+runtime = "bun"
+program = "${file}"
+cwd = "${fileDirname}"
+request = "launch"
+
+[[debug_adapters.js-inspector.configurations]]
+name = "Debug current file with Deno"
+languages = ["javascript", "typescript", "tsx"]
+runtime = "deno"
+program = "${file}"
+cwd = "${fileDirname}"
+request = "launch"

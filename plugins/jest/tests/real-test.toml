@@ -1,0 +1,29 @@
+description = "Against real Jest 30 with --real and useJest30: one test by --testPathPatterns and --testNamePattern; only that test gets a state."
+fixture = "tests/fixtures/real"
+setup = [{ path = "jest.config.js", text = "module.exports = {};" }]
+
+[settings.user]
+run_mode = "on-demand"
+jest_command_line = "npx --no-install jest --runInBand"
+use_jest30 = true
+
+[real]
+scrub = ['Time:\S*\s+[\d.]+ m?s(, estimated \d+ m?s)?']
+
+[[processes]]
+program = "npx"
+args = ["--no-install", "jest", "--runInBand", "--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "npx"
+args = ["...", "--testPathPatterns", "*", "--testNamePattern", "^sum fails$"]
+exit_code = 1
+output = [{ stderr_file = "data/real-fails.err" }]
+writes = [{ path_after = "--outputFile", file = "data/run-fails.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = { include = ["src/sum.test.js#sum fails"] }

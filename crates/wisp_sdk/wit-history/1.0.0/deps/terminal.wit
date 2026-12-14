@@ -1,0 +1,77 @@
+/// Terminals the plugin opens for the user: a program on a PTY, shown as a
+/// tab beside Wisp's own terminals, with the user's keys reaching it.
+///
+/// Needs `terminal = true` under `[capabilities]` in `wisp-plugin.toml`,
+/// and the program's file name under `process` there, checked by the same
+/// rules as `wisp:process`: a bare name on the `PATH` of the user's login
+/// shell, or a path inside the project.
+///
+/// How a terminal differs from a process: its output is for the user, and
+/// the plugin never reads it; the user types into it; and it belongs to
+/// the window, not the instance. A crash, a restart or turning the plugin
+/// off leaves it running, and it ends when the user closes it or the
+/// window closes. A new instance gets no events for an earlier one's
+/// terminals. At most 10 are open per instance.
+package wisp:terminal@1.0.0;
+
+/// What the plugin calls.
+interface host {
+  use wisp:types/types@1.0.0.{error};
+  use wisp:process/host@1.0.0.{signal};
+
+  /// A terminal the plugin opened, unique across restarts.
+  type terminal-id = u64;
+
+  /// What to run, and how the tab reads.
+  record options {
+    /// A bare name such as `docker`, or a path inside the project.
+    program: string,
+    args: list<string>,
+    /// The working directory: absolute, or relative to the project root.
+    /// It must be inside the project. None is the project root.
+    cwd: option<string>,
+    /// Variables added to the login shell's environment.
+    env: list<tuple<string, string>>,
+    /// The tab's title.
+    title: string,
+    /// True sends what the user types to the program. False makes a
+    /// read-only terminal, for a program whose colors need a PTY.
+    input: bool,
+  }
+
+  /// Opens a terminal running the program and returns its id at once. The
+  /// tab doesn't take the keyboard unless the plugin opens it for
+  /// something the user did, within 5 seconds and before the user presses
+  /// a key or clicks again; one gesture gives the keyboard to one view or
+  /// terminal. Its end arrives as `exited`, and
+  /// the user closing the tab as `closed`. Fails with:
+  /// - `missing-capability` without `terminal = true`, or when the
+  ///   program's file name isn't under `process`;
+  /// - `invalid-argument` for an empty `program` or `title`, a path or
+  ///   working directory outside the project, or an 11th open terminal;
+  /// - `not-found` when the program or the working directory doesn't
+  ///   exist.
+  open: func(options: options) -> result<terminal-id, error>;
+
+  /// Sends `signal` to the terminal's program. `exited` follows when it
+  /// ends. Fails with `not-found` once it has exited.
+  kill: func(terminal: terminal-id, signal: signal) -> result<_, error>;
+
+  /// Closes the terminal's tab, ending its program if it still runs.
+  /// Fails with `not-found` for a terminal that is closed.
+  close: func(terminal: terminal-id) -> result<_, error>;
+}
+
+/// What the plugin answers. The SDK implements every function here, so a
+/// plugin handles only what it needs.
+interface events {
+  /// A terminal from `host.open`.
+  type terminal-id = u64;
+
+  /// The terminal's program ended, with its exit code, or none when a
+  /// signal ended it. The tab stays, with its banner, until it's closed.
+  exited: func(terminal: terminal-id, code: option<s32>);
+
+  /// The user closed the terminal's tab.
+  closed: func(terminal: terminal-id);
+}

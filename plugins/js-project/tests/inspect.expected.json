@@ -1,0 +1,11 @@
+{
+  "log": [],
+  "notices": [
+    {
+      "id": 1,
+      "level": "info",
+      "message": "Package apps/web · workspace . · node · pnpm"
+    }
+  ],
+  "state": "running"
+}

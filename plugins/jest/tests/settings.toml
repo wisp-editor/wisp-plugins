@@ -1,0 +1,43 @@
+description = "Process settings: rootPath runs Jest in packages/app with its own node_modules/.bin/jest, nodeEnv adds variables, useDashedArgs dashes every option; enable = false (the step replaces the whole user layer) removes the tree and the status; monitorLongRun warns once a run passes it, and Turn Off writes \"off\"."
+fixture = "tests/fixtures/mono"
+setup = [
+    { path = "packages/app/jest.config.js", text = "module.exports = {};" },
+    { path = "packages/lib/jest.config.js", text = "module.exports = {};" },
+]
+
+[settings.user]
+run_mode = "on-demand"
+root_path = "packages/app"
+node_env = { NODE_ENV = "test", TZ = "UTC" }
+use_dashed_args = true
+monitor_long_run = 5000
+
+[[processes]]
+program = "jest"
+cwd = "packages/app"
+env = { NODE_ENV = "test", TZ = "UTC" }
+args = ["--list-tests", "--json", "--output-file", "*", "--watch-all=false"]
+writes = [{ path_after = "--output-file", file = "data/list-app.json" }]
+
+[[processes]]
+program = "jest"
+cwd = "packages/app"
+args = ["--test-location-in-results", "..."]
+delay_ms = 6000
+output = [{ stderr = "PASS src/mul.test.js\n" }]
+writes = [{ path_after = "--output-file", text = '{"testResults":[{"name":"$PROJECT/packages/app/src/mul.test.js","status":"passed","message":"","assertionResults":[{"ancestorTitles":[],"title":"multiplies","status":"passed","duration":1,"failureMessages":[],"location":{"line":1,"column":1}}]}]}' }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = "all"
+
+[[steps]]
+advance_ms = 6000
+
+[[steps]]
+click = "Turn Off"
+
+[[steps]]
+settings = { user = { enable = false } }

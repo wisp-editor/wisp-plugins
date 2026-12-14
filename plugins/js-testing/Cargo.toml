@@ -1,0 +1,24 @@
+[workspace]
+members = ["istanbul", "mocha", "node-test", "bun-test", "deno-test", "playwright", "cypress", "vitest"]
+resolver = "3"
+
+[workspace.dependencies]
+js-testing = { path = "." }
+wisp_sdk = { path = "../../crates/wisp_sdk" }
+serde_json = "1"
+
+[package]
+name = "js-testing"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+wisp_sdk.workspace = true
+serde_json.workspace = true
+js-istanbul = { path = "istanbul" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "debuginfo"

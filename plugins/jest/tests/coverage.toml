@@ -1,0 +1,23 @@
+description = "Run with Coverage passes --coverage and sends each file's line hits and branches from Jest's coverageMap; the coverage table shows in the output."
+fixture = "tests/fixtures/basic"
+
+[settings.user]
+run_mode = "on-demand"
+
+[[processes]]
+program = "jest"
+args = ["--listTests", "..."]
+writes = [{ path_after = "--outputFile", file = "data/list.json" }]
+
+[[processes]]
+program = "jest"
+args = ["--testLocationInResults", "--json", "--useStderr", "--outputFile", "*", "--watchAll=false", "--coverage"]
+exit_code = 1
+output = [{ stdout_file = "data/cov.out" }]
+writes = [{ path_after = "--outputFile", file = "data/cov.json" }]
+
+[[steps]]
+activate = "open"
+
+[[steps]]
+run = { profile = "coverage" }

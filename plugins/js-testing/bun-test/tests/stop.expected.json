@@ -1,0 +1,55 @@
+{
+  "activation": "workspace-contains:**/*.test.{js,ts,jsx,tsx,mjs,cjs,mts,cts}",
+  "log": [],
+  "spawns": [
+    {
+      "args": [
+        "test",
+        "--test-name-pattern=^long \\[case\\]$",
+        "$PROJECT/sample.test.js"
+      ],
+      "cwd": ".",
+      "env": {
+        "NO_COLOR": "1"
+      },
+      "program": "bun"
+    }
+  ],
+  "state": "running",
+  "testing": {
+    "items": [
+      {
+        "children": [
+          {
+            "id": "test:sample.test.js#long [case]",
+            "kind": "test",
+            "label": "long [case]",
+            "path": "sample.test.js",
+            "range": "0:0-0:0",
+            "tags": [
+              "case"
+            ]
+          }
+        ],
+        "id": "file:sample.test.js",
+        "kind": "file",
+        "label": "sample.test.js",
+        "path": "sample.test.js"
+      }
+    ],
+    "runs": [
+      {
+        "ended": true,
+        "name": "Bun Test",
+        "profile": "run",
+        "request": 1,
+        "run": 2,
+        "states": {
+          "test:sample.test.js#long [case]": {
+            "state": "skipped"
+          }
+        }
+      }
+    ]
+  }
+}
