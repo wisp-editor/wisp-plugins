@@ -3,7 +3,7 @@
 # fields and dependency versions instead of inheriting the workspace's.
 [package]
 name = "wisp_sdk"
-version = "2.13.0"
+version = "2.14.0"
 edition = "2024"
 rust-version = "1.100"
 license = "Apache-2.0"

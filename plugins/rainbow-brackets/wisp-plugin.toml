@@ -1,0 +1,8 @@
+repository = "https://github.com/wisp-editor/wisp-plugins"
+license = "Apache-2.0"
+id = "rainbow-brackets"
+name = "Rainbow Brackets"
+version = "0.1.0"
+description = "Color matching parentheses, square brackets and braces by nesting depth. Unexpected closing brackets appear in red."
+authors = ["Wisp"]
+bracket_colors = ["#FFD700", "#DA70D6", "#179FFF", "#56D4A2", "#FF984D", "#B59CFF"]

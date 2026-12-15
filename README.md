@@ -20,4 +20,12 @@ Compare the downloaded executable's SHA-256 with that pin before using it.
 Run `wisp-plugin help` for build, check, package and test commands.
 The JS runtime and browser adapters require separate tool setup.
 
-First-party plugin and SDK sources are distributed under [Apache-2.0](LICENSE).
+## Appearance packs
+
+Palenight, One Dark Pro, Dracula and Night Owl add 15 themes. Install any
+of the four packs and select a variant in the theme picker. Rainbow Brackets
+colors pairs by nesting depth and requires Wisp plugin API 2.14.0 or later.
+
+First-party plugin and SDK sources use [Apache-2.0](LICENSE) unless a plugin
+specifies another license. The four theme packs include their upstream MIT
+licenses in their respective directories.
